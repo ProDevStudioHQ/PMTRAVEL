@@ -150,6 +150,7 @@ function TopBarEntry({ item }: { item: TopBarItem }) {
 /** Items by position. Collapses away once the page scrolls, like the bar it replaces. */
 export function TopBar({ items, collapsed }: { items: TopBarItem[]; collapsed: boolean }) {
   const left = items.filter((i) => i.position === "LEFT");
+  const center = items.filter((i) => i.position === "CENTER");
   const right = items.filter((i) => i.position === "RIGHT");
   const mobileCount = items.filter((i) => i.showOnMobile).length;
   return (
@@ -158,13 +159,24 @@ export function TopBar({ items, collapsed }: { items: TopBarItem[]; collapsed: b
         collapsed ? "pointer-events-none max-h-0 overflow-hidden opacity-0" : "max-h-10 overflow-visible opacity-100"
       }`}
     >
-      <div className="mx-auto flex h-9 max-w-site items-center justify-between gap-4 px-4 text-xs font-medium text-navy sm:px-6 lg:h-10 lg:px-10 lg:text-[0.8125rem]">
+      <div
+        className={`mx-auto h-9 max-w-site items-center gap-4 px-4 text-xs font-medium text-navy sm:px-6 lg:h-10 lg:px-10 lg:text-[0.8125rem] ${
+          center.length ? "grid grid-cols-[1fr_auto_1fr]" : "flex justify-between"
+        }`}
+      >
         <div className="flex min-w-0 items-center gap-4 lg:gap-8">
           {left.map((item) => (
             <TopBarEntry key={item.id} item={item} />
           ))}
         </div>
-        <div className="flex items-center gap-4 lg:gap-8">
+        {center.length ? (
+          <div className="flex items-center justify-center gap-4 lg:gap-8">
+            {center.map((item) => (
+              <TopBarEntry key={item.id} item={item} />
+            ))}
+          </div>
+        ) : null}
+        <div className="flex items-center justify-end gap-4 lg:gap-8">
           {right.map((item) => (
             <TopBarEntry key={item.id} item={item} />
           ))}

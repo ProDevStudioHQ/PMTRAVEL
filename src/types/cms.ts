@@ -48,7 +48,7 @@ export interface TopBarItem {
   value: string | null;
   url: string | null;
   icon: string | null;
-  position: "LEFT" | "RIGHT";
+  position: "LEFT" | "CENTER" | "RIGHT";
   showOnMobile: boolean;
 }
 export type AnnouncementColor = "terracotta" | "indigo" | "zellige" | "gold" | "majorelle";

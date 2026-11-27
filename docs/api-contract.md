@@ -97,7 +97,7 @@ export interface TopBarItem {
   value: string | null;     // "+212762455472", "b2b@pm-travelagency.com"
   url: string | null;       // "tel:...", "https://wa.me/...", "mailto:..."
   icon: string | null;
-  position: "LEFT" | "RIGHT";
+  position: "LEFT" | "CENTER" | "RIGHT";
   showOnMobile: boolean;
 }
 export interface Announcement {

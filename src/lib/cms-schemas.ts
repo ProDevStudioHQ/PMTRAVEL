@@ -65,7 +65,7 @@ export const TopBarItemSchema = z.object({
   value: nullableString,
   url: nullableString,
   icon: nullableString,
-  position: z.enum(["LEFT", "RIGHT"]),
+  position: z.enum(["LEFT", "CENTER", "RIGHT"]).catch("LEFT"),
   showOnMobile: z.boolean(),
 });
 
