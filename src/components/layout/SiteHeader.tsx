@@ -237,7 +237,7 @@ function ListPanel({ item, pathname }: { item: NavEntry; pathname: string }) {
             <NavAnchor
               href={link.href}
               newTab={link.newTab}
-              aria-current={pathname === link.href ? "page" : undefined}
+              aria-current={isActive(pathname, link.href) ? "page" : undefined}
               className="block rounded-xl px-4 py-3 transition-colors hover:bg-sand aria-[current=page]:bg-sand"
             >
               <span className="block text-[0.9375rem] font-medium">{link.label}</span>
@@ -267,7 +267,7 @@ function MegaPanel({ item, pathname }: { item: NavEntry; pathname: string }) {
               <NavAnchor
                 href={link.href}
                 newTab={link.newTab}
-                aria-current={pathname === link.href ? "page" : undefined}
+                aria-current={isActive(pathname, link.href) ? "page" : undefined}
                 className="group block rounded-xl px-4 py-3 transition-colors hover:bg-sand aria-[current=page]:bg-sand"
               >
                 <span className="flex items-center gap-2 text-[0.9375rem] font-medium">

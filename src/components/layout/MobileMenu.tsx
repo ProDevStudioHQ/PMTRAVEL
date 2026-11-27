@@ -117,7 +117,7 @@ export function MobileMenu({ nav, buttons, contact, logo = null, open, onClose, 
                                 href={link.href}
                                 newTab={link.newTab}
                                 onClick={onClose}
-                                aria-current={pathname === link.href ? "page" : undefined}
+                                aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? "page" : undefined}
                                 className="flex min-h-11 items-center pl-4 text-base text-sand/80 hover:text-sand aria-[current=page]:text-gold"
                               >
                                 {link.label}
