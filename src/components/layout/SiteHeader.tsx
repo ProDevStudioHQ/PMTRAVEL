@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Client Component, because the header reacts to scroll (transparent → solid
- * with blur after 40px; hides on scroll down, shows on scroll up), opens
+ * Client Component, because the header reacts to scroll (navy bar under a gold
+ * top bar; the top bar folds away and a shadow appears after 40px; hides on scroll down, shows on scroll up), opens
  * dropdowns on hover/click/keyboard, marks the current page and runs the
  * full-screen mobile menu. Menus, buttons, the top bar and contact details
  * arrive as plain data props, built from the CRM's /site in the root layout.
@@ -120,7 +120,7 @@ export function SiteHeader({ nav, buttons, topBar, contact, logo = null }: Heade
       <header
         className={`site-header fixed inset-x-0 top-0 z-50 text-sand transition-[transform,background-color,box-shadow] duration-300 ease-out ${
           hidden && !mobileOpen && open === null ? "-translate-y-full" : "translate-y-0"
-        } ${solid ? "bg-navy/85 shadow-[0_1px_0_rgb(201_162_75/0.25)] backdrop-blur-md" : "header-top bg-transparent"}`}
+        } bg-navy/95 backdrop-blur-md ${solid ? "shadow-[0_1px_0_rgb(201_162_75/0.35),0_12px_32px_-12px_rgb(11_20_38/0.6)]" : "shadow-[0_1px_0_rgb(201_162_75/0.35)]"}`}
       >
         {topBar.announcement ? <AnnouncementStrip announcement={topBar.announcement} collapsed={scrolled} /> : null}
         {topBar.enabled && topBar.items.length > 0 ? <TopBar items={topBar.items} collapsed={scrolled} /> : null}

@@ -32,8 +32,8 @@ export const PALETTE: (ColorSlot & { vars: string[] })[] = [
 
 /** Colours of one area only. Empty = the brand colours above. */
 export const AREAS: ColorSlot[] = [
-  { key: "topbarBg", label: "Top bar background", hint: "Transparent over the menu bar", default: "#14213d" },
-  { key: "topbarText", label: "Top bar text", hint: "Sand", default: "#f7f4ee" },
+  { key: "topbarBg", label: "Top bar background", hint: "Gold", default: "#c9a24b" },
+  { key: "topbarText", label: "Top bar text", hint: "Navy", default: "#0b1426" },
   { key: "headerBg", label: "Menu bar background", hint: "Navy", default: "#0b1426" },
   { key: "headerText", label: "Menu bar text", hint: "Sand", default: "#f7f4ee" },
   { key: "footerBg", label: "Footer background", hint: "Midnight", default: "#14213d" },
@@ -60,7 +60,7 @@ export function themeCss(theme: ThemeData | null | undefined): string {
   const topBg = a("topbarBg");
   const topText = a("topbarText");
   if (topBg) rules.push(`.site-topbar{background-color:${topBg}}`);
-  if (topText) rules.push(`.site-topbar{--color-sand:${topText};--color-white:${topText}}`);
+  if (topText) rules.push(`.site-topbar>div{--color-sand:${topText};--color-navy:${topText};color:${topText}}`);
   const headBg = a("headerBg");
   const headText = a("headerText");
   if (headBg) rules.push(`.site-header{--color-midnight:${headBg};--color-navy:${headBg}}`);

@@ -15,7 +15,7 @@ describe("CRM colours", () => {
   it("sets area colours", () => {
     const css = themeCss({ areas: { footerBg: "#000000", topbarText: "#ffffff", headerText: "#ff0000" } });
     expect(css).toContain(".site-footer{--color-midnight:#000000;background-color:#000000}");
-    expect(css).toContain(".site-topbar{--color-sand:#ffffff");
+    expect(css).toContain(".site-topbar>div{--color-sand:#ffffff");
     expect(css).toContain(".site-header-bar .shadow-overlay{--color-sand:#f7f4ee");
   });
 

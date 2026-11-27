@@ -721,12 +721,16 @@ body:has(.site-announcement) #main {
 }
 
 /*
- * Header: transparent over a dark hero, blurred navy after 40px of scroll
- * (SiteHeader). A page that does not open on a dark section gets the navy bar
- * from the start, so the light menu text is never on a light background.
+ * Header: gold top bar over a navy menu bar (SiteHeader, TopBar). Inside the
+ * gold bar, "sand" text (the language switch) turns navy; its dropdown panel
+ * is a light card and keeps the real sand.
  */
-body:not(:has(#main > section:first-of-type:is(.on-dark, .surface-deep))) .site-header.header-top {
-  background-color: rgb(11 20 38 / 0.85);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+.site-header {
+  --sand-page: var(--color-sand);
+}
+.site-topbar {
+  --color-sand: var(--color-navy);
+}
+.site-topbar .shadow-overlay {
+  --color-sand: var(--sand-page);
 }

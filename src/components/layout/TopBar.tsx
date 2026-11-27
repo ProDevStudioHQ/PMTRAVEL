@@ -80,28 +80,28 @@ function hrefFor(item: TopBarItem): string | null {
 
 function ItemIcon({ item }: { item: TopBarItem }) {
   const type = kindOf(item);
-  if (type === "PHONE") return <Phone aria-hidden="true" size={14} className="text-gold" />;
+  if (type === "PHONE") return <Phone aria-hidden="true" size={14} className="text-navy" />;
   if (type === "WHATSAPP")
     return (
-      <span className="text-gold">
+      <span className="text-navy">
         <WhatsappIcon size={14} />
       </span>
     );
-  if (type === "EMAIL") return <Mail aria-hidden="true" size={14} className="text-gold" />;
+  if (type === "EMAIL") return <Mail aria-hidden="true" size={14} className="text-navy" />;
   if (type === "TRIPADVISOR")
     return (
-      <span className="text-gold">
+      <span className="text-navy">
         <TripadvisorIcon size={16} />
       </span>
     );
   if (type === "VIATOR")
     return (
-      <span className="text-gold">
+      <span className="text-navy">
         <ViatorIcon size={13} />
       </span>
     );
-  if (isIconName(item.icon)) return <Icon name={item.icon} size={14} className="text-gold" />;
-  if (item.type === "LINK") return <ArrowUpRight aria-hidden="true" size={14} className="text-gold" />;
+  if (isIconName(item.icon)) return <Icon name={item.icon} size={14} className="text-navy" />;
+  if (item.type === "LINK") return <ArrowUpRight aria-hidden="true" size={14} className="text-navy" />;
   return null;
 }
 
@@ -124,7 +124,7 @@ function TopBarEntry({ item }: { item: TopBarItem }) {
       <span className={type === "EMAIL" ? "max-sm:sr-only" : undefined}>{item.label}</span>
     </>
   );
-  const cls = `${visibility} ${noTranslate ? "notranslate " : ""}min-h-9 items-center gap-2 whitespace-nowrap hover:text-sand`;
+  const cls = `${visibility} ${noTranslate ? "notranslate " : ""}min-h-9 items-center gap-2 whitespace-nowrap underline-offset-4 hover:underline`;
   if (!href) {
     return (
       <span className={cls} translate={noTranslate ? "no" : undefined}>
@@ -154,11 +154,11 @@ export function TopBar({ items, collapsed }: { items: TopBarItem[]; collapsed: b
   const mobileCount = items.filter((i) => i.showOnMobile).length;
   return (
     <div
-      className={`site-topbar relative z-10 border-b border-sand/10 transition-[max-height,opacity,margin] duration-300 ${mobileCount === 0 ? "hidden lg:block" : ""} ${
-        collapsed ? "pointer-events-none mb-0 max-h-0 overflow-hidden opacity-0" : "mb-2 max-h-10 overflow-visible opacity-100 lg:mb-3"
+      className={`site-topbar relative z-10 bg-gold transition-[max-height,opacity] duration-300 ${mobileCount === 0 ? "hidden lg:block" : ""} ${
+        collapsed ? "pointer-events-none max-h-0 overflow-hidden opacity-0" : "max-h-10 overflow-visible opacity-100"
       }`}
     >
-      <div className="mx-auto flex h-9 max-w-site items-center justify-between gap-4 px-4 text-xs text-sand/80 sm:px-6 lg:h-10 lg:px-10 lg:text-[0.8125rem]">
+      <div className="mx-auto flex h-9 max-w-site items-center justify-between gap-4 px-4 text-xs font-medium text-navy sm:px-6 lg:h-10 lg:px-10 lg:text-[0.8125rem]">
         <div className="flex min-w-0 items-center gap-4 lg:gap-8">
           {left.map((item) => (
             <TopBarEntry key={item.id} item={item} />
