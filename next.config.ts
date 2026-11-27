@@ -111,6 +111,9 @@ const nextConfig: NextConfig = {
       { source: "/become-a-partner", destination: "/b2b/become-a-partner", permanent: true },
       // The CRM seed's "Request a Quote" button pointed here; the page is /request-a-quote.
       { source: "/b2b/request-a-quote", destination: "/request-a-quote", permanent: true },
+      // Hard-coded demo programmes removed 2026-11-27: every programme now comes from the CRM.
+      { source: "/programmes", destination: "/tours", permanent: true },
+      { source: "/programmes/:path*", destination: "/tours", permanent: true },
     ];
   },
   async headers() {

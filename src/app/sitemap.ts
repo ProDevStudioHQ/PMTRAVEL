@@ -6,7 +6,6 @@ import { AUDIENCES } from "@/content/b2b";
 import { EXPERIENCES, TOURS, leisureHref } from "@/content/leisure";
 import { ARTICLES, JOURNAL_CATEGORIES } from "@/content/journal";
 import { DESTINATIONS } from "@/features/destinations/registry";
-import { PROGRAMMES, programmeHref } from "@/features/programmes/data";
 import { EXCURSIONS, excursionHref } from "@/features/excursions/data";
 import { getSitemap } from "@/lib/cms";
 
@@ -34,7 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...ARTICLES.map((a) => `/journal/${a.slug}`),
     ...JOURNAL_CATEGORIES.map((c) => `/journal/category/${c.slug}`),
     ...DESTINATIONS.map((d) => `/destinations/${d.slug}`),
-    ...PROGRAMMES.map(programmeHref),
     ...EXCURSIONS.map(excursionHref),
     ...cms.map((e) => e.path).filter((path) => /^\/(experiences|tours)\/[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(path)),
   ];

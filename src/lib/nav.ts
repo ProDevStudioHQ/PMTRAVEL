@@ -24,7 +24,6 @@ export const STATIC_ROUTES: string[] = [
   "/gallery",
   "/contact",
   "/destinations",
-  "/programmes",
   "/excursions",
   "/privacy",
   "/terms",

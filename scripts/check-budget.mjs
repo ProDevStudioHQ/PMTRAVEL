@@ -63,7 +63,7 @@ const PAGES = [
   "/gallery",
   "/journal/agafay-or-merzouga",
   "/destinations/agafay",
-  "/programmes/atlas-agafay-escape",
+  "/tours",
 ];
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(1)}KB`;

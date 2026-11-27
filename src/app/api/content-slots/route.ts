@@ -14,7 +14,6 @@ import { LOGIN_HREF } from "@/lib/company";
 import { AUDIENCES } from "@/content/b2b";
 import { JOURNAL_CATEGORIES } from "@/content/journal";
 import { DESTINATIONS } from "@/features/destinations/registry";
-import { PROGRAMMES, programmeHref } from "@/features/programmes/data";
 import { EXCURSIONS, excursionHref } from "@/features/excursions/data";
 import { IMAGES } from "@/features/images/registry";
 import { EDITABLE_SECTIONS } from "@/content/home-sections";
@@ -32,7 +31,6 @@ const MAIN_LABELS: Record<string, string> = {
   "/gallery": "Gallery",
   "/contact": "Contact",
   "/destinations": "Destinations",
-  "/programmes": "Programmes",
   "/excursions": "Excursions",
   "/privacy": "Privacy",
   "/terms": "Terms",
@@ -53,7 +51,6 @@ export function GET() {
     ...AUDIENCES.map((a) => ({ path: `/b2b/${a.slug}`, label: a.name, group: "B2B" })),
     ...DESTINATIONS.map((d) => ({ path: `/destinations/${d.slug}`, label: d.name, group: "Destinations" })),
     ...EXCURSIONS.map((e) => ({ path: excursionHref(e), label: titleCase(excursionHref(e).split("/").pop()!), group: "Excursions" })),
-    ...PROGRAMMES.map((p) => ({ path: programmeHref(p), label: titleCase(programmeHref(p).split("/").pop()!), group: "Programmes" })),
     ...JOURNAL_CATEGORIES.map((c) => ({ path: `/journal/category/${c.slug}`, label: c.name, group: "Journal" })),
   ];
   const seen = new Set<string>();
