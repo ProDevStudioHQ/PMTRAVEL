@@ -19,6 +19,8 @@ export type Audience = {
   /** One line on the home "Who we work with" card. */
   cardLine: string;
   icon: IconName;
+  /** Short speciality chips shown under the hero. */
+  badges: string[];
   heroImage: string;
   eyebrow: string;
   h1: string;
@@ -60,6 +62,7 @@ export const AUDIENCES: Audience[] = [
     menuBlurb: "Net-rate Morocco packages you can resell under your brand.",
     cardLine: "Packages and FIT files at net rates, ready to resell.",
     icon: "store",
+    badges: ["Net rates", "White-label", "Quotes within 24h"],
     heroImage: "d6-dmc-riad-patio",
     eyebrow: "B2B · Travel Agencies",
     h1: "Morocco ground services for travel agencies",
@@ -95,6 +98,7 @@ export const AUDIENCES: Audience[] = [
     menuBlurb: "Contracted ground handling for series, packages and departures.",
     cardLine: "Ground handling for series, packages and fixed departures.",
     icon: "map",
+    badges: ["Contracted rates", "Series & departures", "One ops desk"],
     heroImage: "c7-ait-ben-haddou",
     eyebrow: "B2B · Tour Operators",
     h1: "Ground handler in Morocco for tour operators",
@@ -130,6 +134,7 @@ export const AUDIENCES: Audience[] = [
     menuBlurb: "Tailor-made luxury trips for your private clients.",
     cardLine: "Tailor-made, high-touch trips for private clients.",
     icon: "compass",
+    badges: ["Tailor-made", "Luxury stays", "Private guides"],
     heroImage: "d2-mice-riad-rooftop-pool",
     eyebrow: "B2B · Travel Advisors",
     h1: "Tailor-made Morocco for travel advisors",
@@ -165,6 +170,7 @@ export const AUDIENCES: Audience[] = [
     menuBlurb: "Leisure, special-interest and educational groups of any size.",
     cardLine: "Leisure, special-interest and student groups, any size.",
     icon: "users",
+    badges: ["FIT to 200+ pax", "Guides per coach", "Contingency plans"],
     heroImage: "e05-agafay-camel-caravan",
     eyebrow: "B2B · Groups",
     h1: "Group travel in Morocco, operated end to end",
@@ -200,6 +206,7 @@ export const AUDIENCES: Audience[] = [
     menuBlurb: "Meetings, incentives, conferences and events in Marrakech.",
     cardLine: "Incentives, meetings and events in Marrakech and beyond.",
     icon: "presentation",
+    badges: ["Venue sourcing", "Gala dinners", "On-site team"],
     heroImage: "d1-mice-conference-hall",
     eyebrow: "B2B · MICE",
     h1: "MICE and incentive travel in Marrakech",
@@ -235,6 +242,7 @@ export const AUDIENCES: Audience[] = [
     menuBlurb: "Business travel, offsites and leadership retreats.",
     cardLine: "Offsites, leadership retreats and business travel.",
     icon: "briefcase",
+    badges: ["Retreat venues", "Executive transfers", "Clear invoicing"],
     heroImage: "d3-mice-bahia-palace",
     eyebrow: "B2B · Corporate",
     h1: "Corporate offsites and retreats in Morocco",
@@ -269,6 +277,7 @@ export const AUDIENCES: Audience[] = [
     menuBlurb: "Hotels, transfers, guides, activities and full ground handling.",
     cardLine: "Every ground service, booked and operated locally.",
     icon: "layers",
+    badges: ["Hotels", "Transfers", "Guides", "Events"],
     heroImage: "d5-dmc-menara-airport",
     eyebrow: "B2B · DMC Services",
     h1: "Morocco DMC services, from one local team",

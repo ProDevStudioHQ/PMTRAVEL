@@ -17,7 +17,7 @@ import { buttonClasses } from "@/components/Button";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavAnchor } from "@/components/layout/NavAnchor";
 import { AnnouncementStrip, TopBar } from "@/components/layout/TopBar";
-import { RFQ_HREF } from "@/lib/company";
+import { PARTNER_HREF, RFQ_HREF } from "@/lib/company";
 import { en } from "@/i18n/dictionaries/en";
 import type { NavButton, NavEntry, SiteContact } from "@/lib/site-layout";
 import type { SitePayload } from "@/types/cms";
@@ -292,10 +292,15 @@ function MegaPanel({ item, pathname }: { item: NavEntry; pathname: string }) {
           <p className="t-h3 mt-3 text-sand">Request a B2B Quote</p>
           <p className="mt-2 text-sm text-sand/75">Send your brief. Receive a costed, day-by-day proposal at net rates.</p>
         </div>
-        <Link href={RFQ_HREF} className={buttonClasses("primary", "dark", "mt-6 w-full")}>
-          <span>{en.cta.b2bQuote}</span>
-          <ArrowRight aria-hidden="true" size={18} className="arrow-slide" />
-        </Link>
+        <div className="mt-6 flex flex-col gap-2">
+          <Link href={RFQ_HREF} className={buttonClasses("primary", "dark", "w-full")}>
+            <span>{en.cta.b2bQuote}</span>
+            <ArrowRight aria-hidden="true" size={18} className="arrow-slide" />
+          </Link>
+          <Link href={PARTNER_HREF} className={buttonClasses("secondary", "dark", "w-full")}>
+            <span>{en.cta.partner}</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

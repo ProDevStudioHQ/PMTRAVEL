@@ -289,6 +289,10 @@ body {
 .delay-1 { animation-delay: 0.55s; }
 .delay-2 { animation-delay: 0.7s; }
 .delay-3 { animation-delay: 0.85s; }
+.delay-4 { animation-delay: 0.95s; }
+.delay-5 { animation-delay: 1.05s; }
+.delay-6 { animation-delay: 1.15s; }
+.delay-7 { animation-delay: 1.25s; }
 
 /* Ken Burns: slow zoom on hero photographs. Transform only, so no layout shift. */
 @keyframes ken-burns {
@@ -480,6 +484,164 @@ details[open] .acc-body {
   animation: pm-reveal 520ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
+/* ---- B2B pro pages ---- */
+
+/* Light sweep across a button on hover (and once on load for the partner pill). */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.shine:hover::before,
+.shine:focus-visible::before {
+  animation: shine-sweep 0.9s var(--ease-premium);
+}
+@keyframes shine-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* Floating partner pill: a soft gold ring that pulses every few seconds. */
+.partner-fab::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid var(--color-gold);
+  opacity: 0;
+  pointer-events: none;
+  animation: ring-pulse 3.2s var(--ease-premium) 1s infinite;
+}
+@keyframes ring-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.96);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+/* Gentle hover float for showcase cards. */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float-y {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+/* Drifting gold glow behind dark partner sections. */
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-8%, 10%) scale(1.12);
+  }
+}
+.aurora {
+  background: radial-gradient(circle, rgb(201 151 58 / 0.28), transparent 65%);
+  filter: blur(20px);
+  animation: aurora 16s ease-in-out infinite;
+}
+
+/* Parallax photo: scroll-driven, CSS only. Browsers without view timelines show it static. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The frame clips (a scroll container), so the timeline is named on it and read by the photo. */
+    .parallax {
+      view-timeline: --parallax block;
+    }
+    .parallax-inner {
+      animation: parallax-drift linear both;
+      animation-timeline: --parallax;
+    }
+  }
+}
+@keyframes parallax-drift {
+  from {
+    transform: translateY(-8%);
+  }
+  to {
+    transform: translateY(8%);
+  }
+}
+
+/* Skeleton lines on the stylised proposal. */
+.skeleton-line {
+  background: linear-gradient(90deg, var(--color-sand-2) 25%, var(--color-sand) 50%, var(--color-sand-2) 75%);
+  background-size: 200% 100%;
+  animation: skeleton 2.4s linear infinite;
+}
+@keyframes skeleton {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Pro cards: a gold border traces in and the icon pops on hover. */
+.pro-tile,
+.pro-card {
+  transition:
+    transform 0.35s var(--ease-premium),
+    border-color 0.35s var(--ease-premium),
+    box-shadow 0.35s var(--ease-premium),
+    background-color 0.35s var(--ease-premium);
+}
+.icon-pop {
+  transition:
+    transform 0.45s var(--ease-premium),
+    background-color 0.3s var(--ease-premium),
+    color 0.3s var(--ease-premium);
+}
+.pro-card .pro-bar {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-premium);
+}
+@media (hover: hover) {
+  .pro-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgb(201 151 58 / 0.55);
+    background-color: rgb(244 235 221 / 0.09);
+  }
+  .pro-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-gold);
+    box-shadow: var(--shadow-lift);
+  }
+  .pro-card:hover .pro-bar {
+    transform: scaleX(1);
+  }
+  .pro-tile:hover .icon-pop,
+  .pro-card:hover .icon-pop {
+    transform: rotate(-8deg) scale(1.1);
+  }
+  .pro-card:hover .icon-pop {
+    background-color: var(--color-terracotta-600);
+    color: #fff;
+  }
+}
+
 /* Reduced motion: everything above stops. Framer components check the same query. */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -493,7 +655,11 @@ details[open] .acc-body {
   }
   .ken-burns,
   .marquee-track,
-  .spin-slow {
+  .spin-slow,
+  .float-y,
+  .aurora,
+  .skeleton-line,
+  .partner-fab::after {
     animation: none !important;
   }
 }

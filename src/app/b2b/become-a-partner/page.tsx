@@ -1,15 +1,20 @@
+import Link from "next/link";
+import { Lock } from "lucide-react";
 import { cmsPageMetadata } from "@/lib/page-seo";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
-import { IconTile } from "@/components/cards";
+import { Icon } from "@/components/Icon";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { PARTNER_FIELDS } from "@/components/forms/configs";
 import { FaqSection } from "@/components/FaqSection";
+import { ProcessTimeline } from "@/components/home/ProcessTimeline";
+import { HeroStats } from "@/components/b2b/HeroStats";
+import { PartnerKit } from "@/components/b2b/PartnerKit";
 import { PARTNER_BENEFITS } from "@/content/home";
-import { COMPANY, PARTNER_HREF } from "@/lib/company";
+import { COMPANY, LOGIN_HREF, PARTNER_HREF } from "@/lib/company";
 
 export const generateMetadata = cmsPageMetadata({
   title: "Become a Partner | Morocco DMC Trade Account",
@@ -24,6 +29,13 @@ const PARTNER_FAQS = [
   { question: "What happens after I apply?", answer: "We review your application, contact you to understand your clients and markets, then share our partner terms and rates." },
 ];
 
+const APPLY_STEPS = [
+  { title: "Apply online", body: "Tell us about your business, your markets and the clients you send to Morocco." },
+  { title: "Meet your contact", body: "We get in touch to understand your needs and introduce your dedicated ops contact." },
+  { title: "Receive partner terms", body: "Net rates, white-label options and written terms, shared with your team." },
+  { title: "Send your first brief", body: "A costed, day-by-day proposal comes back within 24 hours for standard requests." },
+];
+
 export default function BecomeAPartnerPage() {
   return (
     <>
@@ -36,9 +48,13 @@ export default function BecomeAPartnerPage() {
           { href: "/b2b", label: "B2B & DMC" },
           { href: PARTNER_HREF, label: "Become a Partner" },
         ]}
+        below={<HeroStats badges={["Free to apply", "Net rates", "White-label", "Fam trips"]} />}
       >
-        <ButtonLink href="#apply" tone="dark" arrow>
+        <ButtonLink href="#apply" tone="dark" arrow className="shine">
           Apply now
+        </ButtonLink>
+        <ButtonLink href={LOGIN_HREF} variant="secondary" tone="dark" icon={<Lock aria-hidden="true" size={16} />}>
+          Partner login
         </ButtonLink>
       </PageHero>
 
@@ -46,21 +62,48 @@ export default function BecomeAPartnerPage() {
         <SectionHeading id="benefits" eyebrow="Partner benefits" title="What you get as a partner" />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PARTNER_BENEFITS.map((b, i) => (
-            <Reveal as="li" key={b.title} delay={(i % 4) * 0.06}>
-              <IconTile icon={b.icon} title={b.title} body={b.body} />
+            <Reveal as="li" key={b.title} delay={(i % 4) * 0.07}>
+              <div className="pro-card group relative h-full overflow-hidden rounded-card border border-line bg-ivory p-7 shadow-raised">
+                <span aria-hidden="true" className="pro-bar absolute inset-x-0 top-0 h-1 bg-linear-to-r from-terracotta-600 via-gold to-terracotta-600" />
+                <span className="icon-pop grid size-12 place-items-center rounded-xl bg-terracotta-600/10 text-terracotta">
+                  <Icon name={b.icon} />
+                </span>
+                <h3 className="mt-5 font-display text-[1.35rem] leading-snug font-semibold text-ink">{b.title}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{b.body}</p>
+              </div>
             </Reveal>
           ))}
         </ul>
       </Section>
 
-      <Section tone="white" id="apply" aria-labelledby="apply-title" className="scroll-mt-24">
+      <Section tone="midnight" aria-labelledby="steps">
+        <SectionHeading id="steps" eyebrow="How it works" title="From application to first file" align="center" onDark />
+        <ProcessTimeline steps={APPLY_STEPS} onDark />
+      </Section>
+
+      <Section tone="white" aria-labelledby="kit">
+        <div className="grid items-center gap-14 lg:grid-cols-2">
+          <SectionHeading id="kit" eyebrow="Your partner kit" title="Every brief comes back ready to sell">
+            A costed proposal with clear inclusions, in your brand if you wish. Add your margin and send it to your client the same day.
+          </SectionHeading>
+          <PartnerKit audienceName="Your agency" />
+        </div>
+      </Section>
+
+      <Section tone="sand" id="apply" aria-labelledby="apply-title" className="scroll-mt-24">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading id="apply-title" eyebrow="Partner application" title="Apply for a partner account">
               Tell us about your business. We reply by email from {COMPANY.email.b2b}.
             </SectionHeading>
+            <p className="mt-8 text-sm text-muted">
+              Already a partner?{" "}
+              <Link href={LOGIN_HREF} className="font-medium text-terracotta-700 underline underline-offset-4">
+                Log in to your account
+              </Link>
+            </p>
           </div>
-          <div className="rounded-card border border-line bg-sand p-6 sm:p-10 lg:col-span-8">
+          <div className="rounded-card border border-line bg-ivory p-6 shadow-raised sm:p-10 lg:col-span-8">
             <EnquiryForm
               kind="partner"
               fields={PARTNER_FIELDS}
