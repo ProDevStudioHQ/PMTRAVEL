@@ -4,6 +4,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { ImageResponse } from "next/og";
 import { imageByKey } from "@/features/images/registry";
+import { SITE_HOST } from "@/lib/company";
 
 /**
  * Open Graph / Twitter card renderer (1200x630). Every route segment exports
@@ -83,7 +84,7 @@ export async function ogImage({ title, eyebrow, imageKey, imageUrl }: { title: s
             <div style={{ color: TERRACOTTA, fontSize: 22, letterSpacing: 5, textTransform: "uppercase" }}>{eyebrow}</div>
             <div style={{ color: SAND, fontSize: title.length > 48 ? 58 : 70, lineHeight: 1.05, marginTop: 18, letterSpacing: -1 }}>{title}</div>
             <div style={{ width: 120, height: 2, background: GOLD, marginTop: 34 }} />
-            <div style={{ color: SAND, opacity: 0.8, fontSize: 22, marginTop: 22 }}>Morocco DMC · Marrakech · pm-travelagency.com</div>
+            <div style={{ color: SAND, opacity: 0.8, fontSize: 22, marginTop: 22 }}>{`Morocco DMC · Marrakech · ${SITE_HOST}`}</div>
           </div>
         </div>
       </div>

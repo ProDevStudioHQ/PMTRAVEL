@@ -81,8 +81,9 @@ export default function AboutPage() {
           {[
             { label: "Company", value: COMPANY.legalLine },
             { label: "Office", value: addressOneLine },
-            { label: "Licence number", value: CREDENTIALS.licenceNumber ?? "[Add licence number]", placeholder: !CREDENTIALS.licenceNumber },
-            { label: "Operating since", value: CREDENTIALS.yearFounded ? String(CREDENTIALS.yearFounded) : "[Add year founded]", placeholder: !CREDENTIALS.yearFounded },
+            // TODO(business): licence number and year founded appear once set in src/lib/company.ts.
+            ...(CREDENTIALS.licenceNumber ? [{ label: "Licence number", value: CREDENTIALS.licenceNumber, placeholder: false }] : []),
+            ...(CREDENTIALS.yearFounded ? [{ label: "Operating since", value: String(CREDENTIALS.yearFounded), placeholder: false }] : []),
           ].map((f) => (
             <div key={f.label} className="bg-midnight p-6">
               <dt className="text-xs tracking-[0.2em] text-gold uppercase">{f.label}</dt>

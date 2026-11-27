@@ -16,7 +16,7 @@ import { NavAnchor } from "@/components/layout/NavAnchor";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { NEWSLETTER_FIELDS } from "@/components/forms/configs";
 import { CREDENTIALS } from "@/lib/company";
-import { safeHref, siteContact, splitHours } from "@/lib/site-layout";
+import { mailHref, safeHref, siteContact, splitHours } from "@/lib/site-layout";
 import { en } from "@/i18n/dictionaries/en";
 import type { Link as CmsLink, SitePayload, SocialLink } from "@/types/cms";
 
@@ -106,9 +106,8 @@ export function SiteFooter({ site }: { site: SitePayload }) {
               ))}
             </ul>
           ) : null}
-          <p className="mt-6 text-xs text-sand/55">
-            Licence no.: {CREDENTIALS.licenceNumber ?? <span className="text-gold/80">[Add licence number]</span>}
-          </p>
+          {/* TODO(business): shown once CREDENTIALS.licenceNumber is set in src/lib/company.ts. */}
+          {CREDENTIALS.licenceNumber ? <p className="mt-6 text-xs text-sand/70">Licence no.: {CREDENTIALS.licenceNumber}</p> : null}
         </div>
         <div className={`grid gap-10 sm:grid-cols-2 lg:col-span-8 ${columnGrid}`}>
           {footer.columns.map((column) => (
@@ -179,12 +178,12 @@ export function SiteFooter({ site }: { site: SitePayload }) {
                   </ContactCard>
                 ) : null}
                 <ContactCard icon={<Mail {...iconProps} />} label="B2B / Travel trade">
-                  <a href={`mailto:${contact.emailB2b}`} className={linkClass}>
+                  <a href={mailHref(contact.emailB2b)} className={linkClass}>
                     {contact.emailB2b}
                   </a>
                 </ContactCard>
                 <ContactCard icon={<Mail {...iconProps} />} label="General">
-                  <a href={`mailto:${contact.emailContact}`} className={linkClass}>
+                  <a href={mailHref(contact.emailContact)} className={linkClass}>
                     {contact.emailContact}
                   </a>
                 </ContactCard>

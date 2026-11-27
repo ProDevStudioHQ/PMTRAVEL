@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Icon, TripadvisorIcon, ViatorIcon, WhatsappIcon, isIconName } from "@/components/Icon";
 import { LanguageDropdown } from "@/components/layout/LanguageDropdown";
-import { isExternal, safeHref, telHref, waHref } from "@/lib/site-layout";
+import { isExternal, mailHref, safeHref, telHref, waHref } from "@/lib/site-layout";
 import type { Announcement, AnnouncementColor, TopBarItem } from "@/types/cms";
 
 /** colorToken -> design colour. Text colours measured AA on each fill (decisions.md D9). */
@@ -64,15 +64,15 @@ function kindOf(item: TopBarItem): TopBarItem["type"] {
 function hrefFor(item: TopBarItem): string | null {
   const type = kindOf(item);
   const raw = (item.url ?? "").trim();
-  // "name@example.com" typed as the link: make it a mail link.
-  if (raw && EMAIL_RE.test(raw)) return `mailto:${raw}`;
+  // "name@example.com" or "mailto:name@example.com" typed as the link: one mail link, never "mailto:mailto:".
+  if (raw && EMAIL_RE.test(raw.replace(/^mailto:/i, ""))) return mailHref(raw);
   const given = safeHref(raw);
   if (given) return given;
   const value = item.value || (type !== "TEXT" ? item.label : null);
   if (!value) return null;
   if (type === "PHONE") return telHref(value);
   if (type === "WHATSAPP") return waHref(value);
-  if (type === "EMAIL") return `mailto:${value.trim()}`;
+  if (type === "EMAIL") return mailHref(value);
   // Tripadvisor / Viator: the profile address may be typed as the value.
   if (type === "TRIPADVISOR" || type === "VIATOR") return safeHref(value.trim());
   return null;

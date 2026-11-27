@@ -67,7 +67,8 @@ export const COMPANY = {
 /**
  * Credentials shown in the Proof & Trust section and the footer.
  * TODO(business): supply the licence number and year founded. Until then the
- * site renders a marked placeholder, never an invented figure.
+ * lines that show them are hidden (footer, About, home Proof): never an
+ * invented figure and never a visible placeholder.
  */
 export const CREDENTIALS = {
   licenceNumber: null as string | null,
@@ -103,7 +104,14 @@ export const whatsappLink = (message = WHATSAPP_DEFAULT_MESSAGE) =>
   `${COMPANY.whatsapp.url}?text=${encodeURIComponent(message)}`;
 
 /**
- * The production origin. Canonicals, sitemap, robots and Open Graph always use
- * it, so a staging deployment can never publish staging canonicals.
+ * The one public origin. Canonicals, sitemap, robots, Open Graph and absolute
+ * links all use it. Set NEXT_PUBLIC_SITE_URL to change it (for example while
+ * the site is only live on a temporary domain); leave it unset and the
+ * production domain is used, so a staging deployment never publishes staging
+ * canonicals by accident.
  */
-export const SITE_URL = "https://pm-travelagency.com";
+const ENV_SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim().replace(/\/+$/, "");
+export const SITE_URL = /^https:\/\/[a-z0-9.-]+$/i.test(ENV_SITE_URL) ? ENV_SITE_URL.toLowerCase() : "https://pm-travelagency.com";
+
+/** "pm-travelagency.com" (for display). */
+export const SITE_HOST = SITE_URL.replace(/^https:\/\//, "");

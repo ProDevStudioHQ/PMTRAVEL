@@ -42,12 +42,16 @@ export function safeHref(url: string | null | undefined): string | null {
   if (!value) return null;
   if (value.startsWith("/") && !value.startsWith("//")) return value;
   if (value.startsWith("#")) return value;
+  if (/^mailto:/i.test(value)) return mailHref(value);
   return SAFE_SCHEME.test(value) ? value : null;
 }
 
 export const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
 /** "+212 7 62 45 54 72" -> "tel:+212762455472" */
+/** One mail link from an address typed with or without "mailto:" (never "mailto:mailto:"). */
+export const mailHref = (email: string) => `mailto:${email.trim().replace(/^(mailto:)+/i, "")}`;
+
 export function telHref(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }

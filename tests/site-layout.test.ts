@@ -65,3 +65,13 @@ describe("toNavEntries", () => {
     ]);
   });
 });
+
+describe("mail links", () => {
+  it("never doubles mailto:", async () => {
+    const { mailHref } = await import("@/lib/site-layout");
+    expect(mailHref("b2b@pm-travelagency.com")).toBe("mailto:b2b@pm-travelagency.com");
+    expect(mailHref("mailto:b2b@pm-travelagency.com")).toBe("mailto:b2b@pm-travelagency.com");
+    expect(mailHref(" MAILTO:mailto:b2b@pm-travelagency.com ")).toBe("mailto:b2b@pm-travelagency.com");
+    expect(safeHref("mailto:mailto:b2b@pm-travelagency.com")).toBe("mailto:b2b@pm-travelagency.com");
+  });
+});

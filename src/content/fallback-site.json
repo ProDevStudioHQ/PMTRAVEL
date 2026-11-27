@@ -204,10 +204,10 @@
           },
           {
             "id": "cat_family",
-            "label": "Family",
+            "label": "Family Groups",
             "url": "/tours/family",
             "type": "LINK",
-            "description": "Kid-friendly pacing, camels, gardens and pools.",
+            "description": "Multi-generational programmes, paced for every age.",
             "icon": null,
             "isHighlighted": false,
             "openInNewTab": false,
@@ -216,10 +216,10 @@
           },
           {
             "id": "cat_honeymoon",
-            "label": "Honeymoon",
+            "label": "Honeymoon Programmes",
             "url": "/tours/honeymoon",
             "type": "LINK",
-            "description": "Romantic riads, desert nights and the coast.",
+            "description": "Couples’ itineraries for honeymoon specialists.",
             "icon": null,
             "isHighlighted": false,
             "openInNewTab": false,
@@ -475,12 +475,12 @@
             "openInNewTab": false
           },
           {
-            "label": "Family",
+            "label": "Family Groups",
             "url": "/tours/family",
             "openInNewTab": false
           },
           {
-            "label": "Honeymoon",
+            "label": "Honeymoon Programmes",
             "url": "/tours/honeymoon",
             "openInNewTab": false
           },
