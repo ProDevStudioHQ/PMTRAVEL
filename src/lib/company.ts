@@ -35,7 +35,7 @@ export const COMPANY = {
   geo: null as { latitude: number; longitude: number } | null,
   phone: {
     mobile: { label: "Mobile / WhatsApp", display: "+212 762 455 472", tel: "+212762455472" },
-    landline: { label: "Fixe", display: "+212 524 347 213", tel: "+212524347213" },
+    landline: { label: "Landline", display: "+212 5 24 34 72 13", tel: "+212524347213" },
   },
   whatsapp: {
     number: "212762455472",

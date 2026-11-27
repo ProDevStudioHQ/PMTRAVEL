@@ -1,4 +1,9 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { ArrowUpRight, Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import { MapEmbed } from "@/components/MapEmbed";
+import { WhatsappIcon } from "@/components/Icon";
+import { mailHref, telHref } from "@/lib/site-layout";
 import { cmsPageMetadata } from "@/lib/page-seo";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
@@ -101,7 +106,87 @@ export default function AboutPage() {
         </p>
       </Section>
 
+      <Section tone="sand" aria-labelledby="reach-us">
+        <SectionHeading id="reach-us" eyebrow="Contact & location" title="Reach our Marrakech office">
+          One team for quotes, operations and partners. Write, call or WhatsApp us — or visit the office.
+        </SectionHeading>
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <ul className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            <ContactCard i={0} icon={<Mail aria-hidden="true" size={20} />} label="B2B / Travel trade" href={mailHref(COMPANY.email.b2b)} value={COMPANY.email.b2b} note="Quotes, net rates and partner requests" />
+            <ContactCard i={1} icon={<Mail aria-hidden="true" size={20} />} label="General contact" href={mailHref(COMPANY.email.general)} value={COMPANY.email.general} note="Everything else" />
+            <ContactCard i={2} icon={<WhatsappIcon size={20} />} label="Mobile / WhatsApp" href={COMPANY.whatsapp.url} external value={COMPANY.phone.mobile.display} note="Fastest reply, also while clients travel" />
+            <ContactCard i={3} icon={<Phone aria-hidden="true" size={20} />} label="Landline" href={telHref(COMPANY.phone.landline.tel)} value={COMPANY.phone.landline.display} note="Office line during opening hours" />
+            <Reveal as="li" delay={0.24} className="sm:col-span-2">
+              <div className="h-full rounded-card border border-line bg-ivory p-6 shadow-[0_1px_0_rgb(11_20_38/0.04)]">
+                <div className="flex items-center gap-4">
+                  <IconBox>
+                    <Clock aria-hidden="true" size={20} />
+                  </IconBox>
+                  <div>
+                    <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">Opening hours</p>
+                    <p className="text-sm text-muted">{COMPANY.timezone}</p>
+                  </div>
+                </div>
+                <dl className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {COMPANY.hours.map((h) => (
+                    <div key={h.days} className={`rounded-xl px-4 py-3 ${h.opens ? "bg-sand" : "bg-sand-2"}`}>
+                      <dt className="text-sm text-muted">{h.days}</dt>
+                      <dd className={`mt-0.5 font-medium ${h.opens ? "text-ink" : "text-muted"}`}>{h.time}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </Reveal>
+          </ul>
+
+          <Reveal delay={0.1} className="relative flex min-w-0 flex-col lg:col-span-5">
+            <MapEmbed className="aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[22rem]" />
+            <div className="on-dark mt-4 lg:pointer-events-none lg:absolute lg:inset-x-6 lg:bottom-6 lg:mt-0">
+              <div className="pointer-events-auto flex items-start gap-4 rounded-card bg-navy/95 p-5 text-sand shadow-overlay backdrop-blur-md">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
+                  <MapPin aria-hidden="true" size={20} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-lg leading-tight">{COMPANY.name}</p>
+                  <p className="mt-1 text-sm text-sand/75">{addressOneLine}</p>
+                  <a href={COMPANY.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold underline-offset-4 hover:underline">
+                    <Navigation aria-hidden="true" size={16} /> Get directions
+                    <span className="sr-only"> (opens Google Maps in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </Section>
+
       <CtaBand primaryHref={RFQ_HREF} />
     </>
+  );
+}
+
+function IconBox({ children }: { children: ReactNode }) {
+  return <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy text-gold transition-colors duration-300 group-hover:bg-terracotta-600 group-hover:text-white">{children}</span>;
+}
+
+/** One contact card: the whole card is the link. */
+function ContactCard({ i, icon, label, value, note, href, external = false }: { i: number; icon: ReactNode; label: string; value: string; note: string; href: string; external?: boolean }) {
+  return (
+    <Reveal as="li" delay={i * 0.06}>
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="group flex h-full flex-col rounded-card border border-line bg-ivory p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-overlay focus-visible:-translate-y-1"
+      >
+        <span className="flex items-start justify-between gap-4">
+          <IconBox>{icon}</IconBox>
+          <ArrowUpRight aria-hidden="true" size={18} className="text-muted transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-terracotta-700" />
+        </span>
+        <span className="mt-5 text-xs font-medium tracking-[0.18em] text-muted uppercase">{label}</span>
+        <span translate="no" className={`notranslate mt-1 font-display font-medium [overflow-wrap:anywhere] text-ink ${value.includes("@") ? "text-base xl:text-lg" : "text-lg sm:text-xl"}`}>{value}</span>
+        <span className="mt-2 text-sm text-muted">{note}</span>
+        {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+      </a>
+    </Reveal>
   );
 }

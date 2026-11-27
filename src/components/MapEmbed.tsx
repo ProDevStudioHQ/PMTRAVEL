@@ -11,13 +11,13 @@ import { MapPin } from "lucide-react";
 import { useConsent } from "@/components/layout/CookieBanner";
 import { COMPANY } from "@/lib/company";
 
-export function MapEmbed({ className = "" }: { className?: string }) {
+export function MapEmbed({ className = "aspect-[4/3]" }: { className?: string }) {
   const [clicked, setShow] = useState(false);
   const consent = useConsent();
   const show = clicked || consent === "all";
 
   return (
-    <div className={`relative aspect-[4/3] overflow-hidden rounded-card border border-line bg-sand-2 ${className}`}>
+    <div className={`relative overflow-hidden rounded-card border border-line bg-sand-2 ${className}`}>
       {show ? (
         <iframe
           title="Map showing the PM Travel Agency office in Marrakech"
