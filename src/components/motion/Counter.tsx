@@ -19,7 +19,7 @@ export function Counter({ value, prefix = "", suffix = "", className }: { value:
     if (!inView || reduce || started.current) return;
     started.current = true;
     const controls = animate(0, value, {
-      duration: 1.4,
+      duration: 0.6,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => setDisplay(Math.round(v)),
     });

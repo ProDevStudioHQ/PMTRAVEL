@@ -1,6 +1,6 @@
 import { themeCss } from "@/lib/theme";
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { FloatingWhatsApp, SiteFooter } from "@/components/layout/SiteFooter";
@@ -19,13 +19,12 @@ import { COMPANY, SITE_URL } from "@/lib/company";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { en } from "@/i18n/dictionaries/en";
 
-/** Titles: Cormorant Garamond 500–600, plus italic for the one highlighted word per title. Self-hosted by next/font. */
-const cormorant = Cormorant_Garamond({
+/** Headings: Fraunces (variable serif), plus italic for the one highlighted word per title. Self-hosted by next/font. */
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["500", "600"],
   style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-cormorant",
+  variable: "--font-fraunces",
 });
 
 /** Body and UI: Inter, variable. */
@@ -79,7 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const contact = siteContact(site);
   const { isEnabled: preview } = await draftMode();
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
       <body id="top">
         {/* Website → Colours (CRM). Only whitelisted variables and #rrggbb values, see src/lib/theme.ts. */}
         {themeCss(site.theme) ? <style id="cms-theme" dangerouslySetInnerHTML={{ __html: themeCss(site.theme) }} /> : null}

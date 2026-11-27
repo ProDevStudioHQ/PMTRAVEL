@@ -22,7 +22,7 @@ export function ProcessTimeline({ steps, onDark = false }: { steps: readonly Ste
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           />
         )}
       </div>
@@ -34,7 +34,7 @@ export function ProcessTimeline({ steps, onDark = false }: { steps: readonly Ste
           initial={reduce ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 + i * 0.25 }}
+          transition={{ duration: 0.5, ease: "easeOut", delay: 0.1 + i * 0.12 }}
         >
           <span
             className={`relative z-10 grid size-12 shrink-0 place-items-center rounded-full border font-display text-lg ${

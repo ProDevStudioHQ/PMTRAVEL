@@ -1,98 +1,7 @@
 @import "tailwindcss";
 
-/*
-  PM Travel Agency design system, 2026-11 "Moroccan luxury" (docs/decisions.md D9):
-  terracotta, majorelle, gold, zellige, indigo on sand and ivory.
-  This file is the ONLY place a hex value may appear.
-
-  Measured contrast (WCAG 2.x):
-    ink on sand 14.62 · ink on ivory 16.18 · muted on sand 6.25 · muted on ivory 6.9
-    white on terracotta 5.06 · white on terracotta-hover 6.89 · white on zellige 6.40
-    terracotta-700 on sand 5.83 · terracotta-300 on indigo 7.00
-    majorelle on ivory 7.17 · zellige on ivory 6.00 · gold-700 on ivory 5.00 · gastronomy-700 on ivory 5.10
-    ivory on indigo 14.96 · gold on indigo 6.06 · gold on indigo-2 5.24
-  Brand terracotta #B5502E on sand is 4.28, so small terracotta TEXT on light
-  surfaces (links, eyebrows) uses terracotta-700 (#96401F, the hover shade).
-  Gold is decoration only on light surfaces (2.47); as text it appears on indigo only.
-*/
-@theme {
-  --color-red-*: initial;
-
-  /* ---- Brand ---- */
-  --color-terracotta: #b5502e; /* primary buttons, icons, rules */
-  --color-terracotta-600: #b5502e; /* filled CTAs (white text 5.06) */
-  --color-terracotta-700: #96401f; /* hover, and terracotta text on light surfaces */
-  --color-terracotta-300: #e59a72; /* terracotta text on indigo */
-  --color-majorelle: #1f4fa8;
-  --color-gold: #c9973a; /* decoration only on light surfaces */
-  --color-gold-700: #8a6424; /* gold-family text on ivory/sand */
-  --color-zellige: #1e6b52; /* B2B badges, WhatsApp */
-  --color-gastronomy: #c8742b;
-  --color-gastronomy-700: #9a5a1c;
-  --color-indigo: #14213d; /* footer, dark sections, header on scroll */
-  --color-indigo-2: #1c2c4f;
-  --color-ink: #1e1a17;
-  --color-muted: #5e544b;
-  --color-sand: #f4ebdd; /* page background */
-  --color-sand-2: #ede1cf;
-  --color-ivory: #fbf7f0; /* cards */
-  --color-clay: #e6d5c3; /* borders */
-  --color-white: #ffffff;
-  --color-line: #e6d5c3;
-  --color-whatsapp: #1e6b52;
-  --color-linkedin: #0a66c2; /* LinkedIn brand blue, 5.7 with white */
-
-  /* ---- Earlier names, mapped onto this palette so every page re-skins ---- */
-  --color-midnight: #14213d;
-  --color-midnight-2: #1c2c4f;
-  --color-red-900: #14213d;
-  --color-red-600: #b5502e;
-  --color-red-050: #fbf7f0;
-  --color-ink-900: #1e1a17;
-  --color-ink-500: #5e544b;
-  --color-paper: #f4ebdd;
-  --color-paper-2: #fbf7f0;
-  --color-rule: #e6d5c3;
-
-  --color-status-verified: #1e6b52;
-  --color-status-progress: #8a6424;
-
-  /* ---- Fonts ---- */
-  --font-display: var(--font-cormorant), ui-serif, Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif;
-  --font-evidence: var(--font-cormorant), ui-serif, Georgia, serif;
-
-  /* ---- Type scale (legacy steps, still used by content pages) ---- */
-  --text-xs: 0.8125rem;
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.9375rem;
-  --text-sm--line-height: 1.6;
-  --text-base: 1.0625rem;
-  --text-base--line-height: 1.7;
-  --text-lg: 1.25rem;
-  --text-lg--line-height: 1.5;
-  --text-xl: 1.75rem;
-  --text-xl--line-height: 1.2;
-  --text-2xl: 2.375rem;
-  --text-2xl--line-height: 1.1;
-  --text-3xl: 3.5rem;
-  --text-3xl--line-height: 1.05;
-  --text-4xl: 4.75rem;
-  --text-4xl--line-height: 1.02;
-
-  --radius-control: 12px;
-  --radius-card: 16px;
-
-  --shadow-raised: 0 1px 2px rgb(91 58 41 / 0.06), 0 6px 18px -6px rgb(91 58 41 / 0.14);
-  --shadow-overlay: 0 8px 24px rgb(20 33 61 / 0.1), 0 24px 60px rgb(20 33 61 / 0.14);
-  --shadow-lift: 0 18px 40px -12px rgb(91 58 41 / 0.25);
-  --shadow-warm: 0 18px 40px -12px rgb(91 58 41 / 0.25);
-
-  --container-site: 1280px;
-
-  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* Design tokens (colours, fonts, radii, shadows): src/styles/tokens.css is the only place they are defined. */
+@import "../styles/tokens.css";
 
 :root {
   color-scheme: light;
@@ -258,20 +167,20 @@ body {
 }
 .reveal-words > .w > span {
   display: inline-block;
-  animation: word-in 0.8s var(--ease-premium) both;
+  animation: word-in var(--duration-enter) var(--ease-premium) both;
 }
-.reveal-words > .w:nth-child(1) > span { animation-delay: 0.10s; }
-.reveal-words > .w:nth-child(2) > span { animation-delay: 0.16s; }
-.reveal-words > .w:nth-child(3) > span { animation-delay: 0.22s; }
-.reveal-words > .w:nth-child(4) > span { animation-delay: 0.28s; }
-.reveal-words > .w:nth-child(5) > span { animation-delay: 0.34s; }
-.reveal-words > .w:nth-child(6) > span { animation-delay: 0.40s; }
-.reveal-words > .w:nth-child(7) > span { animation-delay: 0.46s; }
-.reveal-words > .w:nth-child(8) > span { animation-delay: 0.52s; }
-.reveal-words > .w:nth-child(9) > span { animation-delay: 0.58s; }
-.reveal-words > .w:nth-child(10) > span { animation-delay: 0.64s; }
-.reveal-words > .w:nth-child(11) > span { animation-delay: 0.70s; }
-.reveal-words > .w:nth-child(n + 12) > span { animation-delay: 0.76s; }
+.reveal-words > .w:nth-child(1) > span { animation-delay: 0.04s; }
+.reveal-words > .w:nth-child(2) > span { animation-delay: 0.08s; }
+.reveal-words > .w:nth-child(3) > span { animation-delay: 0.12s; }
+.reveal-words > .w:nth-child(4) > span { animation-delay: 0.16s; }
+.reveal-words > .w:nth-child(5) > span { animation-delay: 0.20s; }
+.reveal-words > .w:nth-child(6) > span { animation-delay: 0.24s; }
+.reveal-words > .w:nth-child(7) > span { animation-delay: 0.28s; }
+.reveal-words > .w:nth-child(8) > span { animation-delay: 0.32s; }
+.reveal-words > .w:nth-child(9) > span { animation-delay: 0.36s; }
+.reveal-words > .w:nth-child(10) > span { animation-delay: 0.40s; }
+.reveal-words > .w:nth-child(11) > span { animation-delay: 0.44s; }
+.reveal-words > .w:nth-child(n + 12) > span { animation-delay: 0.48s; }
 
 @keyframes fade-up {
   from {
@@ -284,15 +193,15 @@ body {
   }
 }
 .fade-up {
-  animation: fade-up 0.8s var(--ease-premium) both;
+  animation: fade-up var(--duration-enter) var(--ease-premium) both;
 }
-.delay-1 { animation-delay: 0.55s; }
-.delay-2 { animation-delay: 0.7s; }
-.delay-3 { animation-delay: 0.85s; }
-.delay-4 { animation-delay: 0.95s; }
-.delay-5 { animation-delay: 1.05s; }
-.delay-6 { animation-delay: 1.15s; }
-.delay-7 { animation-delay: 1.25s; }
+.delay-1 { animation-delay: 0.12s; }
+.delay-2 { animation-delay: 0.22s; }
+.delay-3 { animation-delay: 0.32s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.46s; }
+.delay-6 { animation-delay: 0.52s; }
+.delay-7 { animation-delay: 0.58s; }
 
 /* Ken Burns: slow zoom on hero photographs. Transform only, so no layout shift. */
 @keyframes ken-burns {
@@ -482,6 +391,15 @@ details[open] .acc-body {
 }
 .pm-reveal {
   animation: pm-reveal 520ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Glass card for dark sections: translucent, blurred, hairline border. */
+.glass {
+  background-color: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-glass);
 }
 
 /* ---- B2B pro pages ---- */
