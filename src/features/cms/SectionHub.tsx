@@ -1,6 +1,7 @@
 import { LeisureHub } from "@/components/templates/LeisureHub";
 import { LeisureCard } from "@/components/templates/LeisureCard";
 import { CategoryCard } from "@/features/cms/CategoryCard";
+import { AllProgrammes } from "@/features/cms/AllProgrammes";
 import { CmsImage } from "@/features/cms/CmsImage";
 import { ProgrammesSection } from "@/features/cms/ProgrammesSection";
 import { SECTIONS, localCategory, type SectionKey } from "@/features/cms/sections";
@@ -16,14 +17,15 @@ type HubCopy = {
 
 /**
  * /experiences and /tours: the categories grid (CRM order, with the
- * hand-written categories' cards where they exist) and featured programmes.
+ * hand-written categories' cards where they exist), then featured programmes
+ * (/experiences) or every programme with search and filters (/tours).
  * If the CRM is down the hand-written categories still show.
  */
-export async function SectionHub({ sectionKey, copy }: { sectionKey: SectionKey; copy: HubCopy }) {
+export async function SectionHub({ sectionKey, copy, allProgrammes = false }: { sectionKey: SectionKey; copy: HubCopy; allProgrammes?: boolean }) {
   const cfg = SECTIONS[sectionKey];
   const [categories, featured] = await Promise.all([
     getCategories(cfg.section),
-    getProgrammes({ section: cfg.section, featured: true, limit: 6 }),
+    allProgrammes ? null : getProgrammes({ section: cfg.section, featured: true, limit: 6 }),
   ]);
 
   const seen = new Set<string>();
@@ -59,7 +61,9 @@ export async function SectionHub({ sectionKey, copy }: { sectionKey: SectionKey;
       listIntro={copy.listIntro}
       cards={cards}
     >
-      {featured && featured.items.length > 0 ? (
+      {allProgrammes ? (
+        <AllProgrammes />
+      ) : featured && featured.items.length > 0 ? (
         <ProgrammesSection
           list={{ ...featured, totalPages: 1 }}
           path={`/${cfg.segment}`}
