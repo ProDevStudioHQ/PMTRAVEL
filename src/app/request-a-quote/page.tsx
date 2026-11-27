@@ -10,9 +10,10 @@ import { CtaBand } from "@/components/CtaBand";
 import { WhatsappIcon } from "@/components/Icon";
 import { COMPANY, RFQ_HREF, whatsappLink } from "@/lib/company";
 import { PARTNER_PROCESS } from "@/content/b2b";
+import { en } from "@/i18n/dictionaries/en";
 
 export const generateMetadata = cmsPageMetadata({
-  title: "Request a B2B Quote | Morocco Net Rates",
+  title: "Request a B2B Proposal | Morocco Net Rates",
   description:
     "Request a B2B quote for Morocco: send dates, pax, service level and destinations. Costed proposal at net rates within 24h for standard requests.",
   path: RFQ_HREF,
@@ -23,10 +24,10 @@ export default function RequestQuotePage() {
     <>
       <section className="on-dark surface-deep bg-midnight text-sand">
         <Container className="pt-28 pb-14 lg:pt-36 lg:pb-20">
-          <Breadcrumbs trail={[{ href: RFQ_HREF, label: "Request a Quote" }]} onDark />
+          <Breadcrumbs trail={[{ href: RFQ_HREF, label: "Request a B2B Proposal" }]} onDark />
           <p className="eyebrow eyebrow-on-dark fade-up mt-10">For travel professionals</p>
           <h1 className="t-hero mt-4 max-w-4xl !text-[clamp(2.5rem,5vw,4.5rem)] text-sand">
-            <RevealWords text="Request a B2B Quote" />
+            <RevealWords text="Request a B2B Proposal" />
           </h1>
           <p className="fade-up delay-1 mt-6 max-w-2xl text-lg text-sand/80">
             Send your brief. We reply with a costed, day-by-day proposal at net rates — within 24 hours for standard requests. Sent to {COMPANY.email.b2b}.
@@ -76,7 +77,7 @@ export default function RequestQuotePage() {
                 </li>
               </ul>
               <ButtonLink href={whatsappLink("Hello, I'd like to send a brief for a Morocco programme.")} variant="whatsapp" tone="dark" icon={<WhatsappIcon size={18} />} className="mt-6 w-full">
-                WhatsApp the Ops Desk
+                {en.cta.whatsappOps}
               </ButtonLink>
             </div>
           </aside>
@@ -85,7 +86,7 @@ export default function RequestQuotePage() {
       <CtaBand
         title="Rather talk it through first?"
         body="Call or message the operations desk, or visit the office in Marrakech. We are happy to shape the brief with you."
-        primaryLabel="Contact the office"
+        primaryLabel={en.cta.contact}
         primaryHref="/contact"
       />
     </>

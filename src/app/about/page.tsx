@@ -13,7 +13,7 @@ import type { IconName } from "@/components/Icon";
 import { en } from "@/i18n/dictionaries/en";
 
 export const generateMetadata = cmsPageMetadata({
-  title: "About Us | Marrakech DMC & Ground Handler",
+  title: "Company Presentation | Marrakech DMC & Ground Handler",
   description:
     "About PM Travel Agency by Prestige Majestic Projects & Events: a Marrakech-based Morocco DMC working only with travel agencies, operators and MICE planners.",
   path: "/about",
@@ -30,11 +30,11 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About us"
+        eyebrow="Company presentation"
         title="A Marrakech DMC that works for the travel trade"
         standfirst={`${COMPANY.legalLine}: Morocco programmes designed, contracted and operated by one local team.`}
         imageKey="e16-ben-youssef-madrasa"
-        trail={[{ href: "/about", label: "About" }]}
+        trail={[{ href: "/about", label: "Company Presentation" }]}
       >
         <ButtonLink href={PARTNER_HREF} tone="dark" arrow>
           {en.cta.partner}

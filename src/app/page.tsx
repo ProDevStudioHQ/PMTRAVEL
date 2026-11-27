@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, Plus, Quote } from "lucide-react";
 import { cmsPageMetadata } from "@/lib/page-seo";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
+import { upgradeLabel } from "@/lib/site-layout";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -91,7 +92,7 @@ export default async function HomePage() {
           .slice(0, 2)
           .map((b, i) => (
             <ButtonLink key={`${b.title}-${i}`} href={b.href!} tone="dark" variant={i === 0 ? undefined : "secondary"} arrow={i === 0}>
-              {b.title}
+              {upgradeLabel(b.title ?? "")}
             </ButtonLink>
           ))}
       </PageHero>
@@ -145,7 +146,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading id="services" eyebrow={services.eyebrow ?? undefined} title={services.title ?? ""} />
             <Link href="/b2b/dmc-services" className="group inline-flex min-h-11 shrink-0 items-center gap-2 font-medium text-terracotta-700">
-              All DMC services <ArrowRight aria-hidden="true" size={18} className="arrow-slide" />
+              Work With Our DMC <ArrowRight aria-hidden="true" size={18} className="arrow-slide" />
             </Link>
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -173,7 +174,7 @@ export default async function HomePage() {
           <ProcessTimeline steps={process.cards.map((c) => ({ title: c.title, body: c.body }))} />
           <div className="mt-14 flex justify-center">
             <ButtonLink href={RFQ_HREF} arrow>
-              Send your brief
+              {en.cta.brief}
             </ButtonLink>
           </div>
         </Section>
@@ -202,7 +203,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <Link href="/experiences" className="group inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-terracotta-700 lg:ml-auto">
-              All experiences <ArrowRight aria-hidden="true" size={16} className="arrow-slide" />
+              {en.cta.experiences} <ArrowRight aria-hidden="true" size={16} className="arrow-slide" />
             </Link>
           </div>
         </section>

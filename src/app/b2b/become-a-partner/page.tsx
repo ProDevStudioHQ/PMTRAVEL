@@ -107,7 +107,7 @@ export default function BecomeAPartnerPage() {
             <EnquiryForm
               kind="partner"
               fields={PARTNER_FIELDS}
-              submitLabel="Send application"
+              submitLabel="Join Our Partner Network"
               successTitle="Application received"
               successBody="Thank you. Our partnerships team will review it and contact you with our partner terms."
             />

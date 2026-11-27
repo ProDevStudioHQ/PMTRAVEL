@@ -14,7 +14,28 @@ export const BUSINESS_TYPES = [
   "Other",
 ] as const;
 
+/** Hotel category on the quote form (field name kept as serviceLevel for the CRM). */
 export const SERVICE_LEVELS = ["Boutique riads", "4-star", "5-star", "Luxury / palace", "Mixed", "Not sure yet"] as const;
+
+export const TRAVEL_STYLES = [
+  "Luxury",
+  "Culture & heritage",
+  "Desert & adventure",
+  "Family group",
+  "Honeymoon",
+  "Group tour",
+  "MICE / incentive",
+  "Tailor-made / mixed",
+] as const;
+
+export const BUDGET_RANGES = [
+  "Under €1,000 pp",
+  "€1,000–2,000 pp",
+  "€2,000–3,500 pp",
+  "€3,500–5,000 pp",
+  "€5,000+ pp",
+  "Not sure yet",
+] as const;
 
 export const QUOTE_DESTINATIONS = [
   "Marrakech",

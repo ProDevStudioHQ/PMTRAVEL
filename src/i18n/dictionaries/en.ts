@@ -5,13 +5,19 @@
  */
 export const en = {
   cta: {
-    quote: "Request a Quote",
-    b2bQuote: "Request a B2B Quote",
-    partner: "Become a Partner",
+    // One best label per job (2026-11 CTA list).
+    quote: "Request a B2B Proposal",
+    b2bQuote: "Request a B2B Proposal",
+    partner: "Become a B2B Partner",
     login: "Partner Login",
-    whatsappOps: "WhatsApp the Ops Desk",
-    requestThis: "Request this for your clients",
+    whatsappOps: "Talk to Our B2B Team",
+    requestThis: "Request Net Rates",
     explore: "Explore",
+    brief: "Send Your Brief",
+    tailorMade: "Create a Tailor-Made Trip",
+    programmes: "View Morocco Programmes",
+    experiences: "Explore B2B Experiences",
+    contact: "Speak With a Morocco Expert",
   },
   nav: {
     menu: "Menu",

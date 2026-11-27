@@ -37,7 +37,7 @@ export default async function NotFound() {
             Back to home
           </ButtonLink>
           <ButtonLink href={RFQ_HREF} variant="secondary" tone="dark">
-            Request a Quote
+            Request a B2B Proposal
           </ButtonLink>
         </div>
       </Container>

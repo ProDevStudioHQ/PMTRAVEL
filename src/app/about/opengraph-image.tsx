@@ -5,5 +5,5 @@ export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return ogImage({ title: "A Marrakech DMC that works for the travel trade", eyebrow: "About us", imageKey: "e16-ben-youssef-madrasa" });
+  return ogImage({ title: "A Marrakech DMC that works for the travel trade", eyebrow: "Company presentation", imageKey: "e16-ben-youssef-madrasa" });
 }

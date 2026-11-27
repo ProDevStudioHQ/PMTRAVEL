@@ -1,38 +1,36 @@
 import type { FieldConfig } from "@/components/forms/fields";
-import { BUSINESS_TYPES, QUOTE_DESTINATIONS, SERVICE_LEVELS } from "@/features/enquiry/options";
+import { BUDGET_RANGES, SERVICE_LEVELS, TRAVEL_STYLES } from "@/features/enquiry/options";
 
-/** Request a Quote: the fields from the brief. Sent to b2b@pm-travelagency.com. */
+/**
+ * The B2B quote request: twelve short fields, one form everywhere (the quote
+ * page, B2B pages and programme pages). Five are required; the rest are
+ * quick picks. Sent to the CRM, else b2b@pm-travelagency.com.
+ */
 export const QUOTE_FIELDS: FieldConfig[] = [
   { name: "agency", label: "Agency name", type: "text", required: true, autoComplete: "organization" },
-  { name: "businessType", label: "Type of business", type: "select", options: BUSINESS_TYPES },
-  { name: "contactName", label: "Contact name", type: "text", required: true, autoComplete: "name" },
+  { name: "country", label: "Country", type: "text", required: true, autoComplete: "country-name" },
+  { name: "contactName", label: "Contact person", type: "text", required: true, autoComplete: "name" },
   { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
-  { name: "whatsapp", label: "WhatsApp", type: "tel", autoComplete: "tel", hint: "With country code, e.g. +33 6 12 34 56 78" },
-  { name: "pax", label: "Number of travellers (pax)", type: "number", required: true, min: 1 },
+  { name: "whatsapp", label: "WhatsApp", type: "tel", autoComplete: "tel", placeholder: "+33 6 12 34 56 78" },
+  { name: "pax", label: "Number of travellers", type: "number", required: true, min: 1 },
   { name: "dateFrom", label: "Travel dates: from", type: "date" },
   { name: "dateTo", label: "Travel dates: to", type: "date" },
-  { name: "serviceLevel", label: "Service level", type: "select", options: SERVICE_LEVELS },
-  { name: "budget", label: "Budget per person", type: "text", hint: "A range is fine, e.g. €1,500–2,000 land only" },
-  { name: "destinations", label: "Destinations", type: "checkboxes", options: QUOTE_DESTINATIONS },
+  { name: "nights", label: "Number of nights", type: "number", min: 1 },
+  { name: "travelStyle", label: "Travel style", type: "select", options: TRAVEL_STYLES },
+  { name: "serviceLevel", label: "Hotel category", type: "select", options: SERVICE_LEVELS },
+  { name: "budget", label: "Budget range", type: "select", options: BUDGET_RANGES },
   {
     name: "notes",
-    label: "Notes",
+    label: "Special requests",
     type: "textarea",
-    placeholder: "Client profile, must-dos, flights, rooming, white-label requirements…",
-    rows: 5,
+    placeholder: "Must-dos, cities, flights, rooming, white-label documents…",
+    rows: 4,
+    wide: true,
   },
 ];
 
-/** Short version for B2B and product pages. */
-export const QUICK_QUOTE_FIELDS: FieldConfig[] = [
-  { name: "agency", label: "Agency name", type: "text", required: true, autoComplete: "organization" },
-  { name: "contactName", label: "Contact name", type: "text", required: true, autoComplete: "name" },
-  { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
-  { name: "whatsapp", label: "WhatsApp", type: "tel", autoComplete: "tel" },
-  { name: "pax", label: "Pax", type: "number", required: true, min: 1 },
-  { name: "dateFrom", label: "Travel from", type: "date" },
-  { name: "notes", label: "Your brief", type: "textarea", rows: 4, placeholder: "Dates, destinations, service level, budget per person…" },
-];
+/** Same form on B2B and programme pages. */
+export const QUICK_QUOTE_FIELDS = QUOTE_FIELDS;
 
 /** The short partner application: five fields, so applying takes a minute. */
 export const PARTNER_FIELDS: FieldConfig[] = [

@@ -197,7 +197,7 @@ export function DestinationPage({
         ]}
       >
         <Link href={RFQ_HREF} className={pillLight}>
-          Request a B2B quote
+          Request a B2B Proposal
           <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
         </Link>
         <a href="#operate" className={pillOutline}>
@@ -230,7 +230,7 @@ export function DestinationPage({
                   href={RFQ_HREF}
                   className="group flex min-h-11 items-center justify-between text-sm font-semibold text-red-600"
                 >
-                  Request a B2B quote
+                  Request a B2B Proposal
                   <ArrowRight aria-hidden="true" size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -355,7 +355,7 @@ export function DestinationPage({
           <p className="measure mt-5 text-lg text-paper/90">{cta.body}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={RFQ_HREF} className={pillLight}>
-              Request a B2B quote
+              Request a B2B Proposal
               <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
             </Link>
           </div>

@@ -83,10 +83,23 @@ export function splitHours(openingHours: string) {
     .filter(Boolean);
 }
 
+/**
+ * Old default labels still saved in the CRM -> the current wording. Only these
+ * exact old labels change; anything an editor typed themselves is kept.
+ */
+const LABEL_UPGRADES: Record<string, string> = {
+  about: "Company Presentation",
+  "about us": "Company Presentation",
+  "request a quote": "Request a B2B Proposal",
+  "request a b2b quote": "Request a B2B Proposal",
+  "become a partner": "Become a B2B Partner",
+};
+export const upgradeLabel = (label: string) => LABEL_UPGRADES[label.trim().toLowerCase()] ?? label;
+
 function toLink(item: NavItem): NavLink | null {
   const href = safeHref(item.url);
   if (!href) return null;
-  return { href, label: item.label, ...(item.description ? { blurb: item.description } : {}), ...(item.openInNewTab ? { newTab: true } : {}) };
+  return { href, label: upgradeLabel(item.label), ...(item.description ? { blurb: item.description } : {}), ...(item.openInNewTab ? { newTab: true } : {}) };
 }
 
 /** CRM nav items -> the header's NavEntry list. Items without a usable link are dropped. */
@@ -97,7 +110,7 @@ export function toNavEntries(items: NavItem[]): NavEntry[] {
     const href = safeHref(item.url);
     const children = item.children.map(toLink).filter((l): l is NavLink => l !== null);
     if (children.length === 0) {
-      if (href) entries.push({ id: item.id, label: item.label, href, ...(item.openInNewTab ? { newTab: true } : {}) });
+      if (href) entries.push({ id: item.id, label: upgradeLabel(item.label), href, ...(item.openInNewTab ? { newTab: true } : {}) });
       continue;
     }
     const kind = item.type === "MEGA_MENU" ? "mega" : "list";
@@ -121,6 +134,6 @@ export function toNavEntries(items: NavItem[]): NavEntry[] {
 export function toNavButtons(items: NavItem[]): NavButton[] {
   return items.flatMap((item) => {
     const href = safeHref(item.url);
-    return href ? [{ id: item.id, label: item.label, href, style: item.buttonStyle ?? "PRIMARY", newTab: item.openInNewTab }] : [];
+    return href ? [{ id: item.id, label: upgradeLabel(item.label), href, style: item.buttonStyle ?? "PRIMARY", newTab: item.openInNewTab }] : [];
   });
 }

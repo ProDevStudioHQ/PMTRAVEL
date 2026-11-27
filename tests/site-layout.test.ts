@@ -61,8 +61,15 @@ describe("toNavEntries", () => {
   it("maps buttons with their style", () => {
     expect(toNavButtons(site.nav.buttons).map((b) => [b.label, b.style])).toEqual([
       ["Partner Login", "OUTLINE"],
-      ["Request a Quote", "PRIMARY"],
+      ["Request a B2B Proposal", "PRIMARY"],
     ]);
+  });
+
+  it("upgrades only the old default labels", async () => {
+    const { upgradeLabel } = await import("@/lib/site-layout");
+    expect(upgradeLabel("About")).toBe("Company Presentation");
+    expect(upgradeLabel(" request a quote ")).toBe("Request a B2B Proposal");
+    expect(upgradeLabel("Our story")).toBe("Our story");
   });
 });
 

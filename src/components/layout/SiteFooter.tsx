@@ -16,7 +16,7 @@ import { NavAnchor } from "@/components/layout/NavAnchor";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { NEWSLETTER_FIELDS } from "@/components/forms/configs";
 import { CREDENTIALS } from "@/lib/company";
-import { mailHref, safeHref, siteContact, splitHours } from "@/lib/site-layout";
+import { mailHref, safeHref, siteContact, splitHours, upgradeLabel } from "@/lib/site-layout";
 import { en } from "@/i18n/dictionaries/en";
 import type { Link as CmsLink, SitePayload, SocialLink } from "@/types/cms";
 
@@ -24,7 +24,7 @@ import type { Link as CmsLink, SitePayload, SocialLink } from "@/types/cms";
 const usable = (links: CmsLink[]) =>
   links.flatMap((l) => {
     const href = safeHref(l.url);
-    return href ? [{ href, label: l.label, newTab: l.openInNewTab }] : [];
+    return href ? [{ href, label: upgradeLabel(l.label), newTab: l.openInNewTab }] : [];
   });
 
 function Column({ title, links }: { title: string; links: CmsLink[] }) {

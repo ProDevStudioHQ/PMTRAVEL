@@ -175,7 +175,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
             <SectionHeading id="quote-title" eyebrow="Request a quote" title="Send us your brief">
               A costed proposal at net rates, within 24 hours for standard requests. For the full form, use{" "}
               <Link href={RFQ_HREF} className="text-terracotta-700 underline underline-offset-4">
-                Request a Quote
+                the full quote form
               </Link>
               .
             </SectionHeading>
@@ -199,7 +199,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
               idPrefix={`quote-${audience.slug}`}
               fields={QUICK_QUOTE_FIELDS}
               defaults={{ businessType: audience.formType }}
-              submitLabel="Send my brief"
+              submitLabel="Send Your Brief"
               successTitle="Brief received"
               successBody="Our operations team is on it. Expect a costed proposal within 24 hours for standard requests."
             />

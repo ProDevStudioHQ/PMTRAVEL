@@ -66,7 +66,7 @@ export default function DestinationsPage() {
           <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
         </a>
         <Link href={RFQ_HREF} className={`${pill} border border-paper/60 text-paper hover:bg-paper hover:text-ink-900`}>
-          Request a B2B quote
+          Request a B2B Proposal
         </Link>
       </DestinationHero>
 
@@ -117,7 +117,7 @@ export default function DestinationsPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={RFQ_HREF} className={`${pill} bg-paper text-red-900 hover:bg-red-050`}>
-              Request a B2B quote
+              Request a B2B Proposal
               <ArrowRight aria-hidden="true" size={16} strokeWidth={2} />
             </Link>
           </div>

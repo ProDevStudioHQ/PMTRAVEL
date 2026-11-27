@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { ANNUAL_PAX, BUSINESS_TYPES, QUOTE_DESTINATIONS, SERVICE_LEVELS } from "./options";
+import { ANNUAL_PAX, BUSINESS_TYPES, QUOTE_DESTINATIONS, SERVICE_LEVELS, TRAVEL_STYLES } from "./options";
 
 const req = (label: string, max = 200) =>
   z.string().trim().min(2, `Enter ${label}.`).max(max, `Keep ${label} under ${max} characters.`);
@@ -18,6 +18,7 @@ const phone = z
 
 export const quoteSchema = z.object({
   agency: req("your agency name"),
+  country: req("your country", 100),
   businessType: z.enum(BUSINESS_TYPES).optional().or(z.literal("")),
   contactName: req("a contact name"),
   email,
@@ -25,8 +26,11 @@ export const quoteSchema = z.object({
   dateFrom: opt(20),
   dateTo: opt(20),
   pax: z.coerce.number({ message: "Enter the number of travellers." }).int().min(1, "Enter at least 1 traveller.").max(5000),
+  nights: z.string().trim().regex(/^d{0,3}$/, "Enter a number of nights.").optional().or(z.literal("")),
+  travelStyle: z.enum(TRAVEL_STYLES).optional().or(z.literal("")),
   serviceLevel: z.enum(SERVICE_LEVELS).optional().or(z.literal("")),
   destinations: z.array(z.enum(QUOTE_DESTINATIONS)).max(QUOTE_DESTINATIONS.length).default([]),
+  // A range from the list; older free-text values still pass.
   budget: opt(100),
   notes: opt(4000),
   product: opt(200),

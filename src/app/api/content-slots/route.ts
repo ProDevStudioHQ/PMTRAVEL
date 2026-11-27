@@ -26,7 +26,7 @@ const MAIN_LABELS: Record<string, string> = {
   "/experiences": "Experiences",
   "/tours": "Tours",
   "/b2b": "B2B & DMC",
-  "/about": "About us",
+  "/about": "Company presentation",
   "/journal": "Journal",
   "/gallery": "Gallery",
   "/contact": "Contact",

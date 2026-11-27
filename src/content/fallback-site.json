@@ -325,7 +325,7 @@
           },
           {
             "id": "n4g",
-            "label": "Become a Partner",
+            "label": "Become a B2B Partner",
             "url": "/b2b/become-a-partner",
             "type": "LINK",
             "description": "Apply for partner rates and support",
@@ -350,7 +350,7 @@
         "children": [
           {
             "id": "nav_about",
-            "label": "About",
+            "label": "Company Presentation",
             "url": "/about",
             "type": "LINK",
             "description": "Who we are and how we work.",
@@ -414,7 +414,7 @@
       },
       {
         "id": "btn_quote",
-        "label": "Request a Quote",
+        "label": "Request a B2B Proposal",
         "url": "/request-a-quote",
         "type": "BUTTON",
         "description": null,
@@ -511,7 +511,7 @@
             "openInNewTab": false
           },
           {
-            "label": "Become a Partner",
+            "label": "Become a B2B Partner",
             "url": "/b2b/become-a-partner",
             "openInNewTab": false
           },
@@ -527,7 +527,7 @@
         "title": "Company",
         "links": [
           {
-            "label": "About",
+            "label": "Company Presentation",
             "url": "/about",
             "openInNewTab": false
           },

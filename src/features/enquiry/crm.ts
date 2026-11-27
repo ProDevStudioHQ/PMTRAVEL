@@ -81,8 +81,11 @@ export function toLeadInput(kind: EnquiryKind, data: Record<string, unknown>, ct
     body = str(data.notes);
     extra = lines([
       ["Requested product", data.product],
-      ["Service level", data.serviceLevel],
-      ["Budget per person", data.budget],
+      ["Country", data.country],
+      ["Nights", data.nights],
+      ["Travel style", data.travelStyle],
+      ["Hotel category", data.serviceLevel],
+      ["Budget range", data.budget],
       ["Destinations", data.destinations],
       ["Business type", clientType ? undefined : businessType],
     ]);

@@ -21,7 +21,7 @@ export function QuoteFormInner({ product = "" }: { product?: string }) {
       kind="quote"
       fields={QUICK_QUOTE_FIELDS}
       defaults={product ? { product, notes: `Interested in: ${product}\n` } : {}}
-      submitLabel="Send quote request"
+      submitLabel="Request a B2B Proposal"
       successTitle="Quote request received"
       successBody="Thank you. Our operations team will review your brief and send a costed proposal, within 24 hours for standard requests."
     />

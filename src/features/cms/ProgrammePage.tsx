@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BedDouble, Check, ChevronDown, Coffee, Download, FileLock2, FileText, Moon, Route, Users, Utensils, X } from "lucide-react";
 import { buttonClasses, ButtonLink } from "@/components/Button";
+import { en } from "@/i18n/dictionaries/en";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -196,7 +197,7 @@ export function ProgrammePage({ sectionKey, programme }: { sectionKey: SectionKe
         }
       >
         <ButtonLink href="#quote" tone="dark" arrow>
-          Request a quote
+          {en.cta.requestThis}
         </ButtonLink>
       </PageHero>
 
@@ -321,7 +322,7 @@ export function ProgrammePage({ sectionKey, programme }: { sectionKey: SectionKe
             <EnquiryForm
               kind="quote"
               fields={QUICK_QUOTE_FIELDS}
-              submitLabel="Request this programme"
+              submitLabel="Request Net Rates"
               successTitle="Quote request received"
               successBody="We will send a costed proposal for this programme."
               defaults={{ product: programme.title, programmeSlug: programme.slug }}
@@ -334,7 +335,7 @@ export function ProgrammePage({ sectionKey, programme }: { sectionKey: SectionKe
       <CtaBand
         title={`Sell ${programme.title} to your clients.`}
         body="Our operations desk adapts it to your dates, pax and service level and sends a costed proposal at net rates."
-        primaryLabel="Request a quote"
+        primaryLabel={en.cta.tailorMade}
         primaryHref="#quote"
         whatsappMessage={`Hello, I'd like a quote for "${programme.title}" (${path}).`}
       />

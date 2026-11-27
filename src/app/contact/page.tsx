@@ -119,7 +119,7 @@ export default function ContactPage() {
             <EnquiryForm
               kind="contact"
               fields={CONTACT_FIELDS}
-              submitLabel="Send message"
+              submitLabel="Start a Conversation"
               successTitle="Message sent"
               successBody="Thank you. A member of our team will reply by email."
             />
