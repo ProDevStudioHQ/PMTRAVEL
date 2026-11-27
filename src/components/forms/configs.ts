@@ -1,5 +1,5 @@
 import type { FieldConfig } from "@/components/forms/fields";
-import { ANNUAL_PAX, BUSINESS_TYPES, QUOTE_DESTINATIONS, SERVICE_LEVELS } from "@/features/enquiry/options";
+import { BUSINESS_TYPES, QUOTE_DESTINATIONS, SERVICE_LEVELS } from "@/features/enquiry/options";
 
 /** Request a Quote: the fields from the brief. Sent to b2b@pm-travelagency.com. */
 export const QUOTE_FIELDS: FieldConfig[] = [
@@ -34,18 +34,13 @@ export const QUICK_QUOTE_FIELDS: FieldConfig[] = [
   { name: "notes", label: "Your brief", type: "textarea", rows: 4, placeholder: "Dates, destinations, service level, budget per person…" },
 ];
 
+/** The short partner application: five fields, so applying takes a minute. */
 export const PARTNER_FIELDS: FieldConfig[] = [
   { name: "company", label: "Company name", type: "text", required: true, autoComplete: "organization" },
   { name: "country", label: "Country", type: "text", required: true, autoComplete: "country-name" },
-  { name: "businessType", label: "Type of business", type: "select", required: true, options: BUSINESS_TYPES },
-  { name: "website", label: "Website", type: "url", autoComplete: "url", placeholder: "https://" },
-  { name: "licence", label: "IATA / licence no.", type: "text", hint: "Optional" },
-  { name: "contactName", label: "Contact name", type: "text", required: true, autoComplete: "name" },
-  { name: "email", label: "Email", type: "email", required: true, autoComplete: "email" },
+  { name: "licence", label: "Licence / IATA number", type: "text", required: true },
+  { name: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
   { name: "whatsapp", label: "Phone / WhatsApp", type: "tel", autoComplete: "tel" },
-  { name: "markets", label: "Source markets", type: "text", hint: "e.g. UK, Italy, USA" },
-  { name: "annualPax", label: "Annual pax estimate to Morocco", type: "select", options: ANNUAL_PAX },
-  { name: "message", label: "Message", type: "textarea", rows: 4, placeholder: "Tell us about your clients and what you sell." },
 ];
 
 export const CONTACT_FIELDS: FieldConfig[] = [

@@ -20,7 +20,8 @@ export const LIMITS = {
   rfq: { max: 10, windowMs: 60 * 60 * 1000 },
   contact: { max: 10, windowMs: 60 * 60 * 1000 },
   newsletter: { max: 5, windowMs: 60 * 60 * 1000 },
-  auth: { max: 10, windowMs: 60 * 60 * 1000 },
+  auth: { max: 10, windowMs: 15 * 60 * 1000 },
+  reset: { max: 5, windowMs: 60 * 60 * 1000 },
 } as const;
 
 export type LimitName = keyof typeof LIMITS;

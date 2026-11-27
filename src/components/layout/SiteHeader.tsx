@@ -37,7 +37,7 @@ export function navButtonClasses(button: NavButton, className: string) {
 }
 
 /** Routes whose top is a light surface: the header starts solid there. */
-const SOLID_ROUTES = new Set(["/partner-login"]);
+const SOLID_ROUTES = new Set(["/partner-login", "/partner-login/reset"]);
 
 const isActive = (pathname: string, href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 

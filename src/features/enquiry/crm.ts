@@ -87,7 +87,8 @@ export function toLeadInput(kind: EnquiryKind, data: Record<string, unknown>, ct
       ["Business type", clientType ? undefined : businessType],
     ]);
   } else if (kind === "partner") {
-    name = str(data.contactName);
+    // The short application has no name field: the company stands in so the CRM still gets a named lead.
+    name = str(data.contactName) ?? company;
     body = str(data.message);
     extra = lines([
       ["Website", data.website],

@@ -36,10 +36,11 @@ export const quoteSchema = z.object({
 export const partnerSchema = z.object({
   company: req("your company name"),
   country: req("your country", 100),
-  businessType: z.enum(BUSINESS_TYPES, { message: "Choose a type of business." }),
+  // The short application asks only for company, country, licence, email and phone; the rest is optional.
+  businessType: z.enum(BUSINESS_TYPES, { message: "Choose a type of business." }).optional().or(z.literal("")),
   website: opt(300),
-  licence: opt(100),
-  contactName: req("a contact name"),
+  licence: req("your licence or IATA number", 100),
+  contactName: opt(200),
   email,
   whatsapp: phone,
   markets: opt(300),

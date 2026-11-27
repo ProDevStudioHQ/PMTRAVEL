@@ -191,21 +191,3 @@ export async function submitEnquiry(previous: EnquiryState, formData: FormData):
 
   return { status: "success", reference: ref, attempt, ...(kind === "newsletter" ? {} : { message: await thankYou() }) };
 }
-
-/**
- * Partner Login. The partner portal backend is not built yet, so this never
- * pretends to authenticate: it tells the partner where to get what they need.
- */
-export async function partnerLogin(previous: EnquiryState, formData: FormData): Promise<EnquiryState> {
-  const attempt = previousAttempt(previous) + 1;
-  const requestHeaders = await headers();
-  const limit = rateLimit("auth", hashIp(clientIpFrom(requestHeaders)));
-  const values = { email: String(formData.get("email") ?? "") };
-  if (!limit.allowed) return { status: "error", message: "Too many attempts. Please try again later.", values, attempt };
-  return {
-    status: "error",
-    message: `The online partner portal is opening soon. Until then, your rates, files and documents come from your ops contact or ${COMPANY.email.b2b}.`,
-    values,
-    attempt,
-  };
-}
