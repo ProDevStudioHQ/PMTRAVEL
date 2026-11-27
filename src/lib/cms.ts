@@ -3,7 +3,7 @@
  *
  * Every call:
  *  - authenticates with x-api-key (CRM_API_KEY; CRM_PREVIEW_KEY for drafts),
- *  - is cached by Next with the tags from contract section 8 and a one-hour
+ *  - is cached by Next with the tags from contract section 8 and a 60-second
  *    safety-net revalidate (the CRM calls /api/revalidate on every change),
  *  - times out after 5 seconds,
  *  - is validated with Zod before anything reaches a page.
@@ -18,7 +18,8 @@ import fallbackSite from "@/content/fallback-site.json";
 import {
   CategoryListSchema,
   ProgrammeDetailSchema,
-  ProgrammeListSchema,
+  ProgrammeListEnvelopeSchema,
+  ProgrammeSummarySchema,
   RedirectSchema,
   SitePayloadSchema,
   SitemapSchema,
@@ -26,7 +27,8 @@ import {
 import type { Category, Image as CmsImageData, PageOverride, Paginated, ProgrammeDetail, ProgrammeSummary, Section, SitePayload, SitemapEntry } from "@/types/cms";
 
 export const CMS_TIMEOUT_MS = 5_000;
-export const CMS_REVALIDATE_SECONDS = 3600;
+/** Safety net on top of the CRM webhook: CRM edits show within a minute even if a webhook call is lost. */
+export const CMS_REVALIDATE_SECONDS = 60;
 
 /** Contract section 8. */
 export const CMS_TAGS = {
@@ -182,11 +184,91 @@ export async function getProgrammes(query: ProgrammeQuery): Promise<Paginated<Pr
   if (query.limit) q.set("limit", String(Math.min(50, Math.max(1, Math.floor(query.limit)))));
   const path = `/programmes?${q}`;
   try {
-    return parse(ProgrammeListSchema, await cmsGet(path, { tags: [CMS_TAGS.programmes] }), path) as Paginated<ProgrammeSummary>;
+    const envelope = parse(ProgrammeListEnvelopeSchema, await cmsGet(path, { tags: [CMS_TAGS.programmes] }), path);
+    return { ...envelope, items: validProgrammes(envelope.items, path) };
   } catch (error) {
     logFailure("getProgrammes", error);
     return null;
   }
+}
+
+const VISIBLE_STATUS = /^(published|active|live)$/i;
+
+/** Validates list items one by one: an invalid or unpublished programme is dropped (and logged), the rest still show. */
+function validProgrammes(items: unknown[], path: string): ProgrammeSummary[] {
+  const out: ProgrammeSummary[] = [];
+  let dropped = 0;
+  for (const item of items) {
+    const r = ProgrammeSummarySchema.safeParse(item);
+    if (!r.success) {
+      dropped++;
+      continue;
+    }
+    if (r.data.status && !VISIBLE_STATUS.test(r.data.status)) continue;
+    out.push(r.data as ProgrammeSummary);
+  }
+  if (dropped) console.error(`[cms] ${dropped} programme(s) in ${path} failed validation and were skipped`);
+  return out;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tours: every published programme, whichever section it lives in    */
+/* ------------------------------------------------------------------ */
+
+const SECTIONS_ALL: Section[] = ["TOURS", "EXPERIENCES"];
+const MAX_PAGES = 20; // 20 x 50 = 1,000 programmes per section, far above the catalogue
+
+async function loadSection(section: Section): Promise<ProgrammeSummary[] | null> {
+  const first = await getProgrammes({ section, limit: 50 });
+  if (!first) return null;
+  const items = [...first.items];
+  const pages = Math.min(first.totalPages, MAX_PAGES);
+  if (pages > 1) {
+    const rest = await Promise.all(Array.from({ length: pages - 1 }, (_, i) => getProgrammes({ section, limit: 50, page: i + 2 })));
+    for (const page of rest) {
+      if (!page) return null;
+      items.push(...page.items);
+    }
+  }
+  return items;
+}
+
+/**
+ * Every published programme in the CRM (Tours and Experiences), deduplicated
+ * by slug. null when the CRM cannot be reached. Memoised per request.
+ */
+export const getTours = cache(async (): Promise<ProgrammeSummary[] | null> => {
+  if (!isCmsConfigured()) return null;
+  const sections = await Promise.all(SECTIONS_ALL.map(loadSection));
+  if (sections.every((s) => s === null)) return null;
+  const bySlug = new Map<string, ProgrammeSummary>();
+  for (const list of sections) for (const p of list ?? []) if (!bySlug.has(`${p.section}:${p.slug}`)) bySlug.set(`${p.section}:${p.slug}`, p);
+  return [...bySlug.values()];
+});
+
+/** Slugs of every category a programme is listed under. */
+export const programmeCategorySlugs = (p: ProgrammeSummary): string[] => [...new Set([p.category.slug, ...(p.categories ?? []).map((c) => c.slug)])];
+
+/**
+ * Programmes listed under one category (an experience like "luxury", or a tour
+ * format like "private-tours"). A programme can belong to several. Featured
+ * first, then most recently updated. null when the CRM cannot be reached.
+ */
+export async function getToursByExperience(slug: string): Promise<ProgrammeSummary[] | null> {
+  const all = await getTours();
+  if (!all) return null;
+  return all
+    .filter((p) => programmeCategorySlugs(p).includes(slug))
+    .sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured) || b.updatedAt.localeCompare(a.updatedAt));
+}
+
+/** One programme by slug, whichever section it is in. */
+export async function getTourBySlug(slug: string, options: { preview?: boolean } = {}): Promise<ProgrammeResult> {
+  const all = await getTours();
+  const match = all?.find((p) => p.slug === slug);
+  if (match) return getProgramme(match.section, slug, options);
+  const tours = await getProgramme("TOURS", slug, options);
+  return tours.kind === "not_found" ? getProgramme("EXPERIENCES", slug, options) : tours;
 }
 
 /* ------------------------------------------------------------------ */

@@ -177,25 +177,46 @@ export const CategorySchema = z.object({
 
 export const CategoryListSchema = z.object({ items: z.array(CategorySchema) });
 
+const ProgrammeCategorySchema = z.object({ name: z.string(), slug: SlugSchema, colorToken: z.string().catch("terracotta") });
+
+/**
+ * Identity fields (id, section, category, slug, title) are required; anything
+ * descriptive the CRM leaves out falls back to an empty value instead of
+ * failing the whole page.
+ */
 export const ProgrammeSummarySchema = z.object({
   id: z.string(),
   section: SectionSchema,
-  category: z.object({ name: z.string(), slug: SlugSchema, colorToken: z.string() }),
+  category: ProgrammeCategorySchema,
+  /** Every experience the programme is listed under (optional; `category` is always one of them). */
+  categories: z.array(ProgrammeCategorySchema).optional().catch(undefined),
+  /** Optional publication state; anything other than published/active is hidden. */
+  status: z.string().optional().catch(undefined),
   slug: SlugSchema,
   title: z.string().min(1),
-  subtitle: nullableString,
-  shortDescription: z.string(),
-  durationDays: z.number().int().nonnegative(),
-  durationNights: z.number().int().nonnegative(),
-  route: z.array(z.string()),
-  groupType: z.enum(["PRIVATE", "GROUP", "BOTH"]),
+  subtitle: nullableString.optional().catch(null).transform((v) => v ?? null),
+  shortDescription: z.string().optional().catch("").transform((v) => v ?? ""),
+  durationDays: z.number().int().nonnegative().catch(0),
+  durationNights: z.number().int().nonnegative().catch(0),
+  route: z.array(z.string()).catch([]),
+  groupType: z.enum(["PRIVATE", "GROUP", "BOTH"]).catch("BOTH"),
   price: z
-    .object({ from: z.number().nonnegative(), currency: z.enum(["EUR", "USD", "MAD"]), note: nullableString })
-    .nullable(),
-  b2bNetRatesNote: z.boolean(),
-  cover: ImageSchema.nullable(),
-  isFeatured: z.boolean(),
-  updatedAt: z.string(),
+    .object({ from: z.number().nonnegative(), currency: z.enum(["EUR", "USD", "MAD"]), note: nullableString.catch(null) })
+    .nullable()
+    .catch(null),
+  b2bNetRatesNote: z.boolean().catch(false),
+  cover: ImageSchema.nullable().catch(null),
+  isFeatured: z.boolean().catch(false),
+  updatedAt: z.string().catch(""),
+});
+
+/** List envelope; items are validated one by one in lib/cms.ts so one bad programme never hides the rest. */
+export const ProgrammeListEnvelopeSchema = z.object({
+  items: z.array(z.unknown()),
+  page: z.number().int().positive(),
+  limit: z.number().int().positive(),
+  total: z.number().int().nonnegative(),
+  totalPages: z.number().int().nonnegative(),
 });
 
 export const ProgrammeListSchema = z.object({
@@ -207,24 +228,26 @@ export const ProgrammeListSchema = z.object({
 });
 
 export const ProgrammeDetailSchema = ProgrammeSummarySchema.extend({
-  overviewHtml: z.string(),
-  highlights: z.array(z.string()),
-  minPax: z.number().int().nullable(),
-  maxPax: z.number().int().nullable(),
-  startCity: nullableString,
-  endCity: nullableString,
-  included: z.array(z.string()),
-  notIncluded: z.array(z.string()),
-  days: z.array(
-    z.object({
-      dayNumber: z.number().int().positive(),
-      title: z.string(),
-      description: z.string(),
-      overnightCity: nullableString,
-      meals: z.object({ breakfast: z.boolean(), lunch: z.boolean(), dinner: z.boolean() }),
-    })
-  ),
-  gallery: z.array(ImageSchema),
+  overviewHtml: z.string().catch(""),
+  highlights: z.array(z.string()).catch([]),
+  minPax: z.number().int().nullable().catch(null),
+  maxPax: z.number().int().nullable().catch(null),
+  startCity: nullableString.catch(null),
+  endCity: nullableString.catch(null),
+  included: z.array(z.string()).catch([]),
+  notIncluded: z.array(z.string()).catch([]),
+  days: z
+    .array(
+      z.object({
+        dayNumber: z.number().int().positive(),
+        title: z.string(),
+        description: z.string().catch(""),
+        overnightCity: nullableString.catch(null),
+        meals: z.object({ breakfast: z.boolean(), lunch: z.boolean(), dinner: z.boolean() }).catch({ breakfast: false, lunch: false, dinner: false }),
+      })
+    )
+    .catch([]),
+  gallery: z.array(ImageSchema).catch([]),
   pdf: z
     .object({
       access: z.enum(["PUBLIC", "PARTNERS_ONLY", "ON_REQUEST"]),
@@ -232,9 +255,12 @@ export const ProgrammeDetailSchema = ProgrammeSummarySchema.extend({
       sizeBytes: z.number().int().nonnegative(),
       url: nullableString,
     })
-    .nullable(),
-  seo: z.object({ title: nullableString, description: nullableString, ogImage: ImageSchema.nullable() }),
-  publishedAt: z.string(),
+    .nullable()
+    .catch(null),
+  seo: z
+    .object({ title: nullableString.catch(null), description: nullableString.catch(null), ogImage: ImageSchema.nullable().catch(null) })
+    .catch({ title: null, description: null, ogImage: null }),
+  publishedAt: z.string().catch(""),
 });
 
 /** 5.4: a moved programme answers 200 { redirect } instead of a programme. */

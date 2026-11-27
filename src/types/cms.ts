@@ -159,6 +159,10 @@ export interface ProgrammeSummary {
   id: string;
   section: Section;
   category: { name: string; slug: string; colorToken: string };
+  /** Optional: every category the programme is listed under (one programme, several experiences). */
+  categories?: { name: string; slug: string; colorToken: string }[];
+  /** Optional publication state; only "PUBLISHED" / "ACTIVE" programmes are shown. */
+  status?: string;
   slug: string;
   title: string;
   subtitle: string | null;

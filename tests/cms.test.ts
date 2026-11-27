@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import fallback from "@/content/fallback-site.json";
 import { ProgrammeDetailSchema, SitePayloadSchema } from "@/lib/cms-schemas";
-import { FALLBACK_SITE, getCategories, getProgramme, getSiteWithSource, getSitemap } from "@/lib/cms";
+import { FALLBACK_SITE, getCategories, getProgramme, getSiteWithSource, getSitemap, getTours, getToursByExperience } from "@/lib/cms";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
@@ -64,9 +64,54 @@ describe("Zod schemas", () => {
     expect(SitePayloadSchema.safeParse(noNav).success).toBe(false);
     expect(SitePayloadSchema.safeParse({ ...fallback, topBar: { ...fallback.topBar, enabled: "yes" } }).success).toBe(false);
     expect(ProgrammeDetailSchema.safeParse({ ...programme, slug: "Not A Slug" }).success).toBe(false);
-    expect(ProgrammeDetailSchema.safeParse({ ...programme, groupType: "SOLO" }).success).toBe(false);
-    expect(ProgrammeDetailSchema.safeParse({ ...programme, price: { from: "1250", currency: "EUR", note: null } }).success).toBe(false);
+    expect(ProgrammeDetailSchema.safeParse({ ...programme, title: "" }).success).toBe(false);
     expect(ProgrammeDetailSchema.safeParse(programme).success).toBe(true);
+  });
+
+  it("fill in missing descriptive fields instead of failing the page", () => {
+    const { shortDescription, route, highlights, gallery, ...partial } = programme;
+    void shortDescription, void route, void highlights, void gallery;
+    const r = ProgrammeDetailSchema.safeParse({ ...partial, groupType: "SOLO", price: { from: "1250", currency: "EUR", note: null } });
+    expect(r.success).toBe(true);
+    expect(r.data).toMatchObject({ shortDescription: "", route: [], highlights: [], gallery: [], groupType: "BOTH", price: null });
+  });
+});
+
+describe("tours data layer", () => {
+  const list = (items: unknown[]) => json({ items, page: 1, limit: 50, total: items.length, totalPages: 1 });
+  const luxuryDesert = {
+    ...programme,
+    id: "p2",
+    section: "EXPERIENCES",
+    slug: "desert-luxury",
+    category: { name: "Luxury", slug: "luxury", colorToken: "gold" },
+    categories: [
+      { name: "Luxury", slug: "luxury", colorToken: "gold" },
+      { name: "Adventure", slug: "adventure", colorToken: "terracotta" },
+    ],
+  };
+
+  it("lists every valid, published programme across both sections", async () => {
+    fetchMock.mockImplementation(async (url: string) =>
+      url.includes("section=TOURS")
+        ? list([programme, { ...programme, id: "bad", slug: "Bad Slug" }, { ...programme, id: "p3", slug: "draft-one", status: "DRAFT" }])
+        : list([luxuryDesert])
+    );
+    const all = await getTours();
+    expect(all?.map((p) => p.slug).sort()).toEqual(["desert-luxury", "imperial-cities"]);
+  });
+
+  it("puts one programme under each of its experiences", async () => {
+    fetchMock.mockImplementation(async (url: string) => (url.includes("section=TOURS") ? list([programme]) : list([luxuryDesert])));
+    expect((await getToursByExperience("luxury"))?.map((p) => p.slug)).toEqual(["desert-luxury"]);
+    expect((await getToursByExperience("adventure"))?.map((p) => p.slug)).toEqual(["desert-luxury"]);
+    expect(await getToursByExperience("wellness")).toEqual([]);
+  });
+
+  it("returns null when the CRM is down, so pages can show an error state", async () => {
+    fetchMock.mockRejectedValue(new Error("down"));
+    expect(await getTours()).toBeNull();
+    expect(await getToursByExperience("luxury")).toBeNull();
   });
 });
 
@@ -78,7 +123,7 @@ describe("getSite", () => {
     const [url, init] = fetchMock.mock.calls[0]!;
     expect(url).toBe("https://crm.test/api/public/v1/site");
     expect(init.headers["x-api-key"]).toBe("read-key");
-    expect(init.next).toEqual({ tags: ["site"], revalidate: 3600 });
+    expect(init.next).toEqual({ tags: ["site"], revalidate: 60 });
     expect(init.signal).toBeInstanceOf(AbortSignal);
   });
 
