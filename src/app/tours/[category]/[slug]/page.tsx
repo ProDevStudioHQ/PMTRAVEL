@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { ProgrammeRoute, programmeMetadata, programmeStaticParams } from "@/features/cms/ProgrammeRoute";
 
+/** CRM programmes: refreshed at least every minute, and at once when the CRM calls /api/revalidate. */
+export const revalidate = 60;
+
 /** Programmes published after the deploy render on first request, then stay cached until the CRM revalidates them. */
 export const dynamicParams = true;
 

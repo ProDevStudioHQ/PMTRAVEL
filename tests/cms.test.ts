@@ -70,7 +70,7 @@ describe("Zod schemas", () => {
 
   it("fill in missing descriptive fields instead of failing the page", () => {
     const { shortDescription, route, highlights, gallery, ...partial } = programme;
-    void shortDescription, void route, void highlights, void gallery;
+    expect([shortDescription, route, highlights, gallery].every(Boolean)).toBe(true);
     const r = ProgrammeDetailSchema.safeParse({ ...partial, groupType: "SOLO", price: { from: "1250", currency: "EUR", note: null } });
     expect(r.success).toBe(true);
     expect(r.data).toMatchObject({ shortDescription: "", route: [], highlights: [], gallery: [], groupType: "BOTH", price: null });

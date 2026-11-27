@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { CategoryRoute, categoryMetadata, categoryStaticParams } from "@/features/cms/CategoryRoute";
 import { parsePage } from "@/features/cms/sections";
 
+/** CRM programmes: refreshed at least every minute, and at once when the CRM calls /api/revalidate. */
+export const revalidate = 60;
+
 /** CRM categories added after the deploy render on first request. */
 export const dynamicParams = true;
 

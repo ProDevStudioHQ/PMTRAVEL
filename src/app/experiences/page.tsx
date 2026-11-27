@@ -1,6 +1,9 @@
 import { cmsPageMetadata } from "@/lib/page-seo";
 import { SectionHub } from "@/features/cms/SectionHub";
 
+/** CRM programmes: refreshed at least every minute, and at once when the CRM calls /api/revalidate. */
+export const revalidate = 60;
+
 export const generateMetadata = cmsPageMetadata({
   title: "Morocco Experiences for Travel Professionals",
   description:
