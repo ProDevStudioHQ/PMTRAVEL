@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ExperienceCard, TourCard, isCategory } from "@/components/cards";
-import { leisureHref, productDays, type LeisureProduct } from "@/content/leisure";
+import { leisureHref, type LeisureProduct } from "@/content/leisure";
 
 /** Experience card for experiences, tour card for tours. */
 export function LeisureCard({ product, sizes, media }: { product: LeisureProduct; sizes?: string; media?: ReactNode }) {
@@ -25,11 +25,10 @@ export function LeisureCard({ product, sizes, media }: { product: LeisureProduct
       imageKey={product.heroImage}
       media={media}
       title={product.name}
-      days={productDays(product)}
       format={product.format}
-      route={product.route}
       line={product.cardLine}
       sizes={sizes}
+      cta="View programmes"
     />
   );
 }

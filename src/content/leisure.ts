@@ -3,27 +3,15 @@ import type { IconName } from "@/components/Icon";
 /**
  * Experiences (/experiences/[slug]) and Tours (/tours/[slug]).
  *
- * These are the product showcase partners sell to their clients. Sample
- * itineraries are illustrative formats; durations are in days and nights only
- * (no drive times, no prices: everything is costed per request at net rates).
- * `programmes` and `excursions` link to the fully written B2B product pages
- * already on the site.
+ * The written showcase for each experience and tour format. Programmes are
+ * never written here: they are created in the CRM and listed on these pages
+ * by category (src/lib/cms.ts getToursByExperience). `excursions` link to the
+ * day excursions under /excursions.
  */
-
-export type ItineraryDay = { day: string; title: string; body: string };
-
-export type SampleItinerary = {
-  title: string;
-  length: string;
-  summary: string;
-  days: ItineraryDay[];
-};
 
 export type LeisureProduct = {
   kind: "experience" | "tour";
   slug: string;
-  /** Tours: stops of the sample route, shown on the tour card. */
-  route?: string[];
   /** Tours: "Private", "Group" or "Private or group" badge. */
   format?: string;
   name: string;
@@ -39,10 +27,7 @@ export type LeisureProduct = {
   seoDescription: string;
   intro: string[];
   highlights: string[];
-  itineraries: SampleItinerary[];
   inclusions: string[];
-  /** Slugs in src/features/programmes/data.ts */
-  programmes: string[];
   /** Slugs in src/features/excursions/data.ts */
   excursions: string[];
   related: string[];
@@ -84,22 +69,7 @@ export const EXPERIENCES: LeisureProduct[] = [
       "Luxury camps in Agafay and Merzouga",
       "Private dinners, rooftop terraces and after-hours visits where possible",
     ],
-    itineraries: [
-      {
-        title: "Marrakech & Agafay in Style",
-        length: "5 days / 4 nights",
-        summary: "A palace stay in Marrakech, a private medina day and a night under the stars in a luxury Agafay camp.",
-        days: [
-          { day: "Day 1", title: "Arrival in Marrakech", body: "Meet & assist at Menara Airport, private transfer to a palace hotel or private riad." },
-          { day: "Day 2", title: "Private Marrakech", body: "Medina, Bahia Palace and Ben Youssef with a private guide; afternoon at leisure; rooftop dinner." },
-          { day: "Day 3", title: "Gardens & design", body: "Majorelle Garden and Le Jardin Secret, lunch in Gueliz, spa time at the hotel." },
-          { day: "Day 4", title: "Agafay desert", body: "Transfer to a luxury camp in Agafay for sunset, dinner and stargazing." },
-          { day: "Day 5", title: "Departure", body: "Breakfast in the desert, private transfer to the airport." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Private guide throughout", "Meet & assist on arrival"],
-    programmes: ["private-atlas-desert", "taste-of-marrakech"],
     excursions: ["agafay-stargazing-dinner", "majorelle-jardin-secret-gardens"],
     related: ["private", "wellness", "honeymoon"],
   },
@@ -129,24 +99,7 @@ export const EXPERIENCES: LeisureProduct[] = [
       "Quad and camel rides in Agafay and Merzouga",
       "Desert camps in the Sahara",
     ],
-    itineraries: [
-      {
-        title: "Atlas to Sahara Active Week",
-        length: "7 days / 6 nights",
-        summary: "Trek in the Atlas, cross the mountains via Ouarzazate and reach the Erg Chebbi dunes.",
-        days: [
-          { day: "Day 1", title: "Marrakech", body: "Arrival and transfer to a riad; evening walk to Jemaa el-Fna." },
-          { day: "Day 2", title: "Imlil trek", body: "Village trek in the High Atlas with a licensed mountain guide; night in a mountain lodge." },
-          { day: "Day 3", title: "Over the Atlas", body: "Cross the Tizi n'Tichka pass to Aït Ben Haddou and Ouarzazate." },
-          { day: "Day 4", title: "Dades Gorges", body: "Via the Valley of Roses to the Dades Gorges; short walk in the canyon." },
-          { day: "Day 5", title: "Merzouga", body: "Drive to Merzouga; camel ride into the Erg Chebbi dunes and night in a desert camp." },
-          { day: "Day 6", title: "Dunes to Ouarzazate", body: "Sunrise on the dunes, optional quad ride, return west." },
-          { day: "Day 7", title: "Marrakech & departure", body: "Return to Marrakech for departure." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Licensed mountain guide for treks", "Safety briefing and equipment for activities"],
-    programmes: ["marrakech-active-week", "trek-and-taste-atlas", "atlas-agafay-escape"],
     excursions: ["high-atlas-trek-day", "agafay-quad-camel-sunset", "ourika-valley-ebike", "agafay-ebike-adventure"],
     related: ["culture", "group-tours", "family"],
   },
@@ -176,22 +129,7 @@ export const EXPERIENCES: LeisureProduct[] = [
       "UNESCO-listed Aït Ben Haddou",
       "Lunch with a family in an Atlas village",
     ],
-    itineraries: [
-      {
-        title: "Imperial Cities & Medinas",
-        length: "8 days / 7 nights",
-        summary: "Marrakech, Rabat, Fes and Chefchaouen: four cities, four very different medinas.",
-        days: [
-          { day: "Day 1–2", title: "Marrakech", body: "Arrival; guided medina, palaces and madrasa; evening at Jemaa el-Fna." },
-          { day: "Day 3", title: "Casablanca & Rabat", body: "Hassan II Mosque, then the Hassan Tower and Kasbah of the Udayas in Rabat." },
-          { day: "Day 4–5", title: "Fes", body: "Fes el-Bali with a licensed guide: tanneries, madrasas and artisans; optional Volubilis and Meknes." },
-          { day: "Day 6–7", title: "Chefchaouen", body: "The blue town of the Rif; free time and a walk above the medina." },
-          { day: "Day 8", title: "Departure", body: "Transfer to Fes or Tangier airport." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Monument entrance fees", "Local guide in each city"],
-    programmes: ["taste-of-marrakech", "atlas-agafay-escape"],
     excursions: ["marrakech-souk-medina-walk", "imlil-villages-lunch-chez-habitant", "ourika-villages-crafts-argan"],
     related: ["gastronomy", "private-tours", "group-tours"],
   },
@@ -221,22 +159,7 @@ export const EXPERIENCES: LeisureProduct[] = [
       "Yoga and meditation sessions on request",
       "Atlas foothill retreats and lake days",
     ],
-    itineraries: [
-      {
-        title: "Slow Marrakech & Atlas Retreat",
-        length: "6 days / 5 nights",
-        summary: "Three nights in a spa riad, two in an Atlas retreat, and nothing rushed.",
-        days: [
-          { day: "Day 1", title: "Arrival", body: "Private transfer to a spa riad; welcome hammam ritual." },
-          { day: "Day 2", title: "Gardens", body: "Morning at Le Jardin Secret and Majorelle; afternoon massage." },
-          { day: "Day 3", title: "Medina at your pace", body: "Short guided walk, lunch on a rooftop, free afternoon." },
-          { day: "Day 4–5", title: "Atlas retreat", body: "Transfer to a mountain retreat; yoga, gentle walks and village visits." },
-          { day: "Day 6", title: "Departure", body: "Return to Marrakech for departure." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Hammam and spa treatments as listed"],
-    programmes: ["atlas-agafay-escape"],
     excursions: ["majorelle-jardin-secret-gardens", "lalla-takerkoust-lake-agafay", "menara-gardens-caleche-ride"],
     related: ["luxury", "honeymoon", "private"],
   },
@@ -266,21 +189,7 @@ export const EXPERIENCES: LeisureProduct[] = [
       "Lunch chez l'habitant in an Atlas village",
       "Private dinners in riads and desert camps",
     ],
-    itineraries: [
-      {
-        title: "A Taste of Marrakech",
-        length: "4 days / 3 nights",
-        summary: "A short culinary break: market, kitchen, village lunch and a desert dinner.",
-        days: [
-          { day: "Day 1", title: "Arrival & street food", body: "Transfer to a riad; evening food walk around Jemaa el-Fna." },
-          { day: "Day 2", title: "Souk & cooking class", body: "Spice souk with a guide, then a hands-on cooking class and lunch." },
-          { day: "Day 3", title: "Atlas family lunch", body: "Day in the Atlas villages with lunch in a family home." },
-          { day: "Day 4", title: "Departure", body: "Breakfast and transfer to the airport." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Meals and tastings as listed", "Dietary requirements agreed in advance"],
-    programmes: ["taste-of-marrakech", "trek-and-taste-atlas"],
     excursions: ["imlil-villages-lunch-chez-habitant", "agafay-sunset-camp-dinner", "marrakech-souk-medina-walk"],
     related: ["culture", "luxury", "private-tours"],
   },
@@ -310,20 +219,7 @@ export const EXPERIENCES: LeisureProduct[] = [
       "Personal chefs and private cooking sessions",
       "Private guides and drivers throughout",
     ],
-    itineraries: [
-      {
-        title: "Private Desert Evening",
-        length: "Evening",
-        summary: "A table for two — or twelve — set in the Agafay hills at sunset.",
-        days: [
-          { day: "Afternoon", title: "Private transfer", body: "Pick-up from the hotel in a private vehicle." },
-          { day: "Sunset", title: "Agafay", body: "Aperitif overlooking the Atlas as the light goes." },
-          { day: "Evening", title: "Dinner & stars", body: "Private dinner, music on request, stargazing; return to Marrakech." },
-        ],
-      },
-    ],
     inclusions: ["Private transfers", "Private guide or host", "Exclusive set-up as confirmed", "One dedicated operations contact", "24/7 on-trip assistance"],
-    programmes: ["private-atlas-desert"],
     excursions: ["agafay-stargazing-dinner", "agafay-sunset-camp-dinner"],
     related: ["luxury", "honeymoon", "tailor-made"],
   },
@@ -334,7 +230,6 @@ export const TOURS: LeisureProduct[] = [
     kind: "tour",
     slug: "private-tours",
     format: "Private",
-    route: ["Marrakech", "Merzouga", "Fès", "Chefchaouen"],
     name: "Private Tours",
     menuBlurb: "Private car, private guide, your clients' pace.",
     cardLine: "Private car and guide, at your clients' pace.",
@@ -352,25 +247,7 @@ export const TOURS: LeisureProduct[] = [
       "Private touring gives clients the freedom to stop, change pace and go further. We plan realistic days, choose hotels that suit the route, and brief drivers and guides on the client before arrival.",
     ],
     highlights: ["Private vehicle and professional driver", "Licensed guides in each city", "Flexible daily pace", "Hotels from riads to 5-star"],
-    itineraries: [
-      {
-        title: "Grand Tour of Morocco",
-        length: "10 days / 9 nights",
-        summary: "Marrakech, the Atlas, the Sahara, Fes and Chefchaouen by private car.",
-        days: [
-          { day: "Day 1–2", title: "Marrakech", body: "Arrival, private guided medina tour and free time." },
-          { day: "Day 3", title: "Aït Ben Haddou", body: "Over the Atlas to the ksar of Aït Ben Haddou and Ouarzazate." },
-          { day: "Day 4", title: "Dades", body: "Valley of Roses and the Dades Gorges." },
-          { day: "Day 5", title: "Merzouga", body: "To the Erg Chebbi dunes; camel ride and desert camp." },
-          { day: "Day 6", title: "Middle Atlas", body: "North through the Ziz valley and cedar forests to Fes." },
-          { day: "Day 7", title: "Fes", body: "Full day in Fes el-Bali with a licensed guide." },
-          { day: "Day 8–9", title: "Chefchaouen", body: "The blue town of the Rif mountains." },
-          { day: "Day 10", title: "Departure", body: "Transfer to Fes or Tangier airport." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Private vehicle and driver throughout"],
-    programmes: ["private-atlas-desert"],
     excursions: ["atlas-agafay-day-combo", "asni-ouirgane-atlas-villages"],
     related: ["tailor-made", "honeymoon", "culture"],
   },
@@ -378,7 +255,6 @@ export const TOURS: LeisureProduct[] = [
     kind: "tour",
     slug: "group-tours",
     format: "Group",
-    route: ["Casablanca", "Rabat", "Fès", "Marrakech"],
     name: "Group Tours",
     menuBlurb: "Coach tours and departures for groups of all sizes.",
     cardLine: "Coach circuits and departures for groups.",
@@ -396,24 +272,7 @@ export const TOURS: LeisureProduct[] = [
       "Group touring in Morocco works when the logistics disappear: rooms ready on arrival, coaches parked where the group can reach them, meals served on time. That is what we plan for.",
     ],
     highlights: ["Imperial Cities and Sahara circuits", "Coaches sized to the group", "Licensed guide per coach", "Group hotels and set menus"],
-    itineraries: [
-      {
-        title: "Imperial Cities by Coach",
-        length: "8 days / 7 nights",
-        summary: "Casablanca, Rabat, Meknes, Fes and Marrakech for groups.",
-        days: [
-          { day: "Day 1", title: "Casablanca", body: "Arrival, Hassan II Mosque, transfer to hotel." },
-          { day: "Day 2", title: "Rabat", body: "Hassan Tower, Mausoleum of Mohammed V and the Udayas." },
-          { day: "Day 3", title: "Meknes & Volubilis", body: "Roman Volubilis and the imperial city of Meknes; on to Fes." },
-          { day: "Day 4", title: "Fes", body: "Guided day in the medina with group lunch." },
-          { day: "Day 5", title: "Middle Atlas", body: "Ifrane and the cedar forests, south to Beni Mellal." },
-          { day: "Day 6–7", title: "Marrakech", body: "Palaces, souks and a group dinner with entertainment." },
-          { day: "Day 8", title: "Departure", body: "Transfer to Marrakech airport." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Coach with driver", "Group meals as listed"],
-    programmes: ["atlas-agafay-team-challenge", "marrakech-weekend-express"],
     excursions: ["marrakech-souk-medina-walk", "ourika-valley-walk-waterfalls"],
     related: ["culture", "adventure", "family"],
   },
@@ -421,7 +280,6 @@ export const TOURS: LeisureProduct[] = [
     kind: "tour",
     slug: "family",
     format: "Private or group",
-    route: ["Marrakech", "Atlas", "Agafay"],
     name: "Family",
     menuBlurb: "Kid-friendly pacing, camels, gardens and pools.",
     cardLine: "Easy pacing, camels, gardens and pools.",
@@ -439,23 +297,7 @@ export const TOURS: LeisureProduct[] = [
       "Families need different things from Morocco: shorter days on the road, hotels with space and a pool, and activities that are fun at seven and at seventy. We plan around nap times and appetites as much as around monuments.",
     ],
     highlights: ["Family rooms and riads with pools", "Camel and mule rides", "Cooking classes for all ages", "Short transfers, flexible days"],
-    itineraries: [
-      {
-        title: "Marrakech Family Adventure",
-        length: "6 days / 5 nights",
-        summary: "Gardens, camels in the Palmeraie, a mule ride in the Atlas and a night in Agafay.",
-        days: [
-          { day: "Day 1", title: "Arrival", body: "Transfer to a family-friendly riad or hotel with pool." },
-          { day: "Day 2", title: "Marrakech for kids", body: "Calèche ride, Majorelle Garden, short medina walk." },
-          { day: "Day 3", title: "Palmeraie", body: "Camel ride among the palms; afternoon at the pool." },
-          { day: "Day 4", title: "Atlas", body: "Mule ride and tea with a family in an Atlas village." },
-          { day: "Day 5", title: "Agafay", body: "Easy activities and a night in a desert camp." },
-          { day: "Day 6", title: "Departure", body: "Return to Marrakech for departure." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Family rooms or connecting rooms", "Child seats on request"],
-    programmes: ["family-adventure"],
     excursions: ["imlil-mule-ride-family-tea", "menara-gardens-caleche-ride", "agafay-quad-camel-sunset"],
     related: ["adventure", "private-tours", "wellness"],
   },
@@ -463,7 +305,6 @@ export const TOURS: LeisureProduct[] = [
     kind: "tour",
     slug: "honeymoon",
     format: "Private",
-    route: ["Marrakech", "Agafay", "Essaouira"],
     name: "Honeymoon",
     menuBlurb: "Romantic riads, desert nights and the coast.",
     cardLine: "Romantic riads, desert nights and the coast.",
@@ -481,21 +322,7 @@ export const TOURS: LeisureProduct[] = [
       "Honeymooners want romance without logistics. We keep transfers private, choose intimate riads and camps, and add touches arranged quietly in advance.",
     ],
     highlights: ["Boutique riads and suites", "Private desert dinners", "Sahara or Agafay camps", "Essaouira by the Atlantic"],
-    itineraries: [
-      {
-        title: "Marrakech, Desert & Sea",
-        length: "8 days / 7 nights",
-        summary: "Three nights in Marrakech, two in the desert and two on the Atlantic coast.",
-        days: [
-          { day: "Day 1–3", title: "Marrakech", body: "Boutique riad, private medina tour, hammam for two, rooftop dinner." },
-          { day: "Day 4–5", title: "Agafay or Sahara", body: "Luxury camp, sunset camel ride and a private dinner under the stars." },
-          { day: "Day 6–7", title: "Essaouira", body: "Seafront riad, the ramparts and the port, slow days by the sea." },
-          { day: "Day 8", title: "Departure", body: "Private transfer to Marrakech or Essaouira airport." },
-        ],
-      },
-    ],
     inclusions: [...STANDARD_INCLUSIONS, "Private transfers throughout", "Honeymoon touches on request"],
-    programmes: ["private-atlas-desert", "atlas-agafay-escape"],
     excursions: ["agafay-stargazing-dinner", "majorelle-jardin-secret-gardens"],
     related: ["luxury", "private", "wellness"],
   },
@@ -520,28 +347,13 @@ export const TOURS: LeisureProduct[] = [
       "Tailor-made is where a local DMC earns its keep. We know which routes work in which season, which hotels suit which clients, and where a day can be made easier — and we tell you honestly when an idea will not work.",
     ],
     highlights: ["Designed from a blank page", "Any region of Morocco", "Any service level", "Costed line by line"],
-    itineraries: [
-      {
-        title: "Your brief, our proposal",
-        length: "Any length",
-        summary: "How a tailor-made request becomes an operated trip.",
-        days: [
-          { day: "Step 1", title: "Brief", body: "Dates, pax, profile, interests and budget per person." },
-          { day: "Step 2", title: "Proposal", body: "A costed day-by-day itinerary with hotel options and alternatives." },
-          { day: "Step 3", title: "Refine", body: "We adjust until it fits — pace, hotels, activities, price." },
-          { day: "Step 4", title: "Operate", body: "Written confirmation, documents and 24/7 support during the trip." },
-        ],
-      },
-    ],
     inclusions: STANDARD_INCLUSIONS,
-    programmes: ["marrakech-active-week", "trek-and-taste-atlas"],
     excursions: ["oukaimeden-high-plateau", "lalla-takerkoust-lake-agafay"],
     related: ["private-tours", "luxury", "culture"],
   },
 ];
 
 /** "10 days / 9 nights" -> "10 days"; other lengths ("Evening", "Any length") unchanged. */
-export const productDays = (p: LeisureProduct) => p.itineraries[0]?.length.split(" / ")[0];
 
 export const experienceBySlug = (slug: string) => EXPERIENCES.find((e) => e.slug === slug);
 export const tourBySlug = (slug: string) => TOURS.find((t) => t.slug === slug);

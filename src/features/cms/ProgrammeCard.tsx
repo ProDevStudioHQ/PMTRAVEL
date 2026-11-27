@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Images } from "lucide-react";
+import { ArrowRight, Images, MapPin } from "lucide-react";
 import { CmsImage } from "@/features/cms/CmsImage";
 import { GROUP_TYPE_LABEL, durationLabel, priceLabel, programmeHref } from "@/features/cms/format";
 import type { ProgrammeSummary } from "@/types/cms";
@@ -38,26 +38,21 @@ export function ProgrammeCard({
       <div className="flex flex-1 flex-col p-6">
         <p className="eyebrow text-terracotta-700">{programme.category.name}</p>
         <H className="t-h3 mt-2 text-ink">{programme.title}</H>
-        {programme.route.length > 1 ? (
-          <p className="mt-2 text-[0.9375rem] text-muted">
-            {programme.route.map((stop, i) => (
-              <span key={`${stop}-${i}`}>
-                {i > 0 ? (
-                  <span aria-hidden="true" className="mx-1.5 text-gold-700">
-                    →
-                  </span>
-                ) : null}
-                {i > 0 ? <span className="sr-only"> to </span> : null}
-                {stop}
-              </span>
-            ))}
+        {programme.route.length > 0 ? (
+          <p className="mt-2 flex items-start gap-1.5 text-sm text-muted">
+            <MapPin aria-hidden="true" size={15} className="mt-0.5 shrink-0 text-gold-700" />
+            <span>
+              <span className="sr-only">Route: </span>
+              {programme.route.join(" · ")}
+            </span>
           </p>
-        ) : (
-          <p className="mt-2 line-clamp-2 text-[0.9375rem] text-muted">{programme.subtitle ?? programme.shortDescription}</p>
-        )}
-        {priceLine ? <p className="mt-3 text-sm font-medium text-ink">{priceLine}</p> : null}
+        ) : null}
+        {programme.subtitle || programme.shortDescription ? (
+          <p className="mt-3 line-clamp-3 text-[0.9375rem] text-muted">{programme.shortDescription || programme.subtitle}</p>
+        ) : null}
+        {priceLine ? <p className="mt-4 text-sm font-semibold text-ink">{priceLine}</p> : null}
         <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-terracotta-700">
-          View itinerary <ArrowRight aria-hidden="true" size={16} className="arrow-slide" />
+          View programme <ArrowRight aria-hidden="true" size={16} className="arrow-slide" />
         </span>
       </div>
     </Link>

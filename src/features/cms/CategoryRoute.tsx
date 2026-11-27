@@ -10,11 +10,16 @@ import { pageHref } from "@/features/cms/Pagination";
 import { Unavailable } from "@/features/cms/Unavailable";
 import { PAGE_SIZE, SECTIONS, localCategory, type SectionKey } from "@/features/cms/sections";
 import { Section } from "@/components/Section";
-import { getCategories, getProgrammes, getSitemap } from "@/lib/cms";
+import { getCategories, getSitemap, getToursByExperience } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { RFQ_HREF } from "@/lib/company";
 import { en } from "@/i18n/dictionaries/en";
-import type { Category } from "@/types/cms";
+import type { Category, Paginated, ProgrammeSummary } from "@/types/cms";
+
+function paginate(items: ProgrammeSummary[], page: number): Paginated<ProgrammeSummary> {
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  return { items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), page, limit: PAGE_SIZE, total: items.length, totalPages };
+}
 
 /** Hand-written categories plus every category the CRM sitemap lists for this section. */
 export async function categoryStaticParams(sectionKey: SectionKey) {
@@ -55,10 +60,9 @@ export async function CategoryRoute({ sectionKey, slug, page }: { sectionKey: Se
   const cfg = SECTIONS[sectionKey];
   const base = `/${cfg.segment}/${slug}`;
   const local = localCategory(sectionKey, slug);
-  const [categories, list] = await Promise.all([
-    getCategories(cfg.section),
-    getProgrammes({ section: cfg.section, category: slug, page, limit: PAGE_SIZE }),
-  ]);
+  const [categories, all] = await Promise.all([getCategories(cfg.section), getToursByExperience(slug)]);
+  // One programme can sit under several categories, so the list is filtered here and paged locally.
+  const list = all ? paginate(all, page) : null;
   const category = categories?.find((c) => c.slug === slug) ?? null;
 
   // A real "no such category": only when the CRM answered and nothing local matches.
@@ -71,14 +75,15 @@ export async function CategoryRoute({ sectionKey, slug, page }: { sectionKey: Se
       list={list}
       path={base}
       id="programmes"
-      eyebrow={`${name} programmes`}
-      title={local ? `Ready-to-sell ${name.toLowerCase()} programmes` : `${name} programmes`}
-      intro="Itineraries you can sell under your own brand. Open one for the day-by-day plan, inclusions and the programme PDF."
+      eyebrow="Programmes"
+      title={`${name} programmes`}
+      intro="Itineraries you can sell under your own brand. Open one for the day-by-day plan, inclusions, gallery and price."
       tone={local ? "white" : "sand"}
       empty={
-        local ? undefined : (
-          <p className="max-w-2xl text-muted">New programmes for this category are being prepared. Tell us what your clients need and we will build it for you.</p>
-        )
+        <div role="status" className="rounded-card border border-dashed border-gold/60 bg-sand p-8">
+          <p className="t-h3">Programmes coming soon</p>
+          <p className="mt-2 max-w-2xl text-muted">New {name.toLowerCase()} programmes are being prepared. Tell us what your clients need and we will build it for you.</p>
+        </div>
       }
     />
   );
