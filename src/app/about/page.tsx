@@ -80,32 +80,6 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      <Section tone="midnight" aria-labelledby="facts">
-        <SectionHeading id="facts" eyebrow="Company details" title="The facts" onDark />
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-card border border-sand/10 bg-sand/10 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { label: "Company", value: COMPANY.legalLine },
-            { label: "Office", value: addressOneLine },
-            // TODO(business): licence number and year founded appear once set in src/lib/company.ts.
-            ...(CREDENTIALS.licenceNumber ? [{ label: "Licence number", value: CREDENTIALS.licenceNumber, placeholder: false }] : []),
-            ...(CREDENTIALS.yearFounded ? [{ label: "Operating since", value: String(CREDENTIALS.yearFounded), placeholder: false }] : []),
-          ].map((f) => (
-            <div key={f.label} className="bg-midnight p-6">
-              <dt className="text-xs tracking-[0.2em] text-gold uppercase">{f.label}</dt>
-              <dd className={`mt-3 ${f.placeholder ? "text-terracotta-300" : "text-sand"}`}>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
-        {/* CONTENT NEEDED: team section with real, named people who have agreed to be shown, and photos of the office. */}
-        <p className="mt-8 text-sm text-sand/70">
-          Photography on this site is licensed destination scenery, credited on our{" "}
-          <Link href="/gallery#credits" className="text-sand underline decoration-gold underline-offset-4">
-            gallery page
-          </Link>
-          .
-        </p>
-      </Section>
-
       <Section tone="sand" aria-labelledby="reach-us">
         <SectionHeading id="reach-us" eyebrow="Contact & location" title="Reach our Marrakech office">
           One team for quotes, operations and partners. Write, call or WhatsApp us — or visit the office.
@@ -158,6 +132,15 @@ export default function AboutPage() {
             </div>
           </Reveal>
         </div>
+        <p className="mt-10 text-sm text-muted">
+          {COMPANY.legalLine}
+          {/* TODO(business): the licence number appears here once set in src/lib/company.ts. */}
+          {CREDENTIALS.licenceNumber ? ` · Licence ${CREDENTIALS.licenceNumber}` : ""}. Photography on this site is licensed destination scenery, credited on our{" "}
+          <Link href="/gallery#credits" className="text-ink underline decoration-gold underline-offset-4">
+            gallery page
+          </Link>
+          .
+        </p>
       </Section>
 
       <CtaBand primaryHref={RFQ_HREF} />
