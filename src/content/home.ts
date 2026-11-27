@@ -83,3 +83,11 @@ export const TRADE_FAQS: Faq[] = [
     answer: "We are based in Marrakech and operate across Morocco, including Agafay, the High Atlas, Ouarzazate, Merzouga, Fes, Essaouira, Chefchaouen, Casablanca, Rabat and Tangier.",
   },
 ];
+
+/** "Transfers & fleet" -> "transfers-and-fleet": the anchor of a DMC service on /b2b/dmc-services. */
+export const anchorOf = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");

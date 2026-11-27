@@ -19,6 +19,7 @@ import { ParallaxImage } from "@/components/b2b/ParallaxImage";
 import { PartnerBand } from "@/components/b2b/PartnerBand";
 import { PartnerKit } from "@/components/b2b/PartnerKit";
 import { AUDIENCES, PARTNER_PROCESS, type Audience } from "@/content/b2b";
+import { anchorOf } from "@/content/home";
 import { PARTNER_HREF, RFQ_HREF, whatsappLink } from "@/lib/company";
 import { serviceSchema } from "@/lib/schema";
 import { en } from "@/i18n/dictionaries/en";
@@ -105,7 +106,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {audience.offers.map((offer, i) => (
             <Reveal as="li" key={offer.title} delay={(i % 3) * 0.08}>
-              <div className="pro-card group relative h-full overflow-hidden rounded-card border border-line bg-ivory p-7 shadow-raised">
+              <div id={anchorOf(offer.title)} className="pro-card group relative h-full scroll-mt-28 overflow-hidden rounded-card border border-line bg-ivory p-7 shadow-raised target:border-gold target:ring-2 target:ring-gold/40">
                 <span aria-hidden="true" className="pro-bar absolute inset-x-0 top-0 h-1 bg-linear-to-r from-terracotta-600 via-gold to-terracotta-600" />
                 <div className="flex items-start justify-between">
                   <span className="icon-pop grid size-12 place-items-center rounded-xl bg-terracotta-600/10 text-terracotta">

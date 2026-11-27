@@ -120,7 +120,7 @@ export function SiteHeader({ nav, buttons, topBar, contact, logo = null }: Heade
       <header
         className={`site-header fixed inset-x-0 top-0 z-50 text-sand transition-[transform,background-color,box-shadow] duration-300 ease-out ${
           hidden && !mobileOpen && open === null ? "-translate-y-full" : "translate-y-0"
-        } ${solid ? "bg-midnight/90 shadow-[0_1px_0_rgb(201_161_74/0.25)] backdrop-blur-md" : "bg-linear-to-b from-midnight/70 to-transparent"}`}
+        } ${solid ? "bg-navy/85 shadow-[0_1px_0_rgb(201_162_75/0.25)] backdrop-blur-md" : "header-top bg-transparent"}`}
       >
         {topBar.announcement ? <AnnouncementStrip announcement={topBar.announcement} collapsed={scrolled} /> : null}
         {topBar.enabled && topBar.items.length > 0 ? <TopBar items={topBar.items} collapsed={scrolled} /> : null}

@@ -8,7 +8,7 @@
  */
 import { HOME_AUDIENCES, PARTNER_PROCESS } from "@/content/b2b";
 import { EXPERIENCES, leisureHref } from "@/content/leisure";
-import { DMC_SERVICES, PARTNER_BENEFITS, TRADE_FAQS } from "@/content/home";
+import { DMC_SERVICES, PARTNER_BENEFITS, TRADE_FAQS, anchorOf } from "@/content/home";
 import { PARTNER_HREF, RFQ_HREF, TRUST_POINTS } from "@/lib/company";
 import { en } from "@/i18n/dictionaries/en";
 
@@ -67,17 +67,19 @@ export const HOME_SECTIONS: SectionSpec[] = [
   {
     path: "/",
     id: "trust",
-    label: "Key figures (under the hero)",
+    label: "Key figures (under the hero, 3 recommended)",
     texts: [],
     cardLabel: "Figure",
     cardFields: ["title", "body"],
-    maxCards: 8,
+    maxCards: 4,
     canHide: true,
     defaults: {
       eyebrow: null,
       title: null,
       intro: null,
-      cards: TRUST_POINTS.map((p) => card({ title: p.value !== null ? `${p.prefix ?? ""}${p.value}${p.suffix ?? ""}` : (p.text ?? ""), body: p.caption })),
+      cards: TRUST_POINTS.filter((p) => p.value !== null)
+        .slice(0, 3)
+        .map((p) => card({ title: `${p.prefix ?? ""}${p.value}${p.suffix ?? ""}`, body: p.caption })),
     },
   },
   {
@@ -99,17 +101,17 @@ export const HOME_SECTIONS: SectionSpec[] = [
   {
     path: "/",
     id: "benefits",
-    label: "What partners get",
+    label: "Why partner with us",
     texts: ["eyebrow", "title", "intro"],
     cardLabel: "Benefit",
     cardFields: ["icon", "title", "body"],
-    maxCards: 12,
+    maxCards: 8,
     canHide: true,
     defaults: {
-      eyebrow: "What partners get",
-      title: "Everything a ground partner should be",
+      eyebrow: "Why partner with us",
+      title: "A ground partner that works like your own team",
       intro: "Net rates, your brand, fast proposals and a team that answers — before, during and after the trip.",
-      cards: PARTNER_BENEFITS.map((b) => card({ icon: b.icon, title: b.title, body: b.body })),
+      cards: [0, 1, 2, 4].map((i) => PARTNER_BENEFITS[i]!).map((b) => card({ icon: b.icon, title: b.title, body: b.body })),
     },
   },
   {
@@ -125,20 +127,20 @@ export const HOME_SECTIONS: SectionSpec[] = [
       eyebrow: "DMC services",
       title: "Every ground service, one local team",
       intro: null,
-      cards: DMC_SERVICES.map((s) => card({ icon: s.icon, title: s.title, href: RFQ_HREF })),
+      cards: DMC_SERVICES.map((s) => card({ icon: s.icon, title: s.title, href: `/b2b/dmc-services#${anchorOf(s.title)}` })),
     },
   },
   {
     path: "/",
     id: "process",
-    label: "How partnership works",
+    label: "How it works",
     texts: ["eyebrow", "title"],
     cardLabel: "Step",
     cardFields: ["title", "body"],
     maxCards: 6,
     canHide: true,
     defaults: {
-      eyebrow: "How partnership works",
+      eyebrow: "How it works",
       title: "From brief to departure in four steps",
       intro: null,
       cards: PARTNER_PROCESS.map((s) => card({ title: s.title, body: s.body })),
@@ -146,18 +148,52 @@ export const HOME_SECTIONS: SectionSpec[] = [
   },
   {
     path: "/",
-    id: "experiences",
-    label: "Signature experiences",
+    id: "programmes",
+    label: "Sample programmes strip",
+    texts: ["eyebrow", "title"],
+    cardLabel: "Link",
+    cardFields: ["title", "href"],
+    maxCards: 8,
+    canHide: true,
+    defaults: {
+      eyebrow: "Sample programmes",
+      title: "Browse programmes by experience",
+      intro: null,
+      cards: EXPERIENCES.map((e) => card({ title: e.name, href: leisureHref(e) })),
+    },
+  },
+  {
+    path: "/",
+    id: "proof",
+    label: "Proof: testimonials",
     texts: ["eyebrow", "title", "intro"],
-    cardLabel: "Experience card",
-    cardFields: ["image", "title", "body", "href"],
+    cardLabel: "Testimonial (title = quote, text = name, role, company)",
+    cardFields: ["title", "body"],
+    maxCards: 3,
+    canHide: true,
+    defaults: {
+      eyebrow: "Proof",
+      title: "Trusted by travel professionals",
+      intro: null,
+      // Empty on purpose: only real, attributable quotes are ever shown. Add them in the CRM.
+      cards: [],
+    },
+  },
+  {
+    path: "/",
+    id: "logos",
+    label: "Proof: partner logos",
+    texts: [],
+    cardLabel: "Logo (image + partner name)",
+    cardFields: ["image", "title"],
     maxCards: 12,
     canHide: true,
     defaults: {
-      eyebrow: "Signature experiences",
-      title: "What your clients will remember",
-      intro: "The product we build into your programmes, from palace stays to desert nights.",
-      cards: EXPERIENCES.map((e) => card({ title: e.h1, body: e.cardLine, imageKey: e.heroImage, href: leisureHref(e) })),
+      eyebrow: null,
+      title: null,
+      intro: null,
+      // Empty on purpose: a logo appears only once the partner has approved its use.
+      cards: [],
     },
   },
   {
@@ -179,7 +215,7 @@ export const HOME_SECTIONS: SectionSpec[] = [
   {
     path: "/",
     id: "cta",
-    label: "Final call to action",
+    label: "Final call to action (beside the FAQ)",
     texts: ["title", "intro"],
     cardLabel: null,
     cardFields: [],

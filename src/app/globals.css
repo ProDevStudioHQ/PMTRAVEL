@@ -719,3 +719,14 @@ body:has(.site-announcement) #main {
   font-style: italic;
   color: var(--color-muted);
 }
+
+/*
+ * Header: transparent over a dark hero, blurred navy after 40px of scroll
+ * (SiteHeader). A page that does not open on a dark section gets the navy bar
+ * from the start, so the light menu text is never on a light background.
+ */
+body:not(:has(#main > section:first-of-type:is(.on-dark, .surface-deep))) .site-header.header-top {
+  background-color: rgb(11 20 38 / 0.85);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
