@@ -1,5 +1,6 @@
 import { LeisureHub } from "@/components/templates/LeisureHub";
 import { LeisureCard } from "@/components/templates/LeisureCard";
+import { LeisurePro } from "@/components/templates/LeisurePro";
 import { CategoryCard } from "@/features/cms/CategoryCard";
 import { AllProgrammes } from "@/features/cms/AllProgrammes";
 import { CmsImage } from "@/features/cms/CmsImage";
@@ -73,6 +74,7 @@ export async function SectionHub({ sectionKey, copy, allProgrammes = false }: { 
           intro="Ready-to-sell itineraries, operated by our Marrakech team and costed at net rates for your clients."
         />
       ) : null}
+      <LeisurePro sectionKey={sectionKey} name={cfg.label} />
     </LeisureHub>
   );
 }

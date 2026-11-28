@@ -1,12 +1,11 @@
 import { PageHero } from "@/components/PageHero";
-import { ButtonLink } from "@/components/Button";
 import { Section } from "@/components/Section";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import type { ReactNode } from "react";
 import { CtaBand } from "@/components/CtaBand";
 import { RFQ_HREF } from "@/lib/company";
-import { en } from "@/i18n/dictionaries/en";
+import { HeroContactButtons } from "@/components/templates/LeisurePro";
 
 type HubProps = {
   eyebrow: string;
@@ -28,9 +27,7 @@ export function LeisureHub({ eyebrow, title, standfirst, imageKey, path, label, 
   return (
     <>
       <PageHero eyebrow={eyebrow} title={title} standfirst={standfirst} imageKey={imageKey} trail={[{ href: path, label }]}>
-        <ButtonLink href={RFQ_HREF} tone="dark" arrow>
-          {en.cta.b2bQuote}
-        </ButtonLink>
+        <HeroContactButtons subject={`${label}: Morocco programme request`} quoteHref={RFQ_HREF} />
       </PageHero>
       <Section tone="sand" aria-labelledby="list">
         <SectionHeading id="list" eyebrow={label} title={listTitle}>

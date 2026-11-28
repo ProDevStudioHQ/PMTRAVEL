@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/Button";
+import { HeroContactButtons, LeisurePro } from "@/components/templates/LeisurePro";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { LeisurePage } from "@/components/templates/LeisurePage";
@@ -129,9 +129,7 @@ function CmsCategoryPage({
         media={category?.cover ? <CmsImage image={category.cover} fill priority sizes="100vw" className="object-cover" /> : undefined}
         trail={[{ href: `/${cfg.segment}`, label: cfg.label }, ...(category ? [{ href: base, label: category.name }] : [])]}
       >
-        <ButtonLink href={RFQ_HREF} tone="dark" arrow>
-          {en.cta.b2bQuote}
-        </ButtonLink>
+        <HeroContactButtons subject={`${name}: Morocco programme request`} quoteHref={`${RFQ_HREF}?product=${encodeURIComponent(name)}`} />
       </PageHero>
       {unavailable ? (
         <Section tone="sand">
@@ -140,6 +138,7 @@ function CmsCategoryPage({
       ) : (
         children
       )}
+      {unavailable ? null : <LeisurePro sectionKey={sectionKey} categorySlug={category?.slug} name={name} />}
       <CtaBand
         title={`Request ${name.toLowerCase()} for your clients.`}
         body="Send dates, pax and service level. We reply with a costed, day-by-day proposal at net rates."

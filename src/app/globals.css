@@ -734,3 +734,57 @@ body:has(.site-announcement) #main {
 .site-topbar .shadow-overlay {
   --color-sand: var(--sand-page);
 }
+
+/* ---- Programme pages (2026-11-28) ---- */
+
+/* Main call to action: terracotta gradient, soft glow and a small lift on hover.
+   White text stays at 5.06:1 or more on both stops (D9). */
+.btn-glow {
+  background-image: linear-gradient(135deg, var(--color-terracotta-600), var(--color-terracotta-700));
+  box-shadow: 0 10px 24px -12px rgb(181 80 46 / 0.75);
+  transition:
+    transform 0.3s var(--ease-premium),
+    box-shadow 0.3s var(--ease-premium);
+}
+@media (hover: hover) {
+  .btn-glow:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 32px -12px rgb(181 80 46 / 0.8),
+      0 0 0 4px rgb(201 151 58 / 0.25);
+  }
+}
+.btn-glow:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Itinerary: a gold line joins the day markers. */
+.day-line {
+  position: relative;
+}
+.day-line::before {
+  content: "";
+  position: absolute;
+  top: 1.75rem;
+  bottom: 1.75rem;
+  left: 1.375rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-gold), rgb(201 151 58 / 0.15));
+}
+@media (min-width: 640px) {
+  .day-line::before {
+    left: 1.75rem;
+  }
+}
+
+/* In-page section nav on programme pages. */
+.prog-nav a {
+  transition:
+    color 0.2s var(--ease-premium),
+    background-color 0.2s var(--ease-premium);
+}
+.prog-nav a:hover {
+  background-color: rgb(181 80 46 / 0.1);
+  color: var(--color-terracotta-700);
+}
