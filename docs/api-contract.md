@@ -8,9 +8,9 @@ If one side needs a change, update this file in both projects first.
 --------------------------------------------------------------------------------
 1. ADDRESSES
 --------------------------------------------------------------------------------
-CRM base URL      https://crm.pm-travelagency.com
-Public API base   https://crm.pm-travelagency.com/api/public/v1
-Media base        https://crm.pm-travelagency.com/media
+CRM base URL      https://pm-travelagency.online (was crm.pm-travelagency.com)
+Public API base   https://pm-travelagency.online/api/public/v1
+Media base        https://pm-travelagency.online/media
 Website URL       https://pm-travelagency.com
 
 Local development:
@@ -362,7 +362,7 @@ Default revalidate time: 3600 seconds (safety net if a webhook is missed).
   allow the website origins for /media (images, PDFs):
   https://pm-travelagency.com, https://www.pm-travelagency.com
 - Website next.config images.remotePatterns must allow
-  https://crm.pm-travelagency.com/media/**
+  https://pm-travelagency.online/media/** (and the old crm.pm-travelagency.com)
 
 --------------------------------------------------------------------------------
 10. TEST WITH CURL (after both sides are built)

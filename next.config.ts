@@ -7,12 +7,15 @@ type RemotePattern = { protocol: "http" | "https"; hostname: string; port?: stri
  * Production is fixed; a CRM_API_URL on another origin (local CRM on :3001,
  * staging) adds that origin's /media too. Local IPs are allowed only then.
  */
+/** The live CRM hosts, always allowed, so CRM images work even when the Docker build has no CRM_API_URL (2026-11-28). */
+const CRM_HOSTS = ["pm-travelagency.online", "crm.pm-travelagency.com"];
+
 function crmImageHosts(): { patterns: RemotePattern[]; local: boolean } {
-  const patterns: RemotePattern[] = [{ protocol: "https", hostname: "crm.pm-travelagency.com", pathname: "/media/**" }];
+  const patterns: RemotePattern[] = CRM_HOSTS.map((hostname) => ({ protocol: "https", hostname, pathname: "/media/**" }));
   let local = false;
   try {
     const url = new URL(process.env.CRM_API_URL ?? "");
-    if (url.hostname !== "crm.pm-travelagency.com") {
+    if (!CRM_HOSTS.includes(url.hostname)) {
       patterns.push({ protocol: url.protocol === "http:" ? "http" : "https", hostname: url.hostname, ...(url.port ? { port: url.port } : {}), pathname: "/media/**" });
       local = ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
     }
