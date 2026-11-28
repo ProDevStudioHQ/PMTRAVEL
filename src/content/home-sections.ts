@@ -157,7 +157,7 @@ export const HOME_SECTIONS: SectionSpec[] = [
     canHide: true,
     defaults: {
       eyebrow: "Sample programmes",
-      title: "Browse programmes by experience",
+      title: "Ready-to-sell programmes by experience",
       intro: null,
       cards: EXPERIENCES.map((e) => card({ title: e.name, href: leisureHref(e) })),
     },

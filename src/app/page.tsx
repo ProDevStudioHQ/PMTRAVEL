@@ -16,6 +16,7 @@ import { CmsImage } from "@/features/cms/CmsImage";
 import { COMPANY, CREDENTIALS, PARTNER_HREF, RFQ_HREF, whatsappLink } from "@/lib/company";
 import { getSection, type ResolvedCard } from "@/lib/sections";
 import { en } from "@/i18n/dictionaries/en";
+import { SampleProgrammes } from "@/components/home/SampleProgrammes";
 
 export const generateMetadata = cmsPageMetadata({
   title: "Morocco DMC for Travel Agencies & Tour Operators | PM Travel Agency",
@@ -186,34 +187,8 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* Slim strip: sample programmes by experience */}
-      {programmes.hidden || !programmes.cards.length ? null : (
-        <section aria-labelledby="programmes" className="border-y border-line bg-ivory">
-          <div className="mx-auto flex max-w-site flex-col gap-5 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-10">
-            <div className="shrink-0">
-              {programmes.eyebrow ? <p className="eyebrow">{programmes.eyebrow}</p> : null}
-              <h2 id="programmes" className="mt-1 font-display text-xl font-semibold text-ink">
-                {programmes.title}
-              </h2>
-            </div>
-            <ul className="flex flex-wrap gap-2">
-              {programmes.cards.map((c, i) => (
-                <li key={`${c.title}-${i}`}>
-                  <Link
-                    href={c.href ?? "/experiences"}
-                    className="inline-flex min-h-11 items-center rounded-full border border-line bg-sand px-4 text-sm font-medium text-ink transition-colors hover:border-navy hover:bg-navy hover:text-sand"
-                  >
-                    {c.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link href="/experiences" className="group inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-terracotta-700 lg:ml-auto">
-              {en.cta.experiences} <ArrowRight aria-hidden="true" size={16} className="arrow-slide" />
-            </Link>
-          </div>
-        </section>
-      )}
+      {/* Sample programmes: one card per experience (src/content/sample-programmes.ts) */}
+      {programmes.hidden ? null : <SampleProgrammes eyebrow={programmes.eyebrow} title={programmes.title} />}
 
       {/* 6. Proof: partner logos, testimonials, licence and figures. Logos and quotes show only once real ones are added in the CRM. */}
       <Section tone="white" aria-labelledby="proof">
