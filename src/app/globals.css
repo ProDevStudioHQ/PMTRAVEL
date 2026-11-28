@@ -645,7 +645,7 @@ font[style] {
   }
 }
 
-/* One closing band per page: the layout's default hides when the page renders its own. */
+/* One closing band per page: the footer CTA band hides when the page renders its own. */
 body:has(main .cta-band) .site-cta {
   display: none;
 }
@@ -800,4 +800,19 @@ body:has(.site-announcement) #main {
   .wa-fab::after {
     animation: ring-pulse 3.2s var(--ease-premium) 2s infinite;
   }
+}
+
+/* Footer links: an underline draws in on hover and keyboard focus. */
+.u-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition:
+    background-size 0.3s var(--ease-premium),
+    color 0.2s var(--ease-premium);
+}
+.u-link:hover,
+.u-link:focus-visible {
+  background-size: 100% 1px;
 }

@@ -10,10 +10,10 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Counter } from "@/components/motion/Counter";
 import { IconTile } from "@/components/cards";
 import { ProcessTimeline } from "@/components/home/ProcessTimeline";
-import { Icon, WhatsappIcon, isIconName, type IconName } from "@/components/Icon";
+import { Icon, isIconName, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { CmsImage } from "@/features/cms/CmsImage";
-import { COMPANY, CREDENTIALS, PARTNER_HREF, RFQ_HREF, whatsappLink } from "@/lib/company";
+import { COMPANY, CREDENTIALS, PARTNER_HREF, RFQ_HREF } from "@/lib/company";
 import { getSection, type ResolvedCard } from "@/lib/sections";
 import { en } from "@/i18n/dictionaries/en";
 import { SampleProgrammes } from "@/components/home/SampleProgrammes";
@@ -69,7 +69,7 @@ function HeroStats({ cards }: { cards: ResolvedCard[] }) {
  * edits applied.
  */
 export default async function HomePage() {
-  const [hero, trust, who, benefits, services, process, programmes, proof, logos, faq, cta] = await Promise.all([
+  const [hero, trust, who, benefits, services, process, programmes, proof, logos, faq] = await Promise.all([
     getSection("/", "hero"),
     getSection("/", "trust"),
     getSection("/", "who"),
@@ -80,7 +80,6 @@ export default async function HomePage() {
     getSection("/", "proof"),
     getSection("/", "logos"),
     getSection("/", "faq"),
-    getSection("/", "cta"),
   ]);
 
   const testimonials = proof.hidden ? [] : proof.cards.filter((c) => c.title.trim());
@@ -269,28 +268,20 @@ export default async function HomePage() {
         ) : null}
       </Section>
 
-      {/* 7. Final call to action + FAQ accordion */}
-      <section aria-labelledby="final" className="cta-band on-dark surface-deep zellige-bg relative overflow-hidden bg-navy text-sand">
+      {/* 7. Trade FAQ. The one closing call to action is the footer's CTA band, right after it. */}
+      {faqs.length ? (
+      <section aria-labelledby="final" className="on-dark surface-deep zellige-bg relative overflow-hidden bg-navy text-sand">
         <div className="mx-auto grid max-w-site gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-10 lg:py-28">
           <Reveal className="lg:col-span-5">
-            <p className="eyebrow eyebrow-on-dark">Work with us</p>
+            <p className="eyebrow eyebrow-on-dark">FAQ</p>
             <h2 id="final" className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.05] font-medium text-sand">
-              {cta.title ?? "Let's build your next Morocco programme."}
+              {faq.title ?? "Questions from the trade"}
             </h2>
-            {cta.intro ? <p className="mt-6 text-lg text-sand/80">{cta.intro}</p> : null}
-            <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href={RFQ_HREF} tone="dark" arrow>
-                {en.cta.b2bQuote}
-              </ButtonLink>
-              <ButtonLink href={whatsappLink()} variant="whatsapp" tone="dark" icon={<WhatsappIcon size={18} />}>
-                {en.cta.whatsappOps}
-              </ButtonLink>
-            </div>
+            {faq.intro ? <p className="mt-6 text-lg text-sand/80">{faq.intro}</p> : null}
           </Reveal>
           {faqs.length ? (
             <div className="lg:col-span-7">
-              <h3 className="eyebrow eyebrow-on-dark">{faq.title ?? "Trade FAQ"}</h3>
-              <div className="glass mt-5 rounded-card px-6">
+              <div className="glass rounded-card px-6">
                 {faqs.map((f, i) => (
                   <details key={f.question} className={`group ${i ? "border-t border-sand/10" : ""}`}>
                     <summary className="flex min-h-14 items-center justify-between gap-6 py-5 text-left">
@@ -303,7 +294,6 @@ export default async function HomePage() {
                   </details>
                 ))}
               </div>
-              {faq.intro ? <p className="mt-5 text-sm text-sand/70">{faq.intro}</p> : null}
               <JsonLd
                 data={{
                   "@context": "https://schema.org",
@@ -315,6 +305,7 @@ export default async function HomePage() {
           ) : null}
         </div>
       </section>
+      ) : null}
     </>
   );
 }

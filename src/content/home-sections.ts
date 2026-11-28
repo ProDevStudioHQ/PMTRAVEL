@@ -215,7 +215,7 @@ export const HOME_SECTIONS: SectionSpec[] = [
   {
     path: "/",
     id: "cta",
-    label: "Final call to action (beside the FAQ)",
+    label: "Final call to action (not shown: the footer CTA band is the one closing call to action)",
     texts: ["title", "intro"],
     cardLabel: null,
     cardFields: [],

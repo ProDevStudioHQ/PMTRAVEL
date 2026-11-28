@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Clock, Mail, MapPin, Phone, Plus } from "lucide-react";
+import { ButtonLink, buttonClasses } from "@/components/Button";
 import { Container } from "@/components/Container";
 import {
   FacebookIcon,
@@ -15,7 +16,7 @@ import { Logo } from "@/components/layout/Logo";
 import { NavAnchor } from "@/components/layout/NavAnchor";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { NEWSLETTER_FIELDS } from "@/components/forms/configs";
-import { COMPANY, CREDENTIALS } from "@/lib/company";
+import { COMPANY, CREDENTIALS, RFQ_HREF } from "@/lib/company";
 import { mailHref, safeHref, siteContact, splitHours, upgradeLabel } from "@/lib/site-layout";
 import { en } from "@/i18n/dictionaries/en";
 import type { Link as CmsLink, SitePayload, SocialLink } from "@/types/cms";
@@ -27,33 +28,45 @@ const usable = (links: CmsLink[]) =>
     return href ? [{ href, label: upgradeLabel(l.label), newTab: l.openInNewTab }] : [];
   });
 
-function Column({ title, links }: { title: string; links: CmsLink[] }) {
+/** Footer link: terracotta on hover with an underline that draws in (globals.css .u-link). */
+const linkClass = "u-link transition-colors hover:text-terracotta-300";
+
+function LinkList({ links }: { links: CmsLink[] }) {
   return (
-    <div>
-      <h2 className="font-sans text-xs font-medium tracking-[0.2em] text-gold uppercase">{title}</h2>
-      <ul className="mt-5 space-y-1">
-        {usable(links).map((link) => (
-          <li key={link.href + link.label}>
-            <NavAnchor href={link.href} newTab={link.newTab} className="inline-flex min-h-9 items-center text-[0.9375rem] text-sand/75 transition-colors hover:text-sand">
-              {link.label}
-            </NavAnchor>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="space-y-1">
+      {usable(links).map((link) => (
+        <li key={link.href + link.label}>
+          <NavAnchor href={link.href} newTab={link.newTab} className={`inline-flex min-h-9 items-center text-[0.9375rem] text-sand/75 ${linkClass}`}>
+            {link.label}
+          </NavAnchor>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-/** One contact detail per card. */
-function ContactCard({ icon, label, children, className = "" }: { icon: ReactNode; label: string; children: ReactNode; className?: string }) {
+const heading = "font-sans text-xs font-medium tracking-[0.2em] text-gold uppercase";
+
+/** A link column: an open list from lg, an accordion below it (native <details>, no JavaScript). */
+function Column({ title, links }: { title: string; links: CmsLink[] }) {
   return (
-    <li className={"flex h-full gap-4 rounded-2xl border border-sand/10 bg-midnight-2 p-5 transition-colors hover:border-gold/40 " + className}>
-      <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/40 text-gold">{icon}</span>
-      <div className="min-w-0">
-        <h3 className="font-sans text-xs font-medium tracking-[0.18em] text-sand/60 uppercase">{label}</h3>
-        <div className="mt-1.5 text-[0.9375rem] break-words text-sand">{children}</div>
+    <div>
+      <details className="group border-b border-sand/10 lg:hidden">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+          <h2 className={heading}>{title}</h2>
+          <Plus aria-hidden="true" size={18} className="text-gold transition-transform duration-200 group-open:rotate-45" />
+        </summary>
+        <div className="pb-4">
+          <LinkList links={links} />
+        </div>
+      </details>
+      <div className="hidden lg:block">
+        <h2 className={heading}>{title}</h2>
+        <div className="mt-5">
+          <LinkList links={links} />
+        </div>
       </div>
-    </li>
+    </div>
   );
 }
 
@@ -69,26 +82,69 @@ const SOCIAL: Record<SocialLink["platform"], { name: string; icon: ReactNode; cl
   VIATOR: { name: "Viator", icon: <ViatorIcon size={18} />, className: "bg-[#186b6d]" },
 };
 
-const linkClass = "underline-offset-4 hover:text-gold hover:underline";
+/** The CRM's copyright line, always with the current year and without the group name (shown next to it). */
+function copyrightLine(text: string, year: number) {
+  const clean = text.replace(/\s*by Prestige Majestic Projects & Events/i, "").trim();
+  return /\b(19|20)\d{2}\b/.test(clean) ? clean.replace(/\b(19|20)\d{2}\b/, String(year)) : `© ${year} ${clean}`;
+}
+
+/** One line in the footer's contact column. */
+function ContactLine({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+  return (
+    <li className="flex gap-3">
+      <span className="mt-0.5 shrink-0 text-gold">{icon}</span>
+      <div className="min-w-0 text-[0.9375rem] text-sand/85">
+        <span className="sr-only">{label}: </span>
+        {children}
+      </div>
+    </li>
+  );
+}
 
 export function SiteFooter({ site }: { site: SitePayload }) {
   const { footer, settings } = site;
   const contact = siteContact(site);
-  const mapsHref = footer.showMap ? safeHref(settings.googleMapsUrl) : null;
+  const mapsHref = safeHref(settings.googleMapsUrl) ?? COMPANY.mapsUrl;
   const socials = footer.socials.flatMap((s) => {
     const href = safeHref(s.url);
     return href ? [{ ...s, href }] : [];
   });
-  const iconProps = { "aria-hidden": true, size: 20, strokeWidth: 1.5 } as const;
-  const columnGrid = footer.columns.length >= 4 ? "lg:grid-cols-4" : footer.columns.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2";
+  const iconProps = { "aria-hidden": true, size: 18, strokeWidth: 1.5 } as const;
+  const year = new Date().getFullYear();
+
+  // Main row: the B2B and Company columns. Any other CRM column (Experiences, Tours…) goes to the Explore row.
+  const picked = footer.columns.filter((c) => /b2b|dmc|service|trade|company|about/i.test(c.title)).slice(0, 2);
+  const mainCols = picked.length ? picked : footer.columns.slice(0, 2);
+  const exploreCols = footer.columns.filter((c) => !mainCols.includes(c));
 
   return (
     <footer className="site-footer on-dark surface-deep zellige-bg border-t border-gold/20 bg-midnight text-sand">
-      {/* Brand + link columns */}
-      <Container className="grid gap-12 pt-16 pb-12 lg:grid-cols-12 lg:pt-20">
+      {/* CTA band above the columns; hidden when the page already ends with its own .cta-band (globals.css). */}
+      <div className="site-cta border-b border-sand/10">
+        <Container className="grid gap-8 py-14 lg:grid-cols-12 lg:items-center lg:py-16">
+          <div className="lg:col-span-7">
+            <p className="eyebrow eyebrow-on-dark">Work with us</p>
+            <h2 className="mt-4 font-display text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium text-sand">
+              Planning a group to Morocco? <span className="text-terracotta-300 italic">Get a costed proposal in 24h.</span>
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+            <ButtonLink href={RFQ_HREF} tone="dark" size="lg" arrow>
+              {en.cta.b2bQuote}
+            </ButtonLink>
+            <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClasses("whatsapp", "dark", "", "lg")}>
+              <WhatsappIcon size={18} />
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </Container>
+      </div>
+
+      {/* Brand, B2B, Company, Contact */}
+      <Container className="grid gap-10 pt-14 pb-10 lg:grid-cols-12 lg:gap-8 lg:pt-16">
         <div className="lg:col-span-4">
           <Logo image={settings.logoDark ?? settings.logo} />
-          <p className="mt-5 max-w-sm text-sm text-sand/70">{footer.aboutText}</p>
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-sand/70">{footer.aboutText}</p>
           {socials.length > 0 ? (
             <ul className="mt-6 flex flex-wrap gap-3" aria-label="Social media">
               {socials.map((s) => (
@@ -97,7 +153,7 @@ export function SiteFooter({ site }: { site: SitePayload }) {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`grid size-11 place-items-center rounded-full text-white shadow-raised transition-transform hover:scale-110 ${SOCIAL[s.platform].className}`}
+                    className={`grid size-11 place-items-center rounded-full text-white shadow-raised transition-transform hover:-translate-y-0.5 motion-reduce:transition-none ${SOCIAL[s.platform].className}`}
                   >
                     {SOCIAL[s.platform].icon}
                     <span className="sr-only">{SOCIAL[s.platform].name}</span>
@@ -109,12 +165,78 @@ export function SiteFooter({ site }: { site: SitePayload }) {
           {/* TODO(business): shown once CREDENTIALS.licenceNumber is set in src/lib/company.ts. */}
           {CREDENTIALS.licenceNumber ? <p className="mt-6 text-xs text-sand/70">Licence no.: {CREDENTIALS.licenceNumber}</p> : null}
         </div>
-        <div className={`grid gap-10 sm:grid-cols-2 lg:col-span-8 ${columnGrid}`}>
-          {footer.columns.map((column) => (
-            <Column key={column.id} title={column.title} links={column.links} />
-          ))}
-        </div>
+
+        {mainCols.map((column) => (
+          <div key={column.id} className="lg:col-span-2">
+            <Column title={column.title} links={column.links} />
+          </div>
+        ))}
+
+        {footer.showContactBlock ? (
+          <div className="lg:col-span-4">
+            <h2 className={heading}>Contact</h2>
+            <address className="notranslate mt-5 not-italic" translate="no">
+              <ul className="space-y-4">
+                <ContactLine icon={<MapPin {...iconProps} />} label="Office">
+                  <p>{settings.address}</p>
+                  <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={`mt-1 inline-block text-sm text-gold ${linkClass}`}>
+                    Open in Google Maps
+                  </a>
+                </ContactLine>
+                {contact.mobileDisplay ? (
+                  <ContactLine icon={<Phone {...iconProps} />} label="Mobile and WhatsApp">
+                    <a href={contact.mobileHref} className={linkClass}>
+                      {contact.mobileDisplay}
+                    </a>
+                    <span className="text-sand/55"> · mobile / WhatsApp</span>
+                  </ContactLine>
+                ) : null}
+                {contact.landlineDisplay ? (
+                  <ContactLine icon={<Phone {...iconProps} />} label="Landline">
+                    <a href={contact.landlineHref} className={linkClass}>
+                      {contact.landlineDisplay}
+                    </a>
+                    <span className="text-sand/55"> · landline</span>
+                  </ContactLine>
+                ) : null}
+                <ContactLine icon={<Mail {...iconProps} />} label="Email">
+                  <a href={mailHref(contact.emailB2b)} className={`block w-fit ${linkClass}`}>
+                    {contact.emailB2b}
+                  </a>
+                  <a href={mailHref(contact.emailContact)} className={`block w-fit text-sand/70 ${linkClass}`}>
+                    {contact.emailContact}
+                  </a>
+                </ContactLine>
+                {settings.openingHours ? (
+                  <ContactLine icon={<Clock {...iconProps} />} label="Opening hours">
+                    <ul className="text-sm">
+                      {splitHours(settings.openingHours).map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </ContactLine>
+                ) : null}
+                <ContactLine icon={<WhatsappIcon size={18} />} label="Emergencies">
+                  <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={`font-medium text-sand ${linkClass}`}>
+                    {COMPANY.emergencyLine}
+                  </a>
+                </ContactLine>
+              </ul>
+            </address>
+          </div>
+        ) : null}
       </Container>
+
+      {/* Explore: the other CRM columns (Experiences, Tours…) */}
+      {exploreCols.length ? (
+        <Container className="pb-10">
+          <div className="grid gap-x-8 border-t border-sand/10 pt-2 lg:grid-cols-4 lg:pt-8">
+            {exploreCols.map((column) => (
+              <Column key={column.id} title={column.title} links={column.links} />
+            ))}
+          </div>
+        </Container>
+      ) : null}
 
       {footer.newsletter.enabled ? (
         <Container className="pb-12">
@@ -139,86 +261,24 @@ export function SiteFooter({ site }: { site: SitePayload }) {
         </Container>
       ) : null}
 
-      {footer.showContactBlock ? (
-        <>
-          <Container>
-            <hr className="gold-rule opacity-40" />
-          </Container>
-
-          {/* Contact cards */}
-          <Container className="pt-12 pb-14">
-            <h2 className="font-sans text-xs font-medium tracking-[0.2em] text-gold uppercase">Contact</h2>
-            <address className="notranslate not-italic" translate="no">
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                <ContactCard icon={<MapPin {...iconProps} />} label="Office">
-                  <p>{settings.address}</p>
-                  {mapsHref ? (
-                    <a href={mapsHref} target="_blank" rel="noopener noreferrer" className={`mt-1 inline-block text-sm text-gold ${linkClass}`}>
-                      Open in Google Maps
-                    </a>
-                  ) : null}
-                </ContactCard>
-                {contact.mobileDisplay ? (
-                  <ContactCard icon={<Phone {...iconProps} />} label="Mobile / WhatsApp">
-                    <a href={contact.mobileHref} className={linkClass}>
-                      {contact.mobileDisplay}
-                    </a>
-                  </ContactCard>
-                ) : null}
-                <ContactCard icon={<WhatsappIcon size={20} />} label="WhatsApp">
-                  <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                    Chat with our ops desk
-                  </a>
-                </ContactCard>
-                {contact.landlineDisplay ? (
-                  <ContactCard icon={<Phone {...iconProps} />} label="Landline">
-                    <a href={contact.landlineHref} className={linkClass}>
-                      {contact.landlineDisplay}
-                    </a>
-                  </ContactCard>
-                ) : null}
-                <ContactCard icon={<Mail {...iconProps} />} label="B2B / Travel trade">
-                  <a href={mailHref(contact.emailB2b)} className={linkClass}>
-                    {contact.emailB2b}
-                  </a>
-                </ContactCard>
-                <ContactCard icon={<Mail {...iconProps} />} label="General">
-                  <a href={mailHref(contact.emailContact)} className={linkClass}>
-                    {contact.emailContact}
-                  </a>
-                </ContactCard>
-                {settings.openingHours ? (
-                  <ContactCard icon={<Clock {...iconProps} />} label="Opening hours" className="sm:col-span-2 lg:col-span-3">
-                    <ul className="flex flex-col gap-x-10 gap-y-1 text-sm sm:flex-row sm:flex-wrap">
-                      {splitHours(settings.openingHours).map((line) => (
-                        <li key={line} className="whitespace-nowrap">
-                          {line}
-                        </li>
-                      ))}
-                    </ul>
-                    <a href={contact.whatsappHref} className={`${linkClass} mt-2 inline-block font-medium`}>
-                      {COMPANY.emergencyLine}
-                    </a>
-                  </ContactCard>
-                ) : null}
-              </ul>
-            </address>
-          </Container>
-        </>
-      ) : null}
-
-      {/* Bottom bar */}
+      {/* Bottom row */}
       <div className="border-t border-sand/10">
-        <Container className="flex flex-col gap-4 py-6 text-[0.8125rem] text-sand/60 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-4 py-6 text-[0.8125rem] text-sand/65 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>{footer.copyright}</span>
-            {usable(footer.legalLinks).map((link) => (
-              <NavAnchor key={link.href} href={link.href} newTab={link.newTab} className="inline-flex min-h-9 items-center hover:text-sand">
-                {link.label}
-              </NavAnchor>
-            ))}
+            <span>{copyrightLine(footer.copyright, year)}</span>
+            <span>Part of {COMPANY.parent}</span>
+            <span className="flex flex-wrap items-center gap-x-3">
+              {usable(footer.legalLinks).map((link, i) => (
+                <span key={link.href} className="inline-flex items-center gap-3">
+                  {i > 0 ? <span aria-hidden="true">·</span> : null}
+                  <NavAnchor href={link.href} newTab={link.newTab} className={`inline-flex min-h-9 items-center ${linkClass}`}>
+                    {link.label}
+                  </NavAnchor>
+                </span>
+              ))}
+            </span>
           </div>
-          <a href="#top" className="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-sand/20 px-4 hover:border-gold hover:text-sand sm:self-auto">
+          <a href="#top" className="inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-sand/20 px-4 transition-colors hover:border-gold hover:text-sand sm:self-auto">
             <ArrowUp aria-hidden="true" size={16} />
             {en.nav.backToTop}
           </a>
