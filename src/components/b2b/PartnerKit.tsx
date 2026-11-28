@@ -17,7 +17,7 @@ const KIT = [
 export function PartnerKit({ audienceName }: { audienceName: string }) {
   return (
     <div className="relative mx-auto w-full max-w-md">
-      <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-card border border-gold/30 bg-sand-2" />
+      <div aria-hidden="true" className="absolute inset-0 translate-y-3 rounded-card border border-gold/30 bg-sand-2 sm:translate-x-4 sm:translate-y-4 sm:rotate-3" />
       <Reveal className="relative">
         <div className="float-y rounded-card border border-line bg-ivory p-7 shadow-overlay">
           <div className="flex items-center gap-3 border-b border-line pb-5">

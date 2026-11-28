@@ -17,7 +17,6 @@ import { siteContact, toNavButtons, toNavEntries } from "@/lib/site-layout";
 import { COMPANY, SITE_URL } from "@/lib/company";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { en } from "@/i18n/dictionaries/en";
-import { StickyProposalBar } from "@/components/layout/StickyProposalBar";
 
 /** Headings: Fraunces (variable serif), plus italic for the one highlighted word per title. Self-hosted by next/font. */
 const fraunces = Fraunces({
@@ -96,7 +95,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteFooter site={site} />
           <ChatButton email={contact.emailB2b || COMPANY.email.b2b} whatsappHref={contact.whatsappHref} />
           <FloatingWhatsApp href={contact.whatsappHref} />
-          <StickyProposalBar />
           <CookieBanner />
           <GoogleTranslate />
         </MotionProvider>

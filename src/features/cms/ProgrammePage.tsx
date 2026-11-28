@@ -262,7 +262,7 @@ export function ProgrammePage({ sectionKey, programme }: { sectionKey: SectionKe
 
       {/* In-page navigation */}
       <nav aria-label="On this page" className="prog-nav sticky top-[72px] z-30 border-b border-line bg-ivory/90 backdrop-blur-md">
-        <ul className="swipe-row mx-auto flex max-w-site gap-1 overflow-x-auto px-4 py-2 sm:px-6 lg:px-10">
+        <ul className="mx-auto flex w-full max-w-site gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:px-10 [&::-webkit-scrollbar]:hidden">
           {nav.map((n) => (
             <li key={n.href} className="shrink-0">
               <a href={n.href} className="inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium text-ink">

@@ -7,7 +7,6 @@
  * full-screen mobile menu. Menus, buttons, the top bar and contact details
  * arrive as plain data props, built from the CRM's /site in the root layout.
  */
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
@@ -47,6 +46,8 @@ export function SiteHeader({ nav, buttons, topBar, contact, logo = null }: Heade
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // Past the hero (about one screen): shows the mobile "Request a proposal" bar.
+  const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const lastY = useRef(0);
@@ -62,6 +63,7 @@ export function SiteHeader({ nav, buttons, topBar, contact, logo = null }: Heade
       frame = requestAnimationFrame(() => {
         const y = window.scrollY;
         setScrolled(y > 40);
+        setPastHero(y > window.innerHeight * 0.8);
         const delta = y - lastY.current;
         if (y < 120) setHidden(false);
         else if (delta > 6) setHidden(true);
@@ -249,6 +251,23 @@ export function SiteHeader({ nav, buttons, topBar, contact, logo = null }: Heade
       </header>
 
       <MobileMenu nav={nav} buttons={buttons} contact={contact} logo={logo} open={mobileOpen} onClose={() => setMobileOpen(false)} pathname={pathname} />
+
+      {/* Phones and tablets: "Request a proposal" slides up once the hero is scrolled past (not on the quote page), left of the WhatsApp button. */}
+      {pathname.startsWith(RFQ_HREF) ? null : (
+        <div
+          className={`fixed right-[5.25rem] bottom-4 left-4 z-40 transition-[transform,opacity] duration-300 ease-out motion-reduce:transition-none sm:right-[5.75rem] sm:left-6 lg:hidden ${
+            pastHero && !mobileOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[150%] opacity-0"
+          }`}
+          inert={!pastHero || mobileOpen}
+        >
+          <Link href={RFQ_HREF} className="btn-glow shine group flex min-h-14 items-center justify-between gap-3 rounded-full pr-2 pl-6 text-[0.9375rem] font-medium text-white shadow-overlay">
+            <span>Request a proposal</span>
+            <span className="grid size-10 place-items-center rounded-full bg-white/15">
+              <ArrowRight aria-hidden="true" size={18} className="arrow-slide" />
+            </span>
+          </Link>
+        </div>
+      )}
     </>
   );
 }
@@ -318,14 +337,7 @@ function MegaPanel({ item, pathname }: { item: NavEntry; pathname: string }) {
       </div>
       {/* Featured card: the site's own photograph under a navy fade, with the two trade actions. */}
       <div className="on-dark group/feat relative col-span-4 flex min-h-80 flex-col justify-end overflow-hidden rounded-2xl bg-midnight p-6 text-sand">
-        <Image
-          src="/images/e18-jemaa-el-fna-dusk.jpg"
-          alt=""
-          fill
-          sizes="360px"
-          quality={70}
-          className="object-cover transition-transform duration-700 group-hover/feat:scale-105 motion-reduce:transition-none"
-        />
+        <div aria-hidden="true" className="mega-feature absolute inset-0 transition-transform duration-700 group-hover/feat:scale-105 motion-reduce:transition-none" />
         <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-navy via-navy/75 to-navy/10" />
         <div className="relative">
           <p className="eyebrow eyebrow-on-dark">Net rates · 24h quotes</p>

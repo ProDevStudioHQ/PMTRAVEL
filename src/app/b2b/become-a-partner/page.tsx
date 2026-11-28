@@ -82,7 +82,7 @@ export default function BecomeAPartnerPage() {
       </Section>
 
       <Section tone="white" aria-labelledby="kit">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
+        <div className="grid items-center gap-14 lg:grid-cols-2 [&>*]:min-w-0">
           <SectionHeading id="kit" eyebrow="Your partner kit" title="Every brief comes back ready to sell">
             A costed proposal with clear inclusions, in your brand if you wish. Add your margin and send it to your client the same day.
           </SectionHeading>

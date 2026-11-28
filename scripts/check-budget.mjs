@@ -45,8 +45,13 @@ import { gzipSync } from "node:zlib";
  * Measured home page: 228.4KB = ~172KB runtime + ~13KB Framer Motion core
  * (features lazy-loaded) + header/mobile menu, forms, timeline, counters and
  * testimonial slider. Gate set at 240KB so any further growth fails.
+ *
+ * 2026-11-28 B2B redesign (business brief): menu icons + mega-menu card,
+ * slide-in mobile drawer, testimonial slider, mobile proposal bar, button
+ * states. Measured home page: 240.7KB. Gate moved to 245KB, same rule:
+ * anything beyond this is a regression to explain.
  */
-const JS_BUDGET_BYTES = 240 * 1024;
+const JS_BUDGET_BYTES = 245 * 1024;
 const SOP_JS_BUDGET_BYTES = 120 * 1024;
 const TOTAL_BUDGET_BYTES = 900 * 1024;
 const ORIGIN = "http://127.0.0.1:3111";

@@ -1,43 +1,25 @@
 "use client";
 
 /**
- * Client Component: one testimonial at a time, previous / next buttons and
- * dots. Advances every 7s, pauses on hover, focus and for reduced-motion
- * users. Slides that are not shown are inert, so keyboard and screen-reader
- * users only meet the current quote.
+ * Client Component: one testimonial at a time with previous / next buttons
+ * and dots. It never moves on its own (WCAG 2.2.2), and the cross-fade is off
+ * for reduced-motion users. Slides that are not shown are inert, so keyboard
+ * and screen-reader users only meet the current quote.
  */
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
 
 export type Slide = { quote: string; author: string; placeholder?: boolean };
 
 export function TestimonialSlider({ slides }: { slides: Slide[] }) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const reduce = useReducedMotion();
   const count = slides.length;
-  const go = useCallback((delta: number) => setIndex((i) => (i + delta + count) % count), [count]);
-
-  useEffect(() => {
-    if (reduce || paused || count < 2) return;
-    const t = setInterval(() => go(1), 7000);
-    return () => clearInterval(t);
-  }, [reduce, paused, count, go]);
+  const go = (delta: number) => setIndex((i) => (i + delta + count) % count);
 
   if (!count) return null;
 
   return (
-    <div
-      className="relative mx-auto max-w-4xl"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Partner testimonials"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-    >
+    <div className="relative mx-auto max-w-4xl" role="region" aria-roledescription="carousel" aria-label="Partner testimonials">
       <div className="overflow-hidden rounded-card border border-line bg-sand shadow-raised">
         {/* All slides share one grid cell and cross-fade (classes only: the CSP forbids style attributes, D2). */}
         <ul className="grid">

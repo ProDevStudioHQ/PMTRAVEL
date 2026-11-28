@@ -126,7 +126,7 @@ export function AudiencePage({ audience }: { audience: Audience }) {
 
       {/* Partner kit */}
       <Section tone="sand" aria-labelledby="kit">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
+        <div className="grid items-center gap-14 lg:grid-cols-2 [&>*]:min-w-0">
           <div>
             <SectionHeading id="kit" eyebrow="Your partner kit" title="Everything you need to sell, in one file">
               Every brief comes back as a ready-to-send proposal. Add your margin, put it in your brand and send it to your client the same day.

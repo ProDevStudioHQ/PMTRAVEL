@@ -14,6 +14,8 @@ html {
 }
 
 body {
+  /* Safety net: a decorative element (tilted card, glow) never makes the page scroll sideways. clip, not hidden, so sticky still works. */
+  overflow-x: clip;
   background-color: var(--color-sand);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -815,4 +817,14 @@ body:has(.site-announcement) #main {
 .u-link:hover,
 .u-link:focus-visible {
   background-size: 100% 1px;
+}
+
+/* Mega menu featured photo: a CSS background (no image JavaScript in the header). */
+.mega-feature {
+  background: url("/_next/image?url=%2Fimages%2Fe18-jemaa-el-fna-dusk.jpg&w=640&q=70") center / cover no-repeat;
+}
+
+/* Mobile browsers read the horizontal clip from <html>, not only <body>. */
+html {
+  overflow-x: clip;
 }
