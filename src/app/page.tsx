@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Plus, Quote } from "lucide-react";
+import { ArrowRight, BadgeCheck, Plus } from "lucide-react";
 import { cmsPageMetadata } from "@/lib/page-seo";
 import { PageHero } from "@/components/PageHero";
 import { ButtonLink } from "@/components/Button";
@@ -17,6 +17,8 @@ import { COMPANY, CREDENTIALS, PARTNER_HREF, RFQ_HREF, whatsappLink } from "@/li
 import { getSection, type ResolvedCard } from "@/lib/sections";
 import { en } from "@/i18n/dictionaries/en";
 import { SampleProgrammes } from "@/components/home/SampleProgrammes";
+import { TestimonialSlider } from "@/components/home/TestimonialSlider";
+import { PARTNER_LOGOS, TESTIMONIALS } from "@/content/home";
 
 export const generateMetadata = cmsPageMetadata({
   title: "Morocco DMC for Travel Agencies & Tour Operators | PM Travel Agency",
@@ -196,40 +198,50 @@ export default async function HomePage() {
           {proof.intro}
         </SectionHeading>
 
-        {logoCards.length ? (
-          <ul className="mt-12 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {logoCards.map((c, i) => (
-              <Reveal as="li" key={`${c.title}-${i}`} delay={(i % 6) * 0.05}>
-                <div className="relative grid h-20 place-items-center rounded-2xl border border-line bg-sand px-5 grayscale transition hover:grayscale-0">
-                  {c.image ? (
-                    <div className="relative h-10 w-full">
-                      <CmsImage image={{ ...c.image, alt: c.image.alt || c.title }} fill sizes="160px" className="object-contain" />
-                    </div>
-                  ) : (
-                    <span className="text-sm font-medium text-muted">{c.title}</span>
-                  )}
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        ) : null}
+        {/* Testimonials: the CRM's (Website → Page sections → Proof), else the marked placeholders in src/content/home.ts. */}
+        <div className="mt-12">
+          <TestimonialSlider
+            slides={
+              testimonials.length
+                ? testimonials.map((c) => ({ quote: c.title, author: c.body }))
+                : TESTIMONIALS.map((t) => ({
+                    // TODO(business): replace with real, approved partner quotes.
+                    quote: t.placeholder ? "[ADD REAL DATA] Partner testimonial" : t.quote,
+                    author: t.placeholder ? `[ADD REAL DATA] Name, role · ${t.companyType}` : `${t.name}, ${t.role}`,
+                    placeholder: t.placeholder,
+                  }))
+            }
+          />
+        </div>
 
-        {testimonials.length ? (
-          <ul className={`mt-12 grid gap-5 ${testimonials.length > 1 ? "md:grid-cols-2" : ""} ${testimonials.length > 2 ? "lg:grid-cols-3" : ""}`}>
-            {testimonials.map((c, i) => (
-              <Reveal as="li" key={`${c.title}-${i}`} delay={i * 0.08}>
-                <figure className="card-lift flex h-full flex-col rounded-card border border-line bg-sand p-7 shadow-raised">
-                  <Quote aria-hidden="true" size={28} strokeWidth={1.25} className="text-gold" />
-                  <blockquote className="mt-4 font-display text-[1.25rem] leading-snug text-ink">{c.title}</blockquote>
-                  {c.body ? <figcaption className="mt-auto pt-5 text-sm text-muted">{c.body}</figcaption> : null}
-                </figure>
-              </Reveal>
-            ))}
-          </ul>
-        ) : null}
+        {/* Partner logos: the CRM's (Website → Page sections → Logos), else grey placeholders. */}
+        <ul className="mt-14 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 lg:grid-cols-6" aria-label="Partners">
+          {logoCards.length
+            ? logoCards.map((c, i) => (
+                <Reveal as="li" key={`${c.title}-${i}`} delay={(i % 6) * 0.05}>
+                  <div className="relative grid h-20 place-items-center rounded-2xl border border-line bg-sand px-5 grayscale transition hover:grayscale-0">
+                    {c.image ? (
+                      <div className="relative h-10 w-full">
+                        <CmsImage image={{ ...c.image, alt: c.image.alt || c.title }} fill sizes="160px" className="object-contain" />
+                      </div>
+                    ) : (
+                      <span className="text-sm font-medium text-muted">{c.title}</span>
+                    )}
+                  </div>
+                </Reveal>
+              ))
+            : PARTNER_LOGOS.map((l, i) => (
+                // TODO(business): replace with real partner logos once each partner approves.
+                <Reveal as="li" key={l.name} delay={(i % 6) * 0.05}>
+                  <div className="grid h-20 place-items-center rounded-2xl border border-dashed border-ink/15 bg-sand-2 px-5">
+                    <span className="text-xs font-medium tracking-wide text-muted uppercase">{l.name}</span>
+                  </div>
+                </Reveal>
+              ))}
+        </ul>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CREDENTIALS.licenceNumber ? (
+        {CREDENTIALS.licenceNumber ? (
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <li className="flex items-center gap-4 rounded-card border border-gold/50 bg-sand p-6">
               <BadgeCheck aria-hidden="true" size={28} strokeWidth={1.5} className="shrink-0 text-gold-700" />
               <div>
@@ -237,8 +249,8 @@ export default async function HomePage() {
                 <p className="font-display text-lg font-semibold text-ink">Licence no. {CREDENTIALS.licenceNumber}</p>
               </div>
             </li>
-          ) : null}
-        </ul>
+          </ul>
+        ) : null}
       </Section>
 
       {/* 7. Final call to action + FAQ accordion */}
