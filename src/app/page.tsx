@@ -13,7 +13,7 @@ import { ProcessTimeline } from "@/components/home/ProcessTimeline";
 import { Icon, WhatsappIcon, isIconName, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { CmsImage } from "@/features/cms/CmsImage";
-import { CREDENTIALS, PARTNER_HREF, RFQ_HREF, TRUST_POINTS, whatsappLink } from "@/lib/company";
+import { COMPANY, CREDENTIALS, PARTNER_HREF, RFQ_HREF, whatsappLink } from "@/lib/company";
 import { getSection, type ResolvedCard } from "@/lib/sections";
 import { en } from "@/i18n/dictionaries/en";
 
@@ -34,6 +34,11 @@ function Stat({ value }: { value: string }) {
   return <Counter value={Number(m[2])} prefix={m[1]} suffix={m[3]} />;
 }
 
+/** "5 languages" means the team, not the site (English only): say so even if the CRM card says otherwise. */
+function languageCaption(title: string, body: string) {
+  return /^\s*\d+\s*languages?\s*$/i.test(title) && !/team/i.test(body) ? `Team speaks ${COMPANY.languageCodes}` : body;
+}
+
 /** Three glass stat cards under the hero headline. */
 function HeroStats({ cards }: { cards: ResolvedCard[] }) {
   return (
@@ -43,8 +48,9 @@ function HeroStats({ cards }: { cards: ResolvedCard[] }) {
           {/* The unit after the number ("h", "+ pax", "languages") is set smaller so every card fits at 375px. */}
           <p className="font-display text-[clamp(1.625rem,3.4vw,2.5rem)] leading-none font-semibold text-sand [&_.tabular>span:last-child]:mt-1 [&_.tabular>span:last-child]:block [&_.tabular>span:last-child]:text-[0.5em] [&_.tabular>span:last-child]:font-medium sm:[&_.tabular>span:last-child]:mt-0 sm:[&_.tabular>span:last-child]:inline">
             <Stat value={c.title} />
+            <span className="sr-only"> </span>
           </p>
-          <p className="mt-2 text-xs leading-snug text-sand/75 sm:text-sm">{c.body}</p>
+          <p className="mt-2 text-xs leading-snug text-sand/75 sm:text-sm">{languageCaption(c.title, c.body)}</p>
         </li>
       ))}
     </ul>
@@ -257,16 +263,6 @@ export default async function HomePage() {
               </div>
             </li>
           ) : null}
-          {TRUST_POINTS.map((p, i) => (
-            <Reveal as="li" key={p.caption} delay={i * 0.06}>
-              <div className="h-full rounded-card border border-line bg-sand p-6">
-                <p className="font-display text-[clamp(1.75rem,3vw,2.25rem)] leading-none font-semibold text-ink">
-                  {p.value !== null ? <Counter value={p.value} prefix={p.prefix} suffix={p.suffix} /> : p.text}
-                </p>
-                <p className="mt-2 text-sm text-muted">{p.caption}</p>
-              </div>
-            </Reveal>
-          ))}
         </ul>
       </Section>
 

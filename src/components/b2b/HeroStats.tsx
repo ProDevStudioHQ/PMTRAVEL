@@ -7,7 +7,7 @@ import { Counter } from "@/components/motion/Counter";
 const STATS = [
   { value: 24, suffix: "h", caption: "Costed quotes" },
   { value: 200, suffix: "+", caption: "Pax per group" },
-  { value: 5, suffix: "", caption: "Guide languages" },
+  { value: 5, suffix: "", caption: "Team languages" },
   { value: 24, suffix: "/7", caption: "On-trip assistance" },
 ];
 
@@ -38,6 +38,7 @@ export function HeroStats({ badges = [] }: { badges?: string[] }) {
             <dt className="order-2 mt-2 text-xs tracking-wide text-sand/70 uppercase">{s.caption}</dt>
             <dd className="font-display text-[clamp(1.875rem,3vw,2.5rem)] leading-none font-semibold text-sand">
               <Counter value={s.value} suffix={s.suffix} />
+              <span className="sr-only"> </span>
             </dd>
           </div>
         ))}

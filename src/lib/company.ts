@@ -84,7 +84,7 @@ export const CREDENTIALS = {
 export const TRUST_POINTS: { value: number | null; prefix?: string; suffix?: string; text?: string; caption: string }[] = [
   { value: 24, suffix: "h", caption: "Quotes within 24h" },
   { value: 200, suffix: "+ pax", caption: "FIT to 200+ pax" },
-  { value: 5, suffix: " languages", caption: COMPANY.languageCodes },
+  { value: 5, suffix: " languages", caption: `Team speaks ${COMPANY.languageCodes}` },
   { value: null, text: "Marrakech", caption: "Office in Marrakech" },
 ];
 
