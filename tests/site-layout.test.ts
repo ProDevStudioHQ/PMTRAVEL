@@ -51,6 +51,13 @@ describe("contact helpers", () => {
     expect(looksLikePhone("0524347213")).toBe(true);
     expect(looksLikePhone("WhatsApp")).toBe(false);
   });
+
+  it("makes links to the site's own domains relative", () => {
+    expect(safeHref("https://pmtravel.digitalstudiolf.online/b2b/mice")).toBe("/b2b/mice");
+    expect(safeHref("https://pm-travelagency.com")).toBe("/");
+    expect(safeHref("https://www.pm-travelagency.com/contact?x=1")).toBe("/contact?x=1");
+    expect(safeHref("https://www.tripadvisor.com/x")).toBe("https://www.tripadvisor.com/x");
+  });
 });
 
 describe("toNavEntries", () => {

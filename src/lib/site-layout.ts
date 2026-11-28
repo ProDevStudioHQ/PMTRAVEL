@@ -7,7 +7,7 @@
  * can only ever be a site path, http(s), mailto: or tel:.
  */
 import type { NavItem, SitePayload } from "@/types/cms";
-import { WHATSAPP_DEFAULT_MESSAGE } from "@/lib/company";
+import { SITE_HOST, WHATSAPP_DEFAULT_MESSAGE } from "@/lib/company";
 
 export type NavLink = { href: string; label: string; blurb?: string; newTab?: boolean };
 
@@ -47,8 +47,17 @@ export function safeHref(url: string | null | undefined): string | null {
   if (/^tel:/i.test(value)) return telHref(value.slice(4));
   const wa = /^(https:\/\/(?:api\.)?wa\.me\/)([\d+]+)(.*)$/i.exec(value);
   if (wa) return `${wa[1]}${intlPhone(wa[2] ?? "").replace(/\D/g, "")}${wa[3] ?? ""}`;
+  // A link to this site typed as a full URL (any of its domains) becomes a site path.
+  const own = /^https?:\/\/([^/?#]+)(.*)$/i.exec(value);
+  if (own && OWN_HOSTS.includes((own[1] ?? "").toLowerCase())) {
+    const rest = own[2] ?? "";
+    return rest.startsWith("/") ? rest : `/${rest}`;
+  }
   return SAFE_SCHEME.test(value) ? value : null;
 }
+
+/** Every domain this website has been served from: absolute links to them are made relative. */
+const OWN_HOSTS = [SITE_HOST, "pm-travelagency.com", "www.pm-travelagency.com", "pmtravel.digitalstudiolf.online"];
 
 export const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
