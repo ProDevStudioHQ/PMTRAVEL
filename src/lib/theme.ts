@@ -32,8 +32,8 @@ export const PALETTE: (ColorSlot & { vars: string[] })[] = [
 
 /** Colours of one area only. Empty = the brand colours above. */
 export const AREAS: ColorSlot[] = [
-  { key: "topbarBg", label: "Top bar background", hint: "Gold", default: "#c9a24b" },
-  { key: "topbarText", label: "Top bar text", hint: "Navy", default: "#0b1426" },
+  { key: "topbarBg", label: "Top bar background", hint: "Navy", default: "#0b1426" },
+  { key: "topbarText", label: "Top bar text", hint: "Sand", default: "#f4ebdd" },
   { key: "headerBg", label: "Menu bar background", hint: "Navy", default: "#0b1426" },
   { key: "headerText", label: "Menu bar text", hint: "Sand", default: "#f7f4ee" },
   { key: "footerBg", label: "Footer background", hint: "Midnight", default: "#14213d" },
