@@ -41,16 +41,20 @@ export function MobileMenu({ nav, buttons, contact, logo = null, open, onClose, 
   return (
     <AnimatePresence>
       {open ? (
+        <m.div key="backdrop" aria-hidden="true" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="fixed inset-0 z-[59] bg-navy/70 backdrop-blur-sm xl:hidden" />
+      ) : null}
+      {open ? (
         <m.div
+          key="drawer"
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          className="on-dark fixed inset-0 z-[60] flex flex-col bg-midnight text-sand xl:hidden"
+          initial={{ x: "100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "100%" }}
+          transition={{ type: "tween", duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="on-dark fixed inset-y-0 right-0 z-[60] flex w-full flex-col bg-midnight text-sand shadow-overlay sm:max-w-md xl:hidden"
         >
           <div className="flex h-[72px] shrink-0 items-center justify-between px-4 sm:px-6">
             <Logo onClick={onClose} image={logo} />
@@ -60,7 +64,9 @@ export function MobileMenu({ nav, buttons, contact, logo = null, open, onClose, 
               onClick={onClose}
               className="inline-flex size-11 items-center justify-center rounded-full border border-sand/30"
             >
-              <X aria-hidden="true" size={20} />
+              <m.span initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} transition={{ duration: 0.25, delay: 0.1 }} className="grid place-items-center">
+                <X aria-hidden="true" size={20} />
+              </m.span>
               <span className="sr-only">{en.nav.close}</span>
             </button>
           </div>
@@ -132,33 +138,38 @@ export function MobileMenu({ nav, buttons, contact, logo = null, open, onClose, 
               })}
             </ul>
 
-            {buttons.length > 0 ? (
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {buttons.map((button) => (
-                  <NavAnchor
-                    key={button.id}
-                    href={button.href}
-                    newTab={button.newTab}
-                    onClick={onClose}
-                    className={buttonClasses(button.style === "OUTLINE" ? "secondary" : "primary", "dark", "w-full")}
-                  >
-                    <span>{button.label}</span>
-                  </NavAnchor>
-                ))}
-              </div>
-            ) : null}
             <LanguageDropdown className="mt-6 inline-block" align="left" up />
           </nav>
 
-          <div className="grid shrink-0 grid-cols-2 gap-3 border-t border-sand/10 p-4 sm:px-6">
-            <a href={contact.mobileHref} className={buttonClasses("secondary", "dark", "w-full")}>
-              <Phone aria-hidden="true" size={18} />
-              <span>Call</span>
-            </a>
-            <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClasses("secondary", "dark", "w-full")}>
-              <WhatsappIcon size={18} />
-              <span>WhatsApp</span>
-            </a>
+          {/* Pinned to the bottom of the drawer: the CRM header buttons (primary first), then call and WhatsApp. */}
+          <div className="grid shrink-0 gap-3 border-t border-sand/10 bg-navy/60 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+            {buttons.length > 0 ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                {[...buttons]
+                  .sort((a, b) => Number(a.style !== "PRIMARY") - Number(b.style !== "PRIMARY"))
+                  .map((button) => (
+                    <NavAnchor
+                      key={button.id}
+                      href={button.href}
+                      newTab={button.newTab}
+                      onClick={onClose}
+                      className={buttonClasses(button.style === "OUTLINE" ? "secondary" : "primary", "dark", "w-full")}
+                    >
+                      <span>{button.label}</span>
+                    </NavAnchor>
+                  ))}
+              </div>
+            ) : null}
+            <div className="grid grid-cols-2 gap-3">
+              <a href={contact.mobileHref} className={buttonClasses("secondary", "dark", "w-full", "sm")}>
+                <Phone aria-hidden="true" size={18} />
+                <span>Call</span>
+              </a>
+              <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className={buttonClasses("whatsapp", "dark", "w-full", "sm")}>
+                <WhatsappIcon size={18} />
+                <span>WhatsApp</span>
+              </a>
+            </div>
           </div>
         </m.div>
       ) : null}

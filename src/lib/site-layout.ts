@@ -9,7 +9,7 @@
 import type { NavItem, SitePayload } from "@/types/cms";
 import { SITE_HOST, WHATSAPP_DEFAULT_MESSAGE } from "@/lib/company";
 
-export type NavLink = { href: string; label: string; blurb?: string; newTab?: boolean };
+export type NavLink = { href: string; label: string; blurb?: string; newTab?: boolean; /** Icon name (components/Icon.tsx); unknown names show no icon. */ icon?: string };
 
 export type NavEntry = {
   id: string;
@@ -132,10 +132,49 @@ const LABEL_UPGRADES: Record<string, string> = {
 };
 export const upgradeLabel = (label: string) => LABEL_UPGRADES[label.trim().toLowerCase()] ?? label;
 
+/** Menu icon per page when the CRM item has none (the same icons as the pages' own cards). */
+const ROUTE_ICONS: Record<string, string> = {
+  "/experiences": "compass",
+  "/experiences/luxury": "gem",
+  "/experiences/adventure": "mountain",
+  "/experiences/culture": "landmark",
+  "/experiences/wellness": "leaf",
+  "/experiences/gastronomy": "utensils",
+  "/experiences/private": "key",
+  "/tours": "route",
+  "/tours/private-tours": "car",
+  "/tours/group-tours": "bus",
+  "/tours/family": "baby",
+  "/tours/honeymoon": "heart",
+  "/tours/tailor-made": "pen-tool",
+  "/b2b": "briefcase",
+  "/b2b/travel-agencies": "store",
+  "/b2b/tour-operators": "map",
+  "/b2b/travel-advisors": "compass",
+  "/b2b/groups": "users",
+  "/b2b/mice": "presentation",
+  "/b2b/corporate": "briefcase",
+  "/b2b/dmc-services": "layers",
+  "/b2b/become-a-partner": "shield-check",
+  "/about": "building",
+  "/contact": "message-circle",
+  "/journal": "file-text",
+  "/gallery": "sparkles",
+  "/destinations": "map",
+  "/request-a-quote": "clipboard-check",
+};
+
 function toLink(item: NavItem): NavLink | null {
   const href = safeHref(item.url);
   if (!href) return null;
-  return { href, label: upgradeLabel(item.label), ...(item.description ? { blurb: item.description } : {}), ...(item.openInNewTab ? { newTab: true } : {}) };
+  const icon = item.icon || ROUTE_ICONS[href.split(/[?#]/)[0]!];
+  return {
+    href,
+    label: upgradeLabel(item.label),
+    ...(item.description ? { blurb: item.description } : {}),
+    ...(item.openInNewTab ? { newTab: true } : {}),
+    ...(icon ? { icon } : {}),
+  };
 }
 
 /** CRM nav items -> the header's NavEntry list. Items without a usable link are dropped. */
