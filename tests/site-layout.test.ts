@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fallback from "@/content/fallback-site.json";
-import { safeHref, splitHours, telHref, toNavButtons, toNavEntries, waHref } from "@/lib/site-layout";
+import { displayPhone, looksLikePhone, safeHref, splitHours, telHref, toNavButtons, toNavEntries, waHref } from "@/lib/site-layout";
 import type { NavItem, SitePayload } from "@/types/cms";
 
 const site = fallback as unknown as SitePayload;
@@ -36,6 +36,20 @@ describe("contact helpers", () => {
     expect(telHref("+212 7 62 45 54 72")).toBe("tel:+212762455472");
     expect(waHref("+212 762-455-472", "")).toBe("https://wa.me/212762455472");
     expect(splitHours("Mon–Fri 9:00–18:00 · Sat 9:00–13:00 · Closed Sunday")).toEqual(["Mon–Fri 9:00–18:00", "Sat 9:00–13:00", "Closed Sunday"]);
+  });
+
+  it("turns local Moroccan numbers into international ones", () => {
+    expect(telHref("0524347213")).toBe("tel:+212524347213");
+    expect(telHref("+212 (0)6 60 76 21 72")).toBe("tel:+212660762172");
+    expect(waHref("0660762172", "")).toBe("https://wa.me/212660762172");
+    expect(waHref("00212 660 762 172", "")).toBe("https://wa.me/212660762172");
+    expect(displayPhone("0524347213")).toBe("+212 5 24 34 72 13");
+    expect(displayPhone("+212660762172")).toBe("+212 6 60 76 21 72");
+    expect(displayPhone("+33 1 23 45 67 89")).toBe("+33 1 23 45 67 89");
+    expect(safeHref("tel:0524347213")).toBe("tel:+212524347213");
+    expect(safeHref("https://wa.me/0660762172?text=Hi")).toBe("https://wa.me/212660762172?text=Hi");
+    expect(looksLikePhone("0524347213")).toBe(true);
+    expect(looksLikePhone("WhatsApp")).toBe(false);
   });
 });
 

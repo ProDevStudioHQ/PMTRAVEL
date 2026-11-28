@@ -125,7 +125,7 @@ REDESIGN-SOP where they conflict:
    LazyMotion with features fetched after hydration. The hero headline reveal
    and Ken Burns zoom are pure CSS so they never delay LCP. Everything respects
    prefers-reduced-motion. Home JS gate raised to 240KB (measured 228KB).
-3. **Contact details are confirmed and published**: +212 762 455 472 (phone /
+3. **Contact details are confirmed and published**: +212 6 60 76 21 72 (changed from +212 762 455 472 on 2026-11-28 at the business's request) (phone /
    WhatsApp), +212 524 347 213 (landline), opening hours, new office address.
    They live only in src/lib/company.ts; verify:data fails on a number retyped
    elsewhere.

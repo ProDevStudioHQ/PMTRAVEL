@@ -43,31 +43,58 @@ export function safeHref(url: string | null | undefined): string | null {
   if (value.startsWith("/") && !value.startsWith("//")) return value;
   if (value.startsWith("#")) return value;
   if (/^mailto:/i.test(value)) return mailHref(value);
+  // "tel:0524347213" -> "tel:+212524347213"; "wa.me/0660…" -> "wa.me/212660…"
+  if (/^tel:/i.test(value)) return telHref(value.slice(4));
+  const wa = /^(https:\/\/(?:api\.)?wa\.me\/)([\d+]+)(.*)$/i.exec(value);
+  if (wa) return `${wa[1]}${intlPhone(wa[2] ?? "").replace(/\D/g, "")}${wa[3] ?? ""}`;
   return SAFE_SCHEME.test(value) ? value : null;
 }
 
 export const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
-/** "+212 7 62 45 54 72" -> "tel:+212762455472" */
 /** One mail link from an address typed with or without "mailto:" (never "mailto:mailto:"). */
 export const mailHref = (email: string) => `mailto:${email.trim().replace(/^(mailto:)+/i, "")}`;
 
+/**
+ * Any way a Moroccan number is typed in the CRM ("0524347213", "+212 6 60 76 21 72",
+ * "00212 660…", "+212 (0)6…") -> "+212660762172". Other countries keep their digits.
+ */
+export function intlPhone(phone: string): string {
+  const raw = phone.trim();
+  let digits = raw.replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  else if (!raw.startsWith("+") && digits.length === 10 && digits.startsWith("0")) digits = `212${digits.slice(1)}`;
+  if (digits.startsWith("2120") && digits.length === 13) digits = `212${digits.slice(4)}`;
+  return `+${digits}`;
+}
+
+/** "+212660762172" -> "+212 6 60 76 21 72". A number from another country is shown as typed. */
+export function displayPhone(phone: string): string {
+  const m = /^\+212(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(intlPhone(phone));
+  return m ? `+212 ${m[1]} ${m[2]} ${m[3]} ${m[4]} ${m[5]}` : phone.trim();
+}
+
+/** Text that is only a phone number (no words), e.g. a top-bar label. */
+export const looksLikePhone = (text: string) => /^[+\d\s().-]{8,}$/.test(text.trim()) && text.replace(/\D/g, "").length >= 9;
+
+/** "0524347213" or a formatted number -> "tel:+212…" */
 export function telHref(phone: string) {
-  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+  return `tel:${intlPhone(phone)}`;
 }
 
 /** WhatsApp deep link from a number in any format, with an optional prefilled message. */
 export function waHref(number: string, message: string = WHATSAPP_DEFAULT_MESSAGE) {
-  const digits = number.replace(/\D/g, "");
+  const digits = intlPhone(number).replace(/\D/g, "");
   return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 
 export function siteContact(site: SitePayload): SiteContact {
   const { phones, emails } = site.settings;
   return {
-    mobileDisplay: phones.mobile,
+    mobileDisplay: phones.mobile ? displayPhone(phones.mobile) : phones.mobile,
     mobileHref: telHref(phones.mobile),
-    landlineDisplay: phones.landline,
+    landlineDisplay: phones.landline ? displayPhone(phones.landline) : phones.landline,
     landlineHref: telHref(phones.landline),
     whatsappHref: waHref(phones.whatsapp),
     emailB2b: emails.b2b,

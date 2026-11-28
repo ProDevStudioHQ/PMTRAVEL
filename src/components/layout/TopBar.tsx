@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
 import { Icon, TripadvisorIcon, ViatorIcon, WhatsappIcon, isIconName } from "@/components/Icon";
 import { LanguageDropdown } from "@/components/layout/LanguageDropdown";
-import { isExternal, mailHref, safeHref, telHref, waHref } from "@/lib/site-layout";
+import { displayPhone, isExternal, looksLikePhone, mailHref, safeHref, telHref, waHref } from "@/lib/site-layout";
 import type { Announcement, AnnouncementColor, TopBarItem } from "@/types/cms";
 
 /** colorToken -> design colour. Text colours measured AA on each fill (decisions.md D9). */
@@ -121,7 +121,7 @@ function TopBarEntry({ item }: { item: TopBarItem }) {
   const content = (
     <>
       <ItemIcon item={item} />
-      <span className={type === "EMAIL" ? "max-sm:sr-only" : undefined}>{item.label}</span>
+      <span className={type === "EMAIL" ? "max-sm:sr-only" : undefined}>{looksLikePhone(item.label) ? displayPhone(item.label) : item.label}</span>
     </>
   );
   const cls = `${visibility} ${noTranslate ? "notranslate " : ""}min-h-9 items-center gap-2 whitespace-nowrap underline-offset-4 hover:underline`;

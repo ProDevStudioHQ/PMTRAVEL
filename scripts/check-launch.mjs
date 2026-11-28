@@ -67,7 +67,7 @@ try {
 
   // --- Confirmed contact details published (D7) ---
   record(
-    allHtml.includes('href="tel:+212762455472"') && allHtml.includes("wa.me/212762455472") ? "PASS" : "FAIL",
+    allHtml.includes('href="tel:+212660762172"') && allHtml.includes("wa.me/212660762172") ? "PASS" : "FAIL",
     "Confirmed phone and WhatsApp links published"
   );
 

@@ -34,12 +34,12 @@ export const COMPANY = {
    */
   geo: null as { latitude: number; longitude: number } | null,
   phone: {
-    mobile: { label: "Mobile / WhatsApp", display: "+212 762 455 472", tel: "+212762455472" },
+    mobile: { label: "Mobile / WhatsApp", display: "+212 6 60 76 21 72", tel: "+212660762172" },
     landline: { label: "Landline", display: "+212 5 24 34 72 13", tel: "+212524347213" },
   },
   whatsapp: {
-    number: "212762455472",
-    url: "https://wa.me/212762455472",
+    number: "212660762172",
+    url: "https://wa.me/212660762172",
   },
   email: {
     b2b: "b2b@pm-travelagency.com",
@@ -59,6 +59,8 @@ export const COMPANY = {
     { days: "Saturday", time: "9:00 AM – 1:00 PM", schemaDays: ["Saturday"], opens: "09:00", closes: "13:00" },
     { days: "Sunday", time: "Closed", schemaDays: [], opens: null, closes: null },
   ],
+  /** Shown next to the office hours everywhere (2026-11-28). */
+  emergencyLine: "On-trip emergencies: 24/7 via WhatsApp",
   timezone: "Morocco time (GMT+1)",
   languages: ["English", "French", "Arabic", "Italian", "Spanish"] as const,
   languageCodes: "EN · FR · AR · IT · ES",

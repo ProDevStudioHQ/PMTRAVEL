@@ -13,7 +13,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { IconTile } from "@/components/cards";
 import { SiteImage } from "@/components/SiteImage";
 import { CtaBand } from "@/components/CtaBand";
-import { COMPANY, CREDENTIALS, PARTNER_HREF, RFQ_HREF, addressOneLine } from "@/lib/company";
+import { COMPANY, CREDENTIALS, PARTNER_HREF, RFQ_HREF, addressOneLine, whatsappLink } from "@/lib/company";
 import type { IconName } from "@/components/Icon";
 import { en } from "@/i18n/dictionaries/en";
 
@@ -109,6 +109,10 @@ export default function AboutPage() {
                     </div>
                   ))}
                 </dl>
+                <a href={whatsappLink()} className="mt-4 inline-flex items-center gap-2 rounded-full bg-zellige/10 px-4 py-2 text-sm font-medium text-zellige underline-offset-4 hover:underline">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-zellige" />
+                  {COMPANY.emergencyLine}
+                </a>
               </div>
             </Reveal>
           </ul>

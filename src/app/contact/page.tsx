@@ -14,7 +14,7 @@ import { en } from "@/i18n/dictionaries/en";
 export const generateMetadata = cmsPageMetadata({
   title: "Contact Our Marrakech Office",
   description:
-    "Contact PM Travel Agency in Marrakech: phone and WhatsApp +212 762 455 472, b2b@pm-travelagency.com, office on Rue Ibn Battouta. Mon–Fri 9–18, Sat 9–13.",
+    "Contact PM Travel Agency in Marrakech: phone, WhatsApp and the B2B email desk for travel professionals, office on Rue Ibn Battouta. Mon–Fri 9–18, Sat 9–13.",
   path: "/contact",
 });
 
@@ -99,6 +99,11 @@ export default function ContactPage() {
                     </div>
                   ))}
                 </dl>
+                <p className="mt-3">
+                  <a href={whatsappLink()} className="font-medium text-zellige underline underline-offset-4">
+                    {COMPANY.emergencyLine}
+                  </a>
+                </p>
               </Detail>
             </address>
           </div>

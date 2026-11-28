@@ -15,7 +15,7 @@ import { Logo } from "@/components/layout/Logo";
 import { NavAnchor } from "@/components/layout/NavAnchor";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { NEWSLETTER_FIELDS } from "@/components/forms/configs";
-import { CREDENTIALS } from "@/lib/company";
+import { COMPANY, CREDENTIALS } from "@/lib/company";
 import { mailHref, safeHref, siteContact, splitHours, upgradeLabel } from "@/lib/site-layout";
 import { en } from "@/i18n/dictionaries/en";
 import type { Link as CmsLink, SitePayload, SocialLink } from "@/types/cms";
@@ -196,6 +196,9 @@ export function SiteFooter({ site }: { site: SitePayload }) {
                         </li>
                       ))}
                     </ul>
+                    <a href={contact.whatsappHref} className={`${linkClass} mt-2 inline-block font-medium`}>
+                      {COMPANY.emergencyLine}
+                    </a>
                   </ContactCard>
                 ) : null}
               </ul>
