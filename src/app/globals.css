@@ -785,3 +785,19 @@ body:has(.site-announcement) #main {
   background-color: rgb(181 80 46 / 0.1);
   color: var(--color-terracotta-700);
 }
+
+/* Floating WhatsApp button: a soft ring pulses every few seconds (off for reduced motion). */
+.wa-fab::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid var(--color-whatsapp);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wa-fab::after {
+    animation: ring-pulse 3.2s var(--ease-premium) 2s infinite;
+  }
+}

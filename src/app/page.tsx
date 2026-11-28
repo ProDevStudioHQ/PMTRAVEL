@@ -37,6 +37,9 @@ function Stat({ value }: { value: string }) {
   return <Counter value={Number(m[2])} prefix={m[1]} suffix={m[3]} />;
 }
 
+/** The three badges under the hero buttons. */
+const HERO_BADGES = ["Net B2B rates", "White-label", "24h quotes"];
+
 /** "5 languages" means the team, not the site (English only): say so even if the CRM card says otherwise. */
 function languageCaption(title: string, body: string) {
   return /^\s*\d+\s*languages?\s*$/i.test(title) && !/team/i.test(body) ? `Team speaks ${COMPANY.languageCodes}` : body;
@@ -94,7 +97,20 @@ export default async function HomePage() {
         title={hero.title ?? ""}
         imageKey="b1-marrakech-hero"
         standfirst={hero.intro ?? undefined}
-        below={trust.hidden || !trust.cards.length ? undefined : <HeroStats cards={trust.cards} />}
+        below={
+          <>
+            {/* Three trade promises under the buttons. */}
+            <ul className="-mt-4 mb-8 flex flex-wrap gap-2" aria-label="What partners get">
+              {HERO_BADGES.map((b) => (
+                <li key={b} className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-midnight/45 px-4 py-1.5 text-xs font-medium tracking-wide text-gold uppercase backdrop-blur-sm">
+                  <BadgeCheck aria-hidden="true" size={14} />
+                  {b}
+                </li>
+              ))}
+            </ul>
+            {trust.hidden || !trust.cards.length ? null : <HeroStats cards={trust.cards} />}
+          </>
+        }
       >
         {hero.cards
           .filter((b) => b.href)

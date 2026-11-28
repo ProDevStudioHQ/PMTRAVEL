@@ -234,10 +234,17 @@ export function FloatingWhatsApp({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-overlay transition-transform hover:scale-105 sm:right-6 sm:bottom-6"
+      className="wa-fab group fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-overlay transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold motion-reduce:transition-none sm:right-6 sm:bottom-6"
     >
       <WhatsappIcon size={28} />
-      <span className="sr-only">Chat with our ops desk on WhatsApp</span>
+      {/* Tooltip on hover / keyboard focus (desktop); screen readers get the same words below. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-full mr-3 hidden translate-x-1 rounded-full bg-navy px-4 py-2 text-sm font-medium whitespace-nowrap text-sand opacity-0 shadow-overlay transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:block"
+      >
+        Chat with our B2B team
+      </span>
+      <span className="sr-only">Chat with our B2B team on WhatsApp</span>
     </a>
   );
 }
