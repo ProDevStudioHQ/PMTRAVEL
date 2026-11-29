@@ -32,11 +32,10 @@ export const QUOTE_FIELDS: FieldConfig[] = [
 /** Same form on B2B and programme pages. */
 export const QUICK_QUOTE_FIELDS = QUOTE_FIELDS;
 
-/** The short partner application: five fields, so applying takes a minute. */
+/** The short partner application: four fields, so applying takes a minute. */
 export const PARTNER_FIELDS: FieldConfig[] = [
   { name: "company", label: "Company name", type: "text", required: true, autoComplete: "organization" },
   { name: "country", label: "Country", type: "text", required: true, autoComplete: "country-name" },
-  { name: "licence", label: "Licence / IATA number", type: "text", required: true },
   { name: "email", label: "Work email", type: "email", required: true, autoComplete: "email" },
   { name: "whatsapp", label: "Phone / WhatsApp", type: "tel", autoComplete: "tel" },
 ];

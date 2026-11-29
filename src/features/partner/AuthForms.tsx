@@ -9,8 +9,8 @@ import Link from "next/link";
 import { useActionState, useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2 } from "lucide-react";
-import { partnerSignIn, requestPasswordReset, type AuthState } from "@/features/partner/actions";
-import { PARTNER_HREF } from "@/lib/company";
+import { partnerSignIn, requestPasswordReset, setNewPassword, type AuthState } from "@/features/partner/actions";
+import { LOGIN_HREF, PARTNER_HREF } from "@/lib/company";
 
 const initial: AuthState = { status: "idle" };
 
@@ -193,3 +193,89 @@ export function ResetForm() {
     </form>
   );
 }
+
+/** Password field with show / hide, used twice on the new-password form. */
+function PasswordInput({ id, name, label, error, autoComplete, hint }: { id: string; name: string; label: string; error?: string; autoComplete: string; hint?: string }) {
+  const [show, setShow] = useState(false);
+  const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-ink">
+        {label}
+      </label>
+      <div className="relative mt-2">
+        <input
+          id={id}
+          name={name}
+          type={show ? "text" : "password"}
+          autoComplete={autoComplete}
+          required
+          minLength={10}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
+          className={`${input} pr-12 ${error ? "border-terracotta-600" : "border-line"}`}
+        />
+        <button
+          type="button"
+          onClick={() => setShow((v) => !v)}
+          aria-pressed={show}
+          aria-controls={id}
+          className="absolute top-1/2 right-1.5 grid size-10 -translate-y-1/2 place-items-center rounded-lg text-muted transition-colors hover:text-ink"
+        >
+          {show ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
+          <span className="sr-only">{show ? "Hide password" : "Show password"}</span>
+        </button>
+      </div>
+      {hint ? (
+        <p id={`${id}-hint`} className="mt-2 text-xs text-muted">
+          {hint}
+        </p>
+      ) : null}
+      <FieldError id={`${id}-error`} message={error} />
+    </div>
+  );
+}
+
+/** From the emailed link: choose a new password (twice). */
+export function NewPasswordForm({ token }: { token: string }) {
+  const id = useId();
+  const [state, action] = useActionState(setNewPassword, initial);
+  const errors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
+
+  if (state.status === "success")
+    return (
+      <div className="space-y-6">
+        <FormAlert state={state} />
+        <Link
+          href={LOGIN_HREF}
+          className="shine inline-flex min-h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-[0.9375rem] font-semibold text-navy"
+        >
+          Sign in
+        </Link>
+      </div>
+    );
+
+  return (
+    <form action={action} noValidate className="space-y-5">
+      <FormAlert state={state} />
+      <input type="hidden" name="token" value={token} />
+      <PasswordInput
+        id={`${id}-password`}
+        name="password"
+        label="New password"
+        autoComplete="new-password"
+        error={errors.password}
+        hint="At least 10 characters, with letters and a number."
+      />
+      <PasswordInput id={`${id}-confirm`} name="confirm" label="Repeat the new password" autoComplete="new-password" error={errors.confirm} />
+      <SubmitButton label="Save my new password" pendingLabel="Saving…" />
+      <p className="text-center text-sm text-muted">
+        Link expired?{" "}
+        <Link href="/partner-login/reset" className="font-semibold text-terracotta-700 underline underline-offset-4">
+          Ask for a new one
+        </Link>
+      </p>
+    </form>
+  );
+}
+
