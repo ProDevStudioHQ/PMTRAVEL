@@ -730,6 +730,9 @@ body:has(.site-announcement) #main {
 .site-header {
   --sand-page: var(--color-sand);
 }
+.site-topbar {
+  --color-sand: var(--color-navy);
+}
 .site-topbar .shadow-overlay {
   --color-sand: var(--sand-page);
 }

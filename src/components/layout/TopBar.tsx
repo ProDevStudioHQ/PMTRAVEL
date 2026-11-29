@@ -4,9 +4,8 @@
  * Client header, so this file is client code too; it has no state of its own.
  */
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Clock, Mail, Phone } from "lucide-react";
-import { Icon, InstagramIcon, LinkedinIcon, TripadvisorIcon, ViatorIcon, WhatsappIcon, isIconName } from "@/components/Icon";
-import { COMPANY } from "@/lib/company";
+import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react";
+import { Icon, TripadvisorIcon, ViatorIcon, WhatsappIcon, isIconName } from "@/components/Icon";
 import { LanguageDropdown } from "@/components/layout/LanguageDropdown";
 import { displayPhone, isExternal, looksLikePhone, mailHref, safeHref, telHref, waHref } from "@/lib/site-layout";
 import type { Announcement, AnnouncementColor, TopBarItem } from "@/types/cms";
@@ -81,43 +80,42 @@ function hrefFor(item: TopBarItem): string | null {
 
 function ItemIcon({ item }: { item: TopBarItem }) {
   const type = kindOf(item);
-  if (type === "PHONE") return <Phone aria-hidden="true" size={14} className="text-gold" />;
+  if (type === "PHONE") return <Phone aria-hidden="true" size={14} className="text-navy" />;
   if (type === "WHATSAPP")
     return (
-      <span className="text-gold">
+      <span className="text-navy">
         <WhatsappIcon size={14} />
       </span>
     );
-  if (type === "EMAIL") return <Mail aria-hidden="true" size={14} className="text-gold" />;
+  if (type === "EMAIL") return <Mail aria-hidden="true" size={14} className="text-navy" />;
   if (type === "TRIPADVISOR")
     return (
-      <span className="text-gold">
+      <span className="text-navy">
         <TripadvisorIcon size={16} />
       </span>
     );
   if (type === "VIATOR")
     return (
-      <span className="text-gold">
+      <span className="text-navy">
         <ViatorIcon size={13} />
       </span>
     );
-  if (isIconName(item.icon)) return <Icon name={item.icon} size={14} className="text-gold" />;
-  if (item.type === "LINK") return <ArrowUpRight aria-hidden="true" size={14} className="text-gold" />;
+  if (isIconName(item.icon)) return <Icon name={item.icon} size={14} className="text-navy" />;
+  if (item.type === "LINK") return <ArrowUpRight aria-hidden="true" size={14} className="text-navy" />;
   return null;
 }
 
 function TopBarEntry({ item }: { item: TopBarItem }) {
+  const visibility = item.showOnMobile ? "inline-flex" : "hidden lg:inline-flex";
   if (item.type === "LANGUAGE_SWITCH") {
     return (
-      <span className="hidden lg:contents">
+      <span className={item.showOnMobile ? "contents" : "hidden lg:contents"}>
         <LanguageDropdown />
       </span>
     );
   }
   const href = hrefFor(item);
   const type = kindOf(item);
-  // Phones keep the bar to phone + WhatsApp only (the rest is in the menu).
-  const visibility = item.showOnMobile && (type === "PHONE" || type === "WHATSAPP") ? "inline-flex" : "hidden lg:inline-flex";
   // Phone numbers and addresses are never machine-translated.
   const noTranslate = type === "PHONE" || type === "EMAIL" || type === "WHATSAPP";
   const content = (
@@ -154,19 +152,15 @@ export function TopBar({ items, collapsed }: { items: TopBarItem[]; collapsed: b
   const left = items.filter((i) => i.position === "LEFT");
   const center = items.filter((i) => i.position === "CENTER");
   const right = items.filter((i) => i.position === "RIGHT");
-  const mobileCount = items.filter((i) => i.showOnMobile && ["PHONE", "WHATSAPP"].includes(kindOf(i))).length;
-  const hours = COMPANY.hours
-    .filter((h) => h.opens)
-    .map((h) => `${h.days.replace("Monday–Friday", "Mon–Fri").replace("Saturday", "Sat")} ${h.opens!.replace(":00", "")}–${h.closes!.replace(":00", "")}`)
-    .join(" · ");
+  const mobileCount = items.filter((i) => i.showOnMobile).length;
   return (
     <div
-      className={`site-topbar relative z-10 border-b border-gold/20 bg-navy transition-[max-height,opacity] duration-300 motion-reduce:transition-none ${mobileCount === 0 ? "hidden lg:block" : ""} ${
+      className={`site-topbar relative z-10 bg-gold transition-[max-height,opacity] duration-300 ${mobileCount === 0 ? "hidden lg:block" : ""} ${
         collapsed ? "pointer-events-none max-h-0 overflow-hidden opacity-0" : "max-h-10 overflow-visible opacity-100"
       }`}
     >
       <div
-        className={`mx-auto h-9 max-w-site items-center gap-4 px-4 text-xs font-medium text-sand/90 sm:px-6 lg:h-10 lg:px-10 lg:text-[0.8125rem] ${
+        className={`mx-auto h-9 max-w-site items-center gap-4 px-4 text-xs font-medium text-navy sm:px-6 lg:h-10 lg:px-10 lg:text-[0.8125rem] ${
           center.length ? "grid grid-cols-[1fr_auto_1fr]" : "flex justify-between"
         }`}
       >
@@ -174,10 +168,6 @@ export function TopBar({ items, collapsed }: { items: TopBarItem[]; collapsed: b
           {left.map((item) => (
             <TopBarEntry key={item.id} item={item} />
           ))}
-          <span className="hidden min-h-9 items-center gap-2 whitespace-nowrap text-gold xl:inline-flex">
-            <Clock aria-hidden="true" size={14} />
-            Quotes within 24h
-          </span>
         </div>
         {center.length ? (
           <div className="flex items-center justify-center gap-4 lg:gap-8">
@@ -190,21 +180,6 @@ export function TopBar({ items, collapsed }: { items: TopBarItem[]; collapsed: b
           {right.map((item) => (
             <TopBarEntry key={item.id} item={item} />
           ))}
-          <span className="hidden min-h-9 items-center gap-2 whitespace-nowrap text-sand/75 2xl:inline-flex">
-            <Clock aria-hidden="true" size={14} className="text-gold" />
-            <span className="sr-only">Office hours: </span>
-            {hours}
-          </span>
-          <span className="hidden items-center gap-1 lg:inline-flex">
-            <a href={COMPANY.social.linkedin} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-full text-sand/80 transition-colors hover:bg-sand/10 hover:text-gold">
-              <LinkedinIcon size={14} />
-              <span className="sr-only">LinkedIn (opens in a new tab)</span>
-            </a>
-            <a href={COMPANY.social.instagram} target="_blank" rel="noopener noreferrer" className="grid size-9 place-items-center rounded-full text-sand/80 transition-colors hover:bg-sand/10 hover:text-gold">
-              <InstagramIcon size={14} />
-              <span className="sr-only">Instagram (opens in a new tab)</span>
-            </a>
-          </span>
         </div>
       </div>
     </div>
