@@ -8,6 +8,9 @@
 export type Section = "EXPERIENCES" | "TOURS";
 export type Currency = "EUR" | "USD" | "MAD";
 export type PdfAccess = "PUBLIC" | "PARTNERS_ONLY" | "ON_REQUEST";
+/** Language of a programme PDF (the CRM picks the flag). */
+export type PdfLang = "EN" | "FR" | "ES" | "PT";
+export type ProgrammePdf = { lang: PdfLang; access: PdfAccess; fileName: string; sizeBytes: number; url: string | null };
 
 // 4.1 Image
 export interface Image {
@@ -199,6 +202,8 @@ export interface ProgrammeDetail extends ProgrammeSummary {
   days: ProgrammeDay[];
   gallery: Image[];
   pdf: { access: PdfAccess; fileName: string; sizeBytes: number; url: string | null } | null;
+  /** One PDF per language; empty from an older CRM (then `pdf` is used). */
+  pdfs: ProgrammePdf[];
   seo: { title: string | null; description: string | null; ogImage: Image | null };
   publishedAt: string;
 }

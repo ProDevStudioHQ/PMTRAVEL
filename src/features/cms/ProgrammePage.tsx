@@ -36,7 +36,8 @@ import { PROGRAMME_PROMISES } from "@/content/leisure-pro";
 import { COMPANY, LOGIN_HREF } from "@/lib/company";
 import { programmeTripSchema } from "@/lib/schema";
 import { safeHref } from "@/lib/site-layout";
-import type { ProgrammeDay, ProgrammeDetail } from "@/types/cms";
+import type { PdfLang, ProgrammeDay, ProgrammeDetail, ProgrammePdf } from "@/types/cms";
+import { LangFlag } from "@/components/flags/LangFlag";
 
 const mailtoFor = (p: ProgrammeDetail) =>
   `mailto:${COMPANY.email.b2b}?subject=${encodeURIComponent(`Quote request: ${p.title}`)}&body=${encodeURIComponent(
@@ -77,52 +78,115 @@ function Meals({ meals }: { meals: ProgrammeDay["meals"] }) {
   );
 }
 
+const LANG_NAME: Record<PdfLang, string> = { EN: "English", FR: "Français", ES: "Español", PT: "Português" };
+const LANG_CODE: Record<PdfLang, string> = { EN: "en", FR: "fr", ES: "es", PT: "pt" };
+
+/** The programme's PDFs with their language; an older CRM sends only `pdf` (read as English). */
+function programmePdfs(programme: ProgrammeDetail): ProgrammePdf[] {
+  if (programme.pdfs?.length) return programme.pdfs;
+  return programme.pdf ? [{ lang: "EN", ...programme.pdf }] : [];
+}
+
+/** Flags of the languages the PDF exists in (for partner-only and on-request PDFs). */
+function PdfLanguages({ pdfs }: { pdfs: ProgrammePdf[] }) {
+  if (pdfs.length < 2 && pdfs[0]?.lang === "EN") return null;
+  return (
+    <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-muted">
+      <span>PDF available in</span>
+      {pdfs.map((p) => (
+        <span key={p.lang} className="inline-flex items-center gap-1.5" lang={LANG_CODE[p.lang]}>
+          <LangFlag lang={p.lang} />
+          {LANG_NAME[p.lang]}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 /** PDF action by access level (docs/api-contract.md 4.9 / 5.5). A public PDF without a file falls back to the request form. */
 function PdfAction({ programme }: { programme: ProgrammeDetail }) {
-  const pdf = programme.pdf;
+  const pdfs = programmePdfs(programme);
+  const pdf = pdfs[0];
   if (!pdf) return null;
-  const href = pdf.access === "PUBLIC" ? safeHref(pdf.url) : null;
+  // Public: one download button per language, each with its flag.
+  const links = pdf.access === "PUBLIC" ? pdfs.map((p) => ({ ...p, href: safeHref(p.url) })).filter((p) => p.href) : [];
+  if (links.length > 1) {
+    return (
+      <div className="w-full rounded-card border border-line p-4">
+        <p className="mb-3 flex items-center justify-center gap-2 text-sm font-medium text-ink">
+          <Download aria-hidden="true" size={16} />
+          Download the programme (PDF)
+        </p>
+        <ul className="grid gap-2">
+          {links.map((p) => (
+            <li key={p.lang}>
+              <a
+                href={p.href!}
+                target="_blank"
+                rel="noopener"
+                hrefLang={LANG_CODE[p.lang]}
+                className="flex min-h-11 items-center gap-3 rounded-lg border border-line bg-ivory px-3 text-[0.9375rem] font-medium text-ink transition-colors hover:border-terracotta hover:text-terracotta-700"
+              >
+                <LangFlag lang={p.lang} className="h-4 w-6" />
+                <span lang={LANG_CODE[p.lang]} className="flex-1">
+                  {LANG_NAME[p.lang]}
+                </span>
+                <span className="tabular text-xs font-normal text-muted">{fileSizeLabel(p.sizeBytes)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+  const href = links[0]?.href ?? null;
   if (href) {
     // Opens in a new tab: the file is on the CRM's domain, where the "download" attribute is ignored.
     return (
       <a href={href} target="_blank" rel="noopener" className={buttonClasses("secondary", "light", "w-full")}>
-        <Download aria-hidden="true" size={18} />
+        {pdf.lang === "EN" ? <Download aria-hidden="true" size={18} /> : <LangFlag lang={pdf.lang} className="h-4 w-6" />}
         <span>
-          Download the PDF <span className="tabular font-normal opacity-80">· {fileSizeLabel(pdf.sizeBytes)}</span>
+          Download the PDF{pdf.lang === "EN" ? "" : ` (${LANG_NAME[pdf.lang]})`} <span className="tabular font-normal opacity-80">· {fileSizeLabel(pdf.sizeBytes)}</span>
         </span>
       </a>
     );
   }
   if (pdf.access === "PARTNERS_ONLY") {
     return (
-      <Link href={LOGIN_HREF} className={buttonClasses("secondary", "light", "w-full")}>
-        <FileLock2 aria-hidden="true" size={18} />
-        <span>Partner PDF — log in</span>
-      </Link>
+      <div className="grid w-full gap-2">
+        <Link href={LOGIN_HREF} className={buttonClasses("secondary", "light", "w-full")}>
+          <FileLock2 aria-hidden="true" size={18} />
+          <span>Partner PDF — log in</span>
+        </Link>
+        <PdfLanguages pdfs={pdfs} />
+      </div>
     );
   }
   // ON_REQUEST (or a public PDF with no file): the request form, opened in place. Works without JavaScript.
   return (
-    <details className="group/pdf w-full">
-      <summary className={buttonClasses("secondary", "light", "w-full cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
-        <FileText aria-hidden="true" size={18} />
-        <span>Request the PDF</span>
-        <ChevronDown aria-hidden="true" size={16} className="transition-transform group-open/pdf:rotate-180" />
-      </summary>
-      <div className="mt-4 rounded-card border border-line bg-sand p-5 text-left text-ink">
-        <p className="mb-4 text-sm text-muted">We send the full programme PDF by email, usually the same working day.</p>
-        <EnquiryForm
-          kind="pdf"
-          fields={PDF_REQUEST_FIELDS}
-          submitLabel="Send me the PDF"
-          successTitle="PDF requested"
-          successBody="We will email you the programme PDF."
-          defaults={{ product: programme.title, programmeSlug: programme.slug }}
-          idPrefix="pdf"
-          compact
-        />
-      </div>
-    </details>
+    <div className="grid w-full gap-2">
+      <details className="group/pdf w-full">
+        <summary className={buttonClasses("secondary", "light", "w-full cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
+          <FileText aria-hidden="true" size={18} />
+          <span>Request the PDF</span>
+          <ChevronDown aria-hidden="true" size={16} className="transition-transform group-open/pdf:rotate-180" />
+        </summary>
+        <div className="mt-4 rounded-card border border-line bg-sand p-5 text-left text-ink">
+          <p className="mb-4 text-sm text-muted">We send the full programme PDF by email, usually the same working day.</p>
+          <EnquiryForm
+            kind="pdf"
+            fields={PDF_REQUEST_FIELDS}
+            submitLabel="Send me the PDF"
+            successTitle="PDF requested"
+            successBody="We will email you the programme PDF."
+            defaults={{ product: programme.title, programmeSlug: programme.slug }}
+            idPrefix="pdf"
+            compact
+          />
+        </div>
+      </details>
+      <PdfLanguages pdfs={pdfs} />
+    </div>
   );
 }
 
@@ -261,7 +325,7 @@ export function ProgrammePage({ sectionKey, programme }: { sectionKey: SectionKe
       </PageHero>
 
       {/* In-page navigation */}
-      <nav aria-label="On this page" className="prog-nav sticky top-[72px] z-30 border-b border-line bg-ivory/90 backdrop-blur-md">
+      <nav aria-label="On this page" className="prog-nav relative z-10 border-b border-line bg-ivory">
         <ul className="mx-auto flex w-full max-w-site gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:px-10 [&::-webkit-scrollbar]:hidden">
           {nav.map((n) => (
             <li key={n.href} className="shrink-0">

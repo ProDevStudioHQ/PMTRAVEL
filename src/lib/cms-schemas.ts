@@ -257,6 +257,25 @@ export const ProgrammeDetailSchema = ProgrammeSummarySchema.extend({
     })
     .nullable()
     .catch(null),
+  // One PDF per language. A bad entry is dropped, not the whole programme.
+  pdfs: z
+    .array(z.unknown())
+    .catch([])
+    .transform((list) =>
+      list.flatMap((x) => {
+        const r = z
+          .object({
+            lang: z.enum(["EN", "FR", "ES", "PT"]),
+            access: z.enum(["PUBLIC", "PARTNERS_ONLY", "ON_REQUEST"]),
+            fileName: z.string(),
+            sizeBytes: z.number().int().nonnegative(),
+            url: nullableString,
+          })
+          .safeParse(x);
+        return r.success ? [r.data] : [];
+      })
+    )
+    .default([]),
   seo: z
     .object({ title: nullableString.catch(null), description: nullableString.catch(null), ogImage: ImageSchema.nullable().catch(null) })
     .catch({ title: null, description: null, ogImage: null }),

@@ -66,6 +66,10 @@ describe("Zod schemas", () => {
     expect(ProgrammeDetailSchema.safeParse({ ...programme, slug: "Not A Slug" }).success).toBe(false);
     expect(ProgrammeDetailSchema.safeParse({ ...programme, title: "" }).success).toBe(false);
     expect(ProgrammeDetailSchema.safeParse(programme).success).toBe(true);
+    // PDFs by language: older CRM payloads (no "pdfs") parse to [], bad entries are dropped.
+    expect(ProgrammeDetailSchema.parse(programme).pdfs).toEqual([]);
+    const fr = { lang: "FR", access: "PUBLIC", fileName: "a-fr.pdf", sizeBytes: 10, url: "https://crm.pm-travelagency.com/media/a-fr.pdf" };
+    expect(ProgrammeDetailSchema.parse({ ...programme, pdfs: [fr, { ...fr, lang: "XX" }, "junk"] }).pdfs).toEqual([fr]);
   });
 
   it("fill in missing descriptive fields instead of failing the page", () => {
