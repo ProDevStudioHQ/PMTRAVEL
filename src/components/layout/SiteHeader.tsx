@@ -185,6 +185,8 @@ export function SiteHeader({ nav, buttons, topBar, contact, logo = null }: Heade
                         if (e.key === "ArrowDown" && !isOpen) {
                           e.preventDefault();
                           setOpen(item.id);
+                          // Land on the first link once the panel has rendered.
+                          requestAnimationFrame(() => document.getElementById(panelId)?.querySelector<HTMLAnchorElement>("a[href]")?.focus());
                         }
                       }}
                       className={`relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2.5 text-[0.9375rem] transition-colors hover:text-white ${
